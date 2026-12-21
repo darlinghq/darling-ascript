@@ -1,0 +1,422 @@
+{
+ "big_real_concat": {
+  "h": [
+   "x1,0E+20\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"x1,0E+20\"\n",
+   "",
+   0
+  ]
+ },
+ "boolean_text": {
+  "h": [
+   "true, x\n",
+   "",
+   0
+  ],
+  "s": [
+   "{true, \"x\"}\n",
+   "",
+   0
+  ]
+ },
+ "chain": {
+  "h": [
+   "abc1\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"abc1\"\n",
+   "",
+   0
+  ]
+ },
+ "class_number_text": {
+  "h": [
+   "list\n",
+   "",
+   0
+  ],
+  "s": [
+   "list\n",
+   "",
+   0
+  ]
+ },
+ "class_text_number": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "concat_neg_number": {
+  "h": [
+   "a-1\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a-1\"\n",
+   "",
+   0
+  ]
+ },
+ "concat_to_variable_in_loop": {
+  "h": [
+   "12345\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"12345\"\n",
+   "",
+   0
+  ]
+ },
+ "date_concat_class": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "empty_list_empty_list": {
+  "h": [
+   "\n",
+   "",
+   0
+  ],
+  "s": [
+   "{}\n",
+   "",
+   0
+  ]
+ },
+ "int_concat_large": {
+  "h": [
+   "x5,36870912E+8\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"x5,36870912E+8\"\n",
+   "",
+   0
+  ]
+ },
+ "item_list": {
+  "h": [
+   "0, 1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{0, 1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "list_item": {
+  "h": [
+   "1, 2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "list_list": {
+  "h": [
+   "1, 2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "list_nested_list": {
+  "h": [
+   "1, 2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, {2, 3}}\n",
+   "",
+   0
+  ]
+ },
+ "list_record": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "list_ref_concat": {
+  "h": [
+   "1, 1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{{1}, {1, 2}}\n",
+   "",
+   0
+  ]
+ },
+ "list_text": {
+  "h": [
+   "a, b\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\"}\n",
+   "",
+   0
+  ]
+ },
+ "number_number": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "number_text": {
+  "h": [
+   "1, a\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, \"a\"}\n",
+   "",
+   0
+  ]
+ },
+ "precedence_add_concat": {
+  "h": [
+   "a3\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a3\"\n",
+   "",
+   0
+  ]
+ },
+ "precedence_concat_compare": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "real_concat_format": {
+  "h": [
+   "x0,1\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"x0,1\"\n",
+   "",
+   0
+  ]
+ },
+ "record_list": {
+  "h": [
+   "",
+   "SCRIPT:8:11: execution error: Can’t make {2} into type record. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:8:11: execution error: Can’t make {2} into type record. (-1700)\n",
+   1
+  ]
+ },
+ "record_record": {
+  "h": [
+   "a:1, b:2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{a:1, b:2}\n",
+   "",
+   0
+  ]
+ },
+ "record_record_dup": {
+  "h": [
+   "a:1, b:3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{a:1, b:3}\n",
+   "",
+   0
+  ]
+ },
+ "text_boolean": {
+  "h": [
+   "xtrue\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"xtrue\"\n",
+   "",
+   0
+  ]
+ },
+ "text_class": {
+  "h": [
+   "xinteger\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"xinteger\"\n",
+   "",
+   0
+  ]
+ },
+ "text_empty_list": {
+  "h": [
+   "a\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a\"\n",
+   "",
+   0
+  ]
+ },
+ "text_list": {
+  "h": [
+   "abc\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"abc\"\n",
+   "",
+   0
+  ]
+ },
+ "text_list_of_numbers": {
+  "h": [
+   "n=12\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"n=12\"\n",
+   "",
+   0
+  ]
+ },
+ "text_missing": {
+  "h": [
+   "xmissing value\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"xmissing value\"\n",
+   "",
+   0
+  ]
+ },
+ "text_number": {
+  "h": [
+   "a1\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a1\"\n",
+   "",
+   0
+  ]
+ },
+ "text_real": {
+  "h": [
+   "a1,5\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a1,5\"\n",
+   "",
+   0
+  ]
+ },
+ "text_record": {
+  "h": [
+   "",
+   "SCRIPT:6:11: execution error: Can’t make {b:1} into type Unicode text. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:6:11: execution error: Can’t make {b:1} into type Unicode text. (-1700)\n",
+   1
+  ]
+ },
+ "text_text": {
+  "h": [
+   "abcd\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"abcd\"\n",
+   "",
+   0
+  ]
+ }
+}

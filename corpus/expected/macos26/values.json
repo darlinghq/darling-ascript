@@ -1,0 +1,926 @@
+{
+ "alias_class_name": {
+  "h": [
+   "alias\n",
+   "",
+   0
+  ],
+  "s": [
+   "alias\n",
+   "",
+   0
+  ]
+ },
+ "boolean_false": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "boolean_true": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "class_integer_above_max_literal": {
+  "h": [
+   "real\n",
+   "",
+   0
+  ],
+  "s": [
+   "real\n",
+   "",
+   0
+  ]
+ },
+ "class_integer_below_min": {
+  "h": [
+   "real\n",
+   "",
+   0
+  ],
+  "s": [
+   "real\n",
+   "",
+   0
+  ]
+ },
+ "class_of_boolean": {
+  "h": [
+   "boolean\n",
+   "",
+   0
+  ],
+  "s": [
+   "boolean\n",
+   "",
+   0
+  ]
+ },
+ "class_of_class": {
+  "h": [
+   "class\n",
+   "",
+   0
+  ],
+  "s": [
+   "class\n",
+   "",
+   0
+  ]
+ },
+ "class_of_constant": {
+  "h": [
+   "constant\n",
+   "",
+   0
+  ],
+  "s": [
+   "constant\n",
+   "",
+   0
+  ]
+ },
+ "class_of_date": {
+  "h": [
+   "date\n",
+   "",
+   0
+  ],
+  "s": [
+   "date\n",
+   "",
+   0
+  ]
+ },
+ "class_of_handler": {
+  "h": [
+   "handler\n",
+   "",
+   0
+  ],
+  "s": [
+   "handler\n",
+   "",
+   0
+  ]
+ },
+ "class_of_integer": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "class_of_list": {
+  "h": [
+   "list\n",
+   "",
+   0
+  ],
+  "s": [
+   "list\n",
+   "",
+   0
+  ]
+ },
+ "class_of_missing": {
+  "h": [
+   "class\n",
+   "",
+   0
+  ],
+  "s": [
+   "class\n",
+   "",
+   0
+  ]
+ },
+ "class_of_null": {
+  "h": [
+   "class\n",
+   "",
+   0
+  ],
+  "s": [
+   "class\n",
+   "",
+   0
+  ]
+ },
+ "class_of_pi": {
+  "h": [
+   "real\n",
+   "",
+   0
+  ],
+  "s": [
+   "real\n",
+   "",
+   0
+  ]
+ },
+ "class_of_real": {
+  "h": [
+   "real\n",
+   "",
+   0
+  ],
+  "s": [
+   "real\n",
+   "",
+   0
+  ]
+ },
+ "class_of_record": {
+  "h": [
+   "record\n",
+   "",
+   0
+  ],
+  "s": [
+   "record\n",
+   "",
+   0
+  ]
+ },
+ "class_of_script": {
+  "h": [
+   "script\n",
+   "",
+   0
+  ],
+  "s": [
+   "script\n",
+   "",
+   0
+  ]
+ },
+ "class_of_text": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "class_of_unicode_text": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "class_values": {
+  "h": [
+   "integer, real, text, list, record, boolean, date, string, number\n",
+   "",
+   0
+  ],
+  "s": [
+   "{integer, real, text, list, record, boolean, date, string, number}\n",
+   "",
+   0
+  ]
+ },
+ "constant_ask": {
+  "h": [
+   "yes, no, ask\n",
+   "",
+   0
+  ],
+  "s": [
+   "{yes, no, ask}\n",
+   "",
+   0
+  ]
+ },
+ "constant_linefeed": {
+  "h": [
+   "10\n",
+   "",
+   0
+  ],
+  "s": [
+   "10\n",
+   "",
+   0
+  ]
+ },
+ "constant_minutes": {
+  "h": [
+   "60, 3600, 86400, 604800\n",
+   "",
+   0
+  ],
+  "s": [
+   "{60, 3600, 86400, 604800}\n",
+   "",
+   0
+  ]
+ },
+ "constant_pi": {
+  "h": [
+   "3.14159265359\n",
+   "",
+   0
+  ],
+  "s": [
+   "3.14159265359\n",
+   "",
+   0
+  ]
+ },
+ "constant_quote": {
+  "h": [
+   "\"\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"\\\"\"\n",
+   "",
+   0
+  ]
+ },
+ "constant_return": {
+  "h": [
+   "13\n",
+   "",
+   0
+  ],
+  "s": [
+   "13\n",
+   "",
+   0
+  ]
+ },
+ "constant_space": {
+  "h": [
+   " \n",
+   "",
+   0
+  ],
+  "s": [
+   "\" \"\n",
+   "",
+   0
+  ]
+ },
+ "constant_tab": {
+  "h": [
+   "9\n",
+   "",
+   0
+  ],
+  "s": [
+   "9\n",
+   "",
+   0
+  ]
+ },
+ "constant_yes": {
+  "h": [
+   "yes\n",
+   "",
+   0
+  ],
+  "s": [
+   "yes\n",
+   "",
+   0
+  ]
+ },
+ "file_class_name": {
+  "h": [
+   "file\n",
+   "",
+   0
+  ],
+  "s": [
+   "file\n",
+   "",
+   0
+  ]
+ },
+ "integer": {
+  "h": [
+   "42\n",
+   "",
+   0
+  ],
+  "s": [
+   "42\n",
+   "",
+   0
+  ]
+ },
+ "integer_above_max_literal": {
+  "h": [
+   "5.36870912E+8\n",
+   "",
+   0
+  ],
+  "s": [
+   "5.36870912E+8\n",
+   "",
+   0
+  ]
+ },
+ "integer_max": {
+  "h": [
+   "536870911\n",
+   "",
+   0
+  ],
+  "s": [
+   "536870911\n",
+   "",
+   0
+  ]
+ },
+ "integer_min": {
+  "h": [
+   "-5.36870912E+8\n",
+   "",
+   0
+  ],
+  "s": [
+   "-5.36870912E+8\n",
+   "",
+   0
+  ]
+ },
+ "list_empty": {
+  "h": [
+   "\n",
+   "",
+   0
+  ],
+  "s": [
+   "{}\n",
+   "",
+   0
+  ]
+ },
+ "list_mixed": {
+  "h": [
+   "1, two, 3.0, true\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, \"two\", 3.0, true}\n",
+   "",
+   0
+  ]
+ },
+ "list_nested": {
+  "h": [
+   "1, 2, 3, x\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, {2, {3, \"x\"}}}\n",
+   "",
+   0
+  ]
+ },
+ "list_of_classes": {
+  "h": [
+   "integer, text\n",
+   "",
+   0
+  ],
+  "s": [
+   "{integer, text}\n",
+   "",
+   0
+  ]
+ },
+ "list_of_empty": {
+  "h": [
+   ",\n",
+   "",
+   0
+  ],
+  "s": [
+   "{{}, {}}\n",
+   "",
+   0
+  ]
+ },
+ "list_simple": {
+  "h": [
+   "1, 2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "list_with_missing": {
+  "h": [
+   "missing value, null\n",
+   "",
+   0
+  ],
+  "s": [
+   "{missing value, null}\n",
+   "",
+   0
+  ]
+ },
+ "missing_value": {
+  "h": [
+   "missing value\n",
+   "",
+   0
+  ],
+  "s": [
+   "missing value\n",
+   "",
+   0
+  ]
+ },
+ "months_class": {
+  "h": [
+   "class\n",
+   "",
+   0
+  ],
+  "s": [
+   "class\n",
+   "",
+   0
+  ]
+ },
+ "null_value": {
+  "h": [
+   "null\n",
+   "",
+   0
+  ],
+  "s": [
+   "null\n",
+   "",
+   0
+  ]
+ },
+ "property_label_result": {
+  "h": [
+   "class:integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "{class:integer}\n",
+   "",
+   0
+  ]
+ },
+ "real_12_digits": {
+  "h": [
+   "1.23456789123456E+8\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.23456789123456E+8\n",
+   "",
+   0
+  ]
+ },
+ "real_1e16": {
+  "h": [
+   "1.0E+16\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0E+16\n",
+   "",
+   0
+  ]
+ },
+ "real_1e4": {
+  "h": [
+   "1.0E+4\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0E+4\n",
+   "",
+   0
+  ]
+ },
+ "real_1e5": {
+  "h": [
+   "1.23456789E+5\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.23456789E+5\n",
+   "",
+   0
+  ]
+ },
+ "real_big_mult": {
+  "h": [
+   "1.0E+10\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0E+10\n",
+   "",
+   0
+  ]
+ },
+ "real_e_format_boundary": {
+  "h": [
+   "1.0E-3\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0E-3\n",
+   "",
+   0
+  ]
+ },
+ "real_e_neg_boundary": {
+  "h": [
+   "1.234E-4\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.234E-4\n",
+   "",
+   0
+  ]
+ },
+ "real_huge": {
+  "h": [
+   "",
+   "SCRIPT:11:19: execution error: The result of a numeric operation was too large. (-2702)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:11:19: execution error: The result of a numeric operation was too large. (-2702)\n",
+   1
+  ]
+ },
+ "real_huge_class": {
+  "h": [
+   "",
+   "SCRIPT:11:13: execution error: The result of a numeric operation was too large. (-2702)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:11:13: execution error: The result of a numeric operation was too large. (-2702)\n",
+   1
+  ]
+ },
+ "real_large": {
+  "h": [
+   "1.0E+15\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0E+15\n",
+   "",
+   0
+  ]
+ },
+ "real_neg_exponent_format": {
+  "h": [
+   "1.23E-4\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.23E-4\n",
+   "",
+   0
+  ]
+ },
+ "real_neg_small": {
+  "h": [
+   "-0.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "-0.5\n",
+   "",
+   0
+  ]
+ },
+ "real_precision": {
+  "h": [
+   "0.3\n",
+   "",
+   0
+  ],
+  "s": [
+   "0.3\n",
+   "",
+   0
+  ]
+ },
+ "real_third": {
+  "h": [
+   "0.333333333333\n",
+   "",
+   0
+  ],
+  "s": [
+   "0.333333333333\n",
+   "",
+   0
+  ]
+ },
+ "real_tiny": {
+  "h": [
+   "1.0E-6\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0E-6\n",
+   "",
+   0
+  ]
+ },
+ "real_whole": {
+  "h": [
+   "2.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "2.0\n",
+   "",
+   0
+  ]
+ },
+ "record_empty_list_value": {
+  "h": [
+   "a:\n",
+   "",
+   0
+  ],
+  "s": [
+   "{a:{}}\n",
+   "",
+   0
+  ]
+ },
+ "record_in_list": {
+  "h": [
+   "a:1, b:2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{{a:1}, {b:2}}\n",
+   "",
+   0
+  ]
+ },
+ "record_nested": {
+  "h": [
+   "a:b:c:1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{a:{b:{c:1}}}\n",
+   "",
+   0
+  ]
+ },
+ "record_pipe_label": {
+  "h": [
+   "hello world:1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{|hello world|:1}\n",
+   "",
+   0
+  ]
+ },
+ "record_reserved_labels": {
+  "h": [
+   "length:3, name:x\n",
+   "",
+   0
+  ],
+  "s": [
+   "{length:3, name:\"x\"}\n",
+   "",
+   0
+  ]
+ },
+ "record_simple": {
+  "h": [
+   "name:Bob, age:30\n",
+   "",
+   0
+  ],
+  "s": [
+   "{name:\"Bob\", age:30}\n",
+   "",
+   0
+  ]
+ },
+ "result_negative_zero": {
+  "h": [
+   "0.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0.0\n",
+   "",
+   0
+  ]
+ },
+ "text": {
+  "h": [
+   "hello\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"hello\"\n",
+   "",
+   0
+  ]
+ },
+ "text_class_string": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "text_empty": {
+  "h": [
+   "\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"\"\n",
+   "",
+   0
+  ]
+ },
+ "text_linefeed_result": {
+  "h": [
+   "a\nb\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a\nb\"\n",
+   "",
+   0
+  ]
+ },
+ "text_multiline_result": {
+  "h": [
+   "a\nb\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a\nb\"\n",
+   "",
+   0
+  ]
+ },
+ "text_with_quote": {
+  "h": [
+   "say \"hi\"\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"say \\\"hi\\\"\"\n",
+   "",
+   0
+  ]
+ },
+ "unicode_text_class": {
+  "h": [
+   "a\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a\"\n",
+   "",
+   0
+  ]
+ },
+ "weekday_constants": {
+  "h": [
+   "Monday, January\n",
+   "",
+   0
+  ],
+  "s": [
+   "{Monday, January}\n",
+   "",
+   0
+  ]
+ }
+}

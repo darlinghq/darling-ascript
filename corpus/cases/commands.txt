@@ -1,0 +1,115 @@
+@@ round_default
+round 2.5
+@@ round_default_odd
+round 3.5
+@@ round_negative_half
+round -2.5
+@@ round_up
+round 2.1 rounding up
+@@ round_down
+round 2.9 rounding down
+@@ round_down_negative
+round -2.1 rounding down
+@@ round_toward_zero
+round -2.9 rounding toward zero
+@@ round_as_taught
+round 2.5 rounding as taught in school
+@@ round_as_taught_negative
+round -2.5 rounding as taught in school
+@@ round_to_nearest
+round 3.5 rounding to nearest
+@@ round_integer
+round 3
+@@ round_class
+class of (round 2.4)
+@@ round_text
+round "2.6"
+@@ round_large
+round 1.0E+10
+@@ random_range_int
+set r to random number from 1 to 10
+r ≥ 1 and r ≤ 10 and class of r = integer
+@@ random_default_real
+set r to random number
+r ≥ 0 and r ≤ 1 and class of r = real
+@@ random_with_seed_repeatable
+set a to random number from 1 to 1000 with seed 42
+set b to random number from 1 to 1000 with seed 42
+a = b
+@@ random_real_range
+class of (random number from 1.0 to 2.0)
+@@ random_single_value
+random number from 5 to 5
+@@ random_number_upper
+set r to random number 10
+r ≥ 0 and r ≤ 10
+@@ random_upper_class
+class of (random number 10)
+@@ current_date_class
+class of (current date)
+@@ current_date_year_plausible
+year of (current date) > 2000
+@@ time_to_gmt_class
+class of (time to GMT)
+@@ time_to_gmt_multiple_of_900
+(time to GMT) mod 900
+@@ do_shell_script_echo
+do shell script "echo hello"
+@@ do_shell_script_multiline
+do shell script "printf 'a\\nb'"
+@@ do_shell_script_multiline_count
+count paragraphs of (do shell script "printf 'a\\nb\\nc'")
+@@ do_shell_script_newline_id
+id of character 2 of (do shell script "printf 'a\\nb'")
+@@ do_shell_script_without_altering
+id of character 2 of (do shell script "printf 'a\\nb'" without altering line endings)
+@@ do_shell_script_trailing_newline_stripped
+length of (do shell script "echo abc")
+@@ do_shell_script_without_altering_trailing
+length of (do shell script "echo abc" without altering line endings)
+@@ do_shell_script_exit_status
+do shell script "exit 3"
+@@ do_shell_script_exit_status_caught
+try
+	do shell script "echo out; echo err >&2; exit 2"
+on error e number n
+	{e, n}
+end try
+@@ do_shell_script_stderr_ignored
+do shell script "echo out; echo err >&2"
+@@ do_shell_script_quoted_form
+do shell script "printf %s " & quoted form of "it's ok"
+@@ do_shell_script_empty
+do shell script "true"
+@@ do_shell_script_unicode
+do shell script "printf 'č'"
+@@ do_shell_script_class
+class of (do shell script "echo 1")
+@@ do_shell_script_sh
+do shell script "echo $0 | sed 's|.*/||'"
+@@ do_shell_script_number_arg
+do shell script 5
+@@ do_shell_script_exit_status_127
+try
+	do shell script "nonexistentcommand_xyz 2>/dev/null"
+on error number n
+	n
+end try
+@@ ascii_character_128
+id of (ASCII character 128)
+@@ ascii_number_unicode
+ASCII number "č"
+@@ ascii_character_out_of_range
+ASCII character 300
+@@ offset_multichar
+offset of "cd" in "abcdcd"
+@@ offset_of_number
+offset of 3 in "123"
+@@ offset_in_list_error
+offset of 2 in {1, 2}
+@@ count_command_list
+count {1, 2} each integer
+@@ summarize_not_used
+1
+@@ path_to_unsupported_check
+class of "skip"

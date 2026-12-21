@@ -1,0 +1,188 @@
+// Copyright (C) 2026 Lubos Dolezel
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// The AppleScript runtime: script objects, handler calls, statement execution,
+// operators and coercions.
+
+#ifndef AS_RUNTIME_H
+#define AS_RUNTIME_H
+
+#include "ast.h"
+#include "host.h"
+#include "value.h"
+
+#include <map>
+#include <optional>
+#include <set>
+#include <string>
+#include <vector>
+
+namespace as {
+
+// A run-time error as AppleScript reports it (number, message and the optional
+// "from", "partial result" and "to" parts of the error command).
+struct ScriptError {
+	int number = -2700;
+	std::optional<Value> message;
+	std::optional<Value> from, partial, to;
+	bool hasRange = false;
+	bool noRange = false;
+	size_t b = 0, e = 0;
+
+	std::string messageText() const;
+};
+
+struct ScriptObject {
+	std::string name;
+	ScriptDefP def;
+	std::map<std::string, BoxP> props;          // lower-case name -> box
+	std::vector<std::string> propOrder;
+	std::map<std::string, HandlerDefP> handlers;
+	Value parent;                                 // inherited object (default: AppleScript)
+	std::shared_ptr<ScriptObject> lexical;        // enclosing script
+	std::set<std::string> globals;                // script-wide "global" declarations
+	bool isAppleScript = false;
+};
+typedef std::shared_ptr<ScriptObject> ScriptP;
+
+struct HandlerValue {
+	HandlerDefP def;
+	ScriptP owner;
+};
+
+struct Frame {
+	std::map<std::string, BoxP> locals;
+	std::set<std::string> globals;
+	ScriptP me;
+	ScriptP owner;
+	HandlerDefP handler;
+	std::optional<Value> result;     // result of the statement being executed
+	std::optional<Value> resultVar;  // what the "result" variable holds
+};
+
+Value deepCopy(const Value& v);
+
+// Date helpers (dates.cpp).  Seconds count from 1904-01-01 00:00 local time.
+struct DateParts {
+	int year, month, day, hours, minutes, seconds, weekday; // weekday: 1 = Sunday
+};
+DateParts splitDate(double secs);
+double joinDate(long long year, long long month, long long day, long long secsOfDay);
+
+// Helpers used by the value formatter.
+std::string formatDate(double secs);
+std::string scriptName(const Value& v);
+std::string handlerName(const Value& v);
+std::string posixToHFS(const std::string& posix);
+
+class Interpreter {
+public:
+	Interpreter(Host* host, LocaleSettings locale);
+	~Interpreter();
+
+	// Compiles and runs a script.  Returns the result (no value if the script produced
+	// none).  Throws SyntaxError or ScriptError.
+	std::optional<Value> run(const std::string& source);
+
+	void setRecursionLimit(int n) { maxDepth_ = n; }
+	Host* host() { return host_; }
+	const LocaleSettings& locale() const { return locale_; }
+
+	// ---- used by builtins ----
+	Value coerce(const Value& v, FourCC cls);
+	std::string toText(const Value& v);
+	double toNumber(const Value& v);
+	long long toInteger(const Value& v);
+	bool toBool(const Value& v);
+	Value deref(const Value& v);
+	unsigned flags() const { return flags_; }
+	Value textItemDelimiters() const { return tid_; }
+	std::vector<std::string> tidList();
+
+	[[noreturn]] void fail(int number, const std::string& msg);
+	[[noreturn]] void failAt(const Node* n, int number, const std::string& msg);
+	[[noreturn]] void cantMake(const Value& v, const std::string& typeName);
+
+	static Interpreter* current();
+
+private:
+	friend struct Builtins;
+	Host* host_;
+	LocaleSettings locale_;
+	ScriptP top_;
+	ScriptP appleScript_;
+	Frame* frame_ = nullptr;
+	std::vector<Value> tell_;
+	unsigned flags_;
+	Value tid_;
+	std::map<std::string, BoxP> globals_;
+	int depth_ = 0;
+	int maxDepth_ = 2000;
+	size_t curB_ = 0, curE_ = 0;
+	unsigned rngState_ = 0;
+	bool rngSeeded_ = false;
+
+	// script objects
+	ScriptP instantiate(const ScriptDefP& def, Frame* creator, const ScriptP& lexical);
+	ScriptP makeAppleScriptObject();
+
+	// statements
+	void execBlock(const NodeP& blk);
+	void exec(const NodeP& s);
+	void execRepeat(const NodeP& s);
+	void execTry(const NodeP& s);
+	void execError(const NodeP& s);
+	void assign(const NodeP& target, const Value& v, const NodeP& stmt);
+	void assignVar(const std::string& name, const std::optional<Value>& v);
+
+	// expressions
+	Value eval(const NodeP& n);
+	std::optional<Value> evalOpt(const NodeP& n);
+	Value evalVar(const NodeP& n);
+	Value evalProperty(const NodeP& n);
+	Value evalElement(const NodeP& n);
+	Value evalBinary(const NodeP& n);
+	std::optional<Value> evalCall(const NodeP& n);
+	std::optional<Value> evalCommand(const NodeP& n);
+	Value evalFileSpec(const NodeP& n);
+	Value evalRefTo(const NodeP& n);
+	Value implicitTarget();
+	BoxP lookupBox(const std::string& name, bool forWrite);
+	BoxP findProperty(const ScriptP& s, const std::string& lname, bool inherit);
+	void setCur(const Node* n);
+	void setCurSpec(const Node* n);
+
+	// handlers
+	std::optional<Value> callHandler(const HandlerDefP& h, const ScriptP& owner, const ScriptP& me,
+		const std::vector<Value>& args, const Node* call);
+	std::optional<Value> callLabeled(const HandlerDefP& h, const ScriptP& owner, const ScriptP& me,
+		const std::optional<Value>& direct, const std::vector<std::pair<std::string, Value>>& labels, const Node* call);
+	HandlerDefP findHandler(const ScriptP& s, const std::string& lname, ScriptP* owner);
+	void bindPattern(const NodeP& pattern, const Value& v);
+	std::optional<Value> runScript(const ScriptP& s);
+
+public:
+	// property and element access on values
+	Value getProperty(const Value& container, const RecordKey& key, const std::string& lname, const Node* n);
+	void setProperty(const Value& container, const RecordKey& key, const std::string& lname, const Value& v, const Node* n);
+	Value getElement(const Value& container, const NodeP& n, const Value& k1, const Value& k2);
+	Value resolveRef(const RefData& r);
+	void setRef(const RefData& r, const Value& v);
+	long long count(const Value& v, FourCC cls, const Node* n);
+	std::string describeSpec(const NodeP& n, const Value& k1, const Value& k2);
+
+	// operators
+	bool equals(const Value& a, const Value& b);
+	int compare(const Value& a, const Value& b, const Node* n);
+	bool contains(const Value& a, const Value& b);
+	bool startsWith(const Value& a, const Value& b, bool ends);
+	Value concat(const Value& a, const Value& b);
+	Value arith(const std::string& op, const Value& a, const Value& b);
+
+	// dates
+	double parseDate(const std::string& s, double base, bool* ok);
+};
+
+} // namespace as
+
+#endif

@@ -1,0 +1,80 @@
+@@ get_property
+name of {name:"Bob", age:3}
+@@ get_property_its
+set r to {x:1}
+r's x
+@@ get_missing_property
+set r to {x:1}
+y of r
+@@ set_property
+set r to {x:1}
+set x of r to 5
+r
+@@ add_property_error
+set r to {x:1}
+set y of r to 2
+r
+@@ count_record
+count {a:1, b:2}
+@@ length_record
+length of {a:1, b:2}
+@@ record_items_error
+item 1 of {a:1}
+@@ record_shares
+set a to {x:1}
+set b to a
+set x of b to 2
+a
+@@ record_copy
+set a to {x:1}
+copy a to b
+set x of b to 2
+a
+@@ record_pipe_label_access
+set r to {|my key|:3}
+|my key| of r
+@@ record_label_case
+set r to {ABC:1}
+abc of r
+@@ record_class_property
+class of {class:integer}
+@@ record_name_label
+{name:"x"}'s name
+@@ record_nested_access
+c of b of a of {a:{b:{c:"deep"}}}
+@@ record_nested_set
+set r to {a:{b:1}}
+set b of a of r to 2
+r
+@@ record_reserved_keyword_labels
+{id:1, length:2, contents:3}
+@@ record_list_value
+item 2 of l of {l:{1, 2}}
+@@ record_equality_with_extra
+{a:1, b:2} = {a:1}
+@@ record_concat_override
+{a:1} & {a:2}
+@@ record_as_list_values
+{x:1, y:"two"} as list
+@@ record_number_label_error
+{1:2}
+@@ record_duplicate_label
+{a:1, a:2}
+@@ record_items_class
+class of (items of {a:1})
+@@ record_properties_count
+count of (items of {a:1, b:2})
+@@ record_from_variable
+set k to 5
+{val:k, dbl:k * 2}
+@@ record_text_coercion_error
+{a:1} as text
+@@ record_with_handler_value
+on f()
+	return 1
+end f
+class of ({h:f})
+@@ record_unicode_label
+{|č|:1}
+@@ record_contents
+contents of {a:1}

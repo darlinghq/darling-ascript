@@ -1,0 +1,187 @@
+@@ date_build_year
+set d to current date
+set year of d to 2001
+year of d
+@@ date_components
+set d to current date
+set day of d to 1
+set year of d to 2010
+set month of d to 3
+set day of d to 15
+set time of d to 3661
+{year of d, month of d, day of d, hours of d, minutes of d, seconds of d, weekday of d, time of d}
+@@ date_month_class
+set d to current date
+set day of d to 1
+set month of d to 6
+class of (month of d)
+@@ date_month_as_integer
+set d to current date
+set day of d to 1
+set month of d to July
+(month of d) as integer
+@@ date_weekday_as_integer
+set d to current date
+set day of d to 1
+set year of d to 2024
+set month of d to 1
+weekday of d as integer
+@@ date_add_days
+set d to current date
+set day of d to 1
+set year of d to 2020
+set month of d to 2
+set day of d to 28
+set d2 to d + 1 * days
+{month of d2, day of d2}
+@@ date_leap_day
+set d to current date
+set day of d to 1
+set year of d to 2021
+set month of d to 2
+set day of d to 29
+{month of d, day of d}
+@@ date_subtract_dates
+set a to current date
+set b to a + 3600
+b - a
+@@ date_subtract_class
+set a to current date
+class of (a - a)
+@@ date_minus_number
+set a to current date
+class of (a - 60)
+@@ date_compare
+set a to current date
+a < a + 1
+@@ date_equal
+set a to current date
+copy a to b
+a = b
+@@ date_add_dates_error
+(current date) + (current date)
+@@ date_time_string_class
+class of (time string of (current date))
+@@ date_date_string_class
+class of (date string of (current date))
+@@ date_short_date_string_class
+class of (short date string of (current date))
+@@ date_set_shares
+set a to current date
+set b to a
+set year of b to 1999
+year of a
+@@ date_copy_independent
+set a to current date
+copy a to b
+set year of b to 1999
+(year of a) = 1999
+@@ date_constant_values
+{minutes, hours, days, weeks}
+@@ date_literal_iso
+set d to date "2000-01-02"
+class of d
+@@ date_format_fixed
+set d to current date
+set day of d to 1
+set year of d to 2000
+set month of d to 1
+set day of d to 2
+set time of d to 0
+d
+@@ date_format_fixed_afternoon
+set d to current date
+set day of d to 1
+set year of d to 2015
+set month of d to 7
+set day of d to 4
+set time of d to 13 * hours + 5 * minutes + 9
+d
+@@ date_string_fixed
+set d to current date
+set day of d to 1
+set year of d to 2000
+set month of d to 1
+set day of d to 2
+date string of d
+@@ time_string_fixed
+set d to current date
+set time of d to 13 * hours + 5 * minutes + 9
+time string of d
+@@ date_as_text_fixed
+set d to current date
+set day of d to 1
+set year of d to 2000
+set month of d to 1
+set day of d to 2
+set time of d to 0
+d as text
+@@ date_set_day_overflow
+set d to current date
+set day of d to 1
+set year of d to 2001
+set month of d to 1
+set day of d to 32
+{month of d, day of d}
+@@ date_month_names
+set d to current date
+set day of d to 1
+set out to {}
+repeat with m from 1 to 12
+	set month of d to m
+	set end of out to month of d
+end repeat
+out
+@@ date_weekday_names
+set d to current date
+set day of d to 1
+set year of d to 2024
+set month of d to 1
+set out to {}
+repeat with i from 1 to 7
+	set day of d to i
+	set end of out to weekday of d
+end repeat
+out
+@@ date_month_as_text
+January as text
+@@ date_weekday_text
+Tuesday as text
+@@ date_month_arith
+(February as integer) + 1
+@@ date_class_month_constant
+class of March
+@@ date_property_year_of_text_error
+year of "2000"
+@@ date_literal_parse_relative
+set d to current date
+set day of d to 1
+set year of d to 2000
+set month of d to 5
+set day of d to 6
+set time of d to 0
+set d2 to date "10:30" of d
+{day of d2, hours of d2, minutes of d2}
+@@ date_diff_days
+set a to current date
+set b to a + 10 * days
+(b - a) div days
+@@ date_add_negative
+set a to current date
+set day of a to 1
+set year of a to 2000
+set month of a to 3
+set day of a to 1
+set b to a - 1 * days
+{month of b, day of b}
+@@ date_seconds_property
+set d to current date
+set time of d to 59
+seconds of d
+@@ date_as_list
+class of ((current date) as list)
+@@ date_year_class
+class of (year of (current date))
+@@ date_coerce_from_iso_text
+set d to date "2019-03-04T05:06:07"
+{year of d, month of d as integer, day of d, hours of d, minutes of d, seconds of d}

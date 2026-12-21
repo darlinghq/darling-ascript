@@ -1,0 +1,902 @@
+{
+ "copy_destructure": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "copy_statement": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "exit_alone": {
+  "h": [
+   "done\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"done\"\n",
+   "",
+   0
+  ]
+ },
+ "exit_outside_repeat": {
+  "h": [
+   "",
+   "SCRIPT: execution error: Exit statement was not in a repeat loop. (-2755)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT: execution error: Exit statement was not in a repeat loop. (-2755)\n",
+   1
+  ]
+ },
+ "exit_repeat_nested": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "get_sets_result": {
+  "h": [
+   "abc\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"abc\"\n",
+   "",
+   0
+  ]
+ },
+ "get_statement": {
+  "h": [
+   "7\n",
+   "",
+   0
+  ],
+  "s": [
+   "7\n",
+   "",
+   0
+  ]
+ },
+ "if_else": {
+  "h": [
+   "b\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"b\"\n",
+   "",
+   0
+  ]
+ },
+ "if_else_if": {
+  "h": [
+   "two\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"two\"\n",
+   "",
+   0
+  ]
+ },
+ "if_else_if_no_else": {
+  "h": [
+   "none\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"none\"\n",
+   "",
+   0
+  ]
+ },
+ "if_end_only": {
+  "h": [
+   "x\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"x\"\n",
+   "",
+   0
+  ]
+ },
+ "if_false_no_result": {
+  "h": [
+   "",
+   "",
+   0
+  ],
+  "s": [
+   "",
+   "",
+   0
+  ]
+ },
+ "if_nested": {
+  "h": [
+   "b\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"b\"\n",
+   "",
+   0
+  ]
+ },
+ "if_non_boolean": {
+  "h": [
+   "",
+   "SCRIPT:3:4: execution error: Can’t make 1 into type boolean. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:3:4: execution error: Can’t make 1 into type boolean. (-1700)\n",
+   1
+  ]
+ },
+ "if_simple": {
+  "h": [
+   "yes\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"yes\"\n",
+   "",
+   0
+  ]
+ },
+ "if_single_line": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "if_single_line_return": {
+  "h": [
+   "early\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"early\"\n",
+   "",
+   0
+  ]
+ },
+ "if_text_true": {
+  "h": [
+   "",
+   "SCRIPT:3:9: execution error: Can’t make \"true\" into type boolean. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:3:9: execution error: Can’t make \"true\" into type boolean. (-1700)\n",
+   1
+  ]
+ },
+ "if_then_optional": {
+  "h": [
+   "no then\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"no then\"\n",
+   "",
+   0
+  ]
+ },
+ "if_with_and_condition": {
+  "h": [
+   "both\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"both\"\n",
+   "",
+   0
+  ]
+ },
+ "repeat_end": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "repeat_forever_exit": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "repeat_in_empty": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ },
+ "repeat_in_growing_list": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "repeat_in_list_class": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "repeat_in_list_compare": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ },
+ "repeat_in_list_compare_contents": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "repeat_in_list_contents": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_in_list_reference": {
+  "h": [
+   "item 1 of 1, 2, item 2 of 1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{item 1 of {1, 2}, item 2 of {1, 2}}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_in_list_set_modifies": {
+  "h": [
+   "10, 20\n",
+   "",
+   0
+  ],
+  "s": [
+   "{10, 20}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_in_record_error": {
+  "h": [
+   "",
+   "",
+   0
+  ],
+  "s": [
+   "",
+   "",
+   0
+  ]
+ },
+ "repeat_in_text": {
+  "h": [
+   "a, b, c\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\", \"c\"}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_in_variable_after": {
+  "h": [
+   "item 2 of 1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "item 2 of {1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_n_times": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "repeat_negative_times": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ },
+ "repeat_nested_exit_inner_only": {
+  "h": [
+   "1, 1, 2, 1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{{1, 1}, {2, 1}}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_real_times": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "repeat_text_times": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "repeat_until": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "repeat_until_complex": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "repeat_until_initially_true": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ },
+ "repeat_while": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_bound_evaluated_once": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_by": {
+  "h": [
+   "1, 4, 7, 10\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 4, 7, 10}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_by_zero": {
+  "h": [
+   "",
+   "",
+   142
+  ],
+  "s": [
+   "",
+   "",
+   142
+  ]
+ },
+ "repeat_with_down_without_by": {
+  "h": [
+   "\n",
+   "",
+   0
+  ],
+  "s": [
+   "{}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_from_to": {
+  "h": [
+   "1, 2, 3, 4\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2, 3, 4}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_large": {
+  "h": [
+   "50005000\n",
+   "",
+   0
+  ],
+  "s": [
+   "50005000\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_loop_variable_global": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_modify_var": {
+  "h": [
+   "1, 2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_negative_by": {
+  "h": [
+   "5, 3, 1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{5, 3, 1}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_real_bounds": {
+  "h": [
+   "",
+   "",
+   142
+  ],
+  "s": [
+   "",
+   "",
+   142
+  ]
+ },
+ "repeat_with_real_start": {
+  "h": [
+   "0, 1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{0, 1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_text_bounds": {
+  "h": [
+   "1, 2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_var_after": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_var_after_zero": {
+  "h": [
+   "",
+   "SCRIPT:49:50: execution error: The variable i is not defined. (-2753)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:49:50: execution error: The variable i is not defined. (-2753)\n",
+   1
+  ]
+ },
+ "repeat_zero_times": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ },
+ "result_after_handler_def": {
+  "h": [
+   "",
+   "",
+   0
+  ],
+  "s": [
+   "",
+   "",
+   0
+  ]
+ },
+ "result_after_if": {
+  "h": [
+   "branch\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"branch\"\n",
+   "",
+   0
+  ]
+ },
+ "result_after_repeat": {
+  "h": [
+   "inside\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"inside\"\n",
+   "",
+   0
+  ]
+ },
+ "result_after_set": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "return_nothing": {
+  "h": [
+   "",
+   "",
+   0
+  ],
+  "s": [
+   "",
+   "",
+   0
+  ]
+ },
+ "return_stops": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "return_value": {
+  "h": [
+   "42\n",
+   "",
+   0
+  ],
+  "s": [
+   "42\n",
+   "",
+   0
+  ]
+ },
+ "set_destructure_long": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "set_destructure_short_error": {
+  "h": [
+   "",
+   "SCRIPT:0:23: execution error: Can’t get item 3 of {1, 2}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:23: execution error: Can’t get item 3 of {1, 2}. (-1728)\n",
+   1
+  ]
+ },
+ "set_list_destructure": {
+  "h": [
+   "2, 1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2, 1}\n",
+   "",
+   0
+  ]
+ },
+ "set_list_destructure_swap": {
+  "h": [
+   "2, 1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2, 1}\n",
+   "",
+   0
+  ]
+ },
+ "set_record_destructure": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "set_result_value": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "set_returns_value": {
+  "h": [
+   "",
+   "SCRIPT:10:13: script error: Expected expression, “)”, etc. but found “set”. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:10:13: script error: Expected expression, “)”, etc. but found “set”. (-2741)\n",
+   1
+  ]
+ },
+ "single_line_if_else_not_allowed": {
+  "h": [
+   "",
+   "SCRIPT:13:19: script error: A “else” can’t go after this number. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:13:19: script error: A “else” can’t go after this number. (-2740)\n",
+   1
+  ]
+ },
+ "statement_on_same_line_error": {
+  "h": [
+   "",
+   "SCRIPT:9:14: script error: A “set” can’t go after this number. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:9:14: script error: A “set” can’t go after this number. (-2740)\n",
+   1
+  ]
+ },
+ "undefined_variable": {
+  "h": [
+   "",
+   "SCRIPT:0:1: execution error: The variable x is not defined. (-2753)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:1: execution error: The variable x is not defined. (-2753)\n",
+   1
+  ]
+ },
+ "undefined_variable_in_handler": {
+  "h": [
+   "",
+   "SCRIPT:15:17: execution error: The variable zz is not defined. (-2753)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:15:17: execution error: The variable zz is not defined. (-2753)\n",
+   1
+  ]
+ }
+}

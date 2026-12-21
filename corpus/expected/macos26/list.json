@@ -1,0 +1,1034 @@
+{
+ "back_item": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "concat_does_not_share": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1}\n",
+   "",
+   0
+  ]
+ },
+ "copy_does_not_share": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "copy_to_end": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "count": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "count_integers": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "count_of": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "count_text_elements": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "every_integer": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "every_item": {
+  "h": [
+   "1, a\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, \"a\"}\n",
+   "",
+   0
+  ]
+ },
+ "every_item_count_text": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "every_item_where_error": {
+  "h": [
+   "",
+   "SCRIPT:0:33: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:33: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ]
+ },
+ "every_list": {
+  "h": [
+   "2, 3, 4\n",
+   "",
+   0
+  ],
+  "s": [
+   "{{2}, {3, 4}}\n",
+   "",
+   0
+  ]
+ },
+ "every_text": {
+  "h": [
+   "a, b\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\"}\n",
+   "",
+   0
+  ]
+ },
+ "first_item": {
+  "h": [
+   "10\n",
+   "",
+   0
+  ],
+  "s": [
+   "10\n",
+   "",
+   0
+  ]
+ },
+ "first_of_empty": {
+  "h": [
+   "",
+   "SCRIPT:0:10: execution error: Can’t get item 1 of {}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:10: execution error: Can’t get item 1 of {}. (-1728)\n",
+   1
+  ]
+ },
+ "fourth_item": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "front_item": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "get_item": {
+  "h": [
+   "7\n",
+   "",
+   0
+  ],
+  "s": [
+   "7\n",
+   "",
+   0
+  ]
+ },
+ "integer_n": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "item_after": {
+  "h": [
+   "",
+   "SCRIPT: execution error: Can’t get item after 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT: execution error: Can’t get item after 1. (-1728)\n",
+   1
+  ]
+ },
+ "item_before": {
+  "h": [
+   "",
+   "SCRIPT: execution error: Can’t get item before 3. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT: execution error: Can’t get item before 3. (-1728)\n",
+   1
+  ]
+ },
+ "item_fractional_index": {
+  "h": [
+   "6\n",
+   "",
+   0
+  ],
+  "s": [
+   "6\n",
+   "",
+   0
+  ]
+ },
+ "item_n": {
+  "h": [
+   "20\n",
+   "",
+   0
+  ],
+  "s": [
+   "20\n",
+   "",
+   0
+  ]
+ },
+ "item_negative": {
+  "h": [
+   "30\n",
+   "",
+   0
+  ],
+  "s": [
+   "30\n",
+   "",
+   0
+  ]
+ },
+ "item_of_empty": {
+  "h": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get item 1 of {}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get item 1 of {}. (-1728)\n",
+   1
+  ]
+ },
+ "item_of_item": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "item_out_of_range": {
+  "h": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get item 4 of {10, 20, 30}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get item 4 of {10, 20, 30}. (-1728)\n",
+   1
+  ]
+ },
+ "item_real_index": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "item_text_index": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "item_zero": {
+  "h": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get item 0 of {10, 20, 30}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get item 0 of {10, 20, 30}. (-1728)\n",
+   1
+  ]
+ },
+ "items_after_property": {
+  "h": [
+   "2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "items_of": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "items_of_text_list": {
+  "h": [
+   "a, b\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\"}\n",
+   "",
+   0
+  ]
+ },
+ "items_range": {
+  "h": [
+   "2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "items_range_negative": {
+  "h": [
+   "2, 3, 4\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2, 3, 4}\n",
+   "",
+   0
+  ]
+ },
+ "items_range_out": {
+  "h": [
+   "",
+   "SCRIPT:0:14: execution error: Can’t get items 2 thru 9 of {1, 2, 3}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:14: execution error: Can’t get items 2 thru 9 of {1, 2, 3}. (-1728)\n",
+   1
+  ]
+ },
+ "items_range_reversed": {
+  "h": [
+   "2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "items_zero_range": {
+  "h": [
+   "",
+   "SCRIPT:0:14: execution error: Can’t get items 0 thru 1 of {1, 2}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:14: execution error: Can’t get items 0 thru 1 of {1, 2}. (-1728)\n",
+   1
+  ]
+ },
+ "last_item": {
+  "h": [
+   "30\n",
+   "",
+   0
+  ],
+  "s": [
+   "30\n",
+   "",
+   0
+  ]
+ },
+ "last_of_empty": {
+  "h": [
+   "",
+   "SCRIPT:0:9: execution error: Can’t get last item of {}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:9: execution error: Can’t get last item of {}. (-1728)\n",
+   1
+  ]
+ },
+ "last_text": {
+  "h": [
+   "",
+   "SCRIPT:5:9: script error: Expected class name but found “text”. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:5:9: script error: Expected class name but found “text”. (-2741)\n",
+   1
+  ]
+ },
+ "length": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "list_append_loop": {
+  "h": [
+   "1, 4, 9\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 4, 9}\n",
+   "",
+   0
+  ]
+ },
+ "list_contains_nested": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "list_equal_after_change": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "list_in_list": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "list_index_beyond_negative": {
+  "h": [
+   "",
+   "SCRIPT:0:7: execution error: Can’t get item -5 of {1, 2}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:7: execution error: Can’t get item -5 of {1, 2}. (-1728)\n",
+   1
+  ]
+ },
+ "list_index_variable": {
+  "h": [
+   "6\n",
+   "",
+   0
+  ],
+  "s": [
+   "6\n",
+   "",
+   0
+  ]
+ },
+ "list_item_as_text": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"1\"\n",
+   "",
+   0
+  ]
+ },
+ "list_large_count": {
+  "h": [
+   "1000\n",
+   "",
+   0
+  ],
+  "s": [
+   "1000\n",
+   "",
+   0
+  ]
+ },
+ "list_length_property": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "list_of_lists_count": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "list_of_records_property": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "list_prepend_concat": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "list_property_class": {
+  "h": [
+   "list\n",
+   "",
+   0
+  ],
+  "s": [
+   "list\n",
+   "",
+   0
+  ]
+ },
+ "list_record_item": {
+  "h": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get item 1 of {a:1}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get item 1 of {a:1}. (-1728)\n",
+   1
+  ]
+ },
+ "list_sum": {
+  "h": [
+   "10\n",
+   "",
+   0
+  ],
+  "s": [
+   "10\n",
+   "",
+   0
+  ]
+ },
+ "middle_item_even": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "middle_item_odd": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "nested_set": {
+  "h": [
+   "1, 0, 3, 4\n",
+   "",
+   0
+  ],
+  "s": [
+   "{{1, 0}, {3, 4}}\n",
+   "",
+   0
+  ]
+ },
+ "nested_shared": {
+  "h": [
+   "5, 5\n",
+   "",
+   0
+  ],
+  "s": [
+   "{{5}, {5}}\n",
+   "",
+   0
+  ]
+ },
+ "number_of_items": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "numbers_of": {
+  "h": [
+   "1, 2.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2.5}\n",
+   "",
+   0
+  ]
+ },
+ "reals_of": {
+  "h": [
+   "2.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2.5}\n",
+   "",
+   0
+  ]
+ },
+ "records_of": {
+  "h": [
+   "a:1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{{a:1}}\n",
+   "",
+   0
+  ]
+ },
+ "rest": {
+  "h": [
+   "2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "rest_empty": {
+  "h": [
+   "",
+   "SCRIPT:0:4: execution error: Can’t get rest of {}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:4: execution error: Can’t get rest of {}. (-1728)\n",
+   1
+  ]
+ },
+ "rest_property_syntax": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2}\n",
+   "",
+   0
+  ]
+ },
+ "rest_single": {
+  "h": [
+   "\n",
+   "",
+   0
+  ],
+  "s": [
+   "{}\n",
+   "",
+   0
+  ]
+ },
+ "reverse": {
+  "h": [
+   "3, 2, 1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{3, 2, 1}\n",
+   "",
+   0
+  ]
+ },
+ "reverse_empty": {
+  "h": [
+   "\n",
+   "",
+   0
+  ],
+  "s": [
+   "{}\n",
+   "",
+   0
+  ]
+ },
+ "reverse_property_syntax": {
+  "h": [
+   "2, 1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2, 1}\n",
+   "",
+   0
+  ]
+ },
+ "second_item": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "set_beginning": {
+  "h": [
+   "0, 1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{0, 1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "set_end": {
+  "h": [
+   "1, 2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "set_end_shares": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "set_item": {
+  "h": [
+   "1, 9, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 9, 3}\n",
+   "",
+   0
+  ]
+ },
+ "set_item_out_of_range": {
+  "h": [
+   "",
+   "SCRIPT:19:39: execution error: Can’t set item 5 of {1, 2, 3} to 9. (-10006)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:19:39: execution error: Can’t set item 5 of {1, 2, 3} to 9. (-10006)\n",
+   1
+  ]
+ },
+ "set_last_item": {
+  "h": [
+   "1, 5\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 5}\n",
+   "",
+   0
+  ]
+ },
+ "set_shares": {
+  "h": [
+   "9, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{9, 2}\n",
+   "",
+   0
+  ]
+ },
+ "some_item_class": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "some_item_empty": {
+  "h": [
+   "",
+   "SCRIPT:0:9: execution error: Can’t get some item of {}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:9: execution error: Can’t get some item of {}. (-1728)\n",
+   1
+  ]
+ },
+ "some_item_member": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "strings_of": {
+  "h": [
+   "a\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\"}\n",
+   "",
+   0
+  ]
+ },
+ "tenth_item_error": {
+  "h": [
+   "",
+   "SCRIPT:0:10: execution error: Can’t get item 10 of {1}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:10: execution error: Can’t get item 10 of {1}. (-1728)\n",
+   1
+  ]
+ }
+}

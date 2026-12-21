@@ -1,0 +1,316 @@
+@@ error_plain
+error "boom"
+@@ error_number
+error "boom" number 42
+@@ error_number_only
+error number -128
+@@ error_no_args
+error
+@@ error_number_known
+error number -1700
+@@ error_number_known_with_msg
+error "custom" number -1700
+@@ error_number_zero
+error "zero" number 0
+@@ error_from
+error "x" from 5
+@@ try_catch_message
+try
+	error "boom"
+on error msg
+	msg
+end try
+@@ try_catch_number
+try
+	error "boom" number 99
+on error msg number n
+	{msg, n}
+end try
+@@ try_catch_default_number
+try
+	error "boom"
+on error msg number n
+	n
+end try
+@@ try_catch_from
+try
+	error "boom" from {1, 2}
+on error number n from f
+	f
+end try
+@@ try_catch_partial_result
+try
+	error "boom" partial result {1, 2}
+on error partial result p
+	p
+end try
+@@ try_catch_to
+try
+	error "boom" to integer
+on error to t
+	t
+end try
+@@ try_catch_all_parts
+try
+	error "m" number 5 from "src" partial result {9} to list
+on error e number n from f partial result p to t
+	{e, n, f, p, t}
+end try
+@@ try_no_handler
+try
+	error "boom"
+end try
+"after"
+@@ try_no_error
+try
+	set x to 1
+on error
+	set x to 2
+end try
+x
+@@ try_result_value
+try
+	5
+end try
+@@ try_catch_divide_by_zero
+try
+	1 / 0
+on error e number n
+	{e, n}
+end try
+@@ try_catch_undefined
+try
+	undefinedThing
+on error e number n
+	{e, n}
+end try
+@@ try_catch_item_range
+try
+	item 9 of {1}
+on error e number n
+	{e, n}
+end try
+@@ try_catch_coerce
+try
+	"x" as integer
+on error e number n
+	{e, n}
+end try
+@@ try_catch_coerce_from_to
+try
+	"x" as integer
+on error number n from f to t
+	{f, t}
+end try
+@@ try_rethrow
+try
+	try
+		error "inner" number 7
+	on error e number n
+		error e & "!" number n + 1
+	end try
+on error e2 number n2
+	{e2, n2}
+end try
+@@ try_rethrow_uncaught
+try
+	error "inner" number 7
+on error e number n
+	error e number n
+end try
+@@ try_in_loop
+set c to 0
+repeat with i from 1 to 5
+	try
+		if i mod 2 = 0 then error "even"
+		set c to c + 1
+	end try
+end repeat
+c
+@@ try_exit_repeat_inside
+set i to 0
+repeat
+	try
+		set i to i + 1
+		if i = 3 then exit repeat
+	end try
+end repeat
+i
+@@ try_return_inside
+on f()
+	try
+		return "from try"
+	on error
+		return "error"
+	end try
+end f
+f()
+@@ try_handler_error_propagates
+on f()
+	error "deep" number 3
+end f
+try
+	f()
+on error e number n
+	{e, n}
+end try
+@@ uncaught_in_handler
+on f()
+	error "deep"
+end f
+f()
+@@ error_message_type_list
+error {1, 2}
+@@ error_message_number_as_message
+error 42
+@@ try_catch_message_class
+try
+	error 42
+on error e
+	class of e
+end try
+@@ error_number_text_coerce
+try
+	error "x" number "12"
+on error number n
+	n
+end try
+@@ error_number_real
+error "x" number 1.5
+@@ user_cancelled
+error number -128
+@@ try_on_error_no_var
+try
+	error "x"
+on error
+	"caught"
+end try
+@@ try_nested_inner_catches
+try
+	try
+		error "a"
+	on error
+		set r to "inner"
+	end try
+on error
+	set r to "outer"
+end try
+r
+@@ error_in_on_error_block
+try
+	error "a"
+on error
+	error "b" number 2
+end try
+@@ stack_overflow
+on f(n)
+	return f(n + 1)
+end f
+try
+	f(1)
+on error e number n
+	n
+end try
+@@ error_number_minus_2700
+try
+	error "x"
+on error number n
+	n
+end try
+@@ error_messages_record_access
+try
+	{a:1}'s b
+on error e number n
+	{e, n}
+end try
+@@ error_message_bad_list_index
+try
+	item 0 of {1}
+on error e number n
+	{e, n}
+end try
+@@ error_message_char_index
+try
+	character 10 of "abc"
+on error e number n
+	{e, n}
+end try
+@@ error_message_add_list
+try
+	{1, 2} + 1
+on error e number n
+	{e, n}
+end try
+@@ error_message_handler_args
+on f(a, b)
+	return a
+end f
+try
+	f(1)
+on error e number n
+	{e, n}
+end try
+@@ error_message_too_many_args
+on f(a)
+	return a
+end f
+f(1, 2)
+@@ error_message_not_a_handler
+set x to 5
+x()
+@@ error_message_undefined_handler
+undefinedHandler(1)
+@@ error_message_coerce_list_to_int
+{1, 2} as integer
+@@ error_number_known_messages
+set out to {}
+repeat with n in {-1700, -1728, -2753, -10006, -1708, -2701, -128, -50, -43, -1719}
+	try
+		error number n
+	on error e
+		set end of out to e
+	end try
+end repeat
+out
+@@ error_partial_result_uncaught
+error "x" partial result {1}
+@@ error_to_uncaught
+error "x" to integer
+@@ error_in_repeat_with_uncaught
+repeat with i from 1 to 3
+	if i = 2 then error "at two"
+end repeat
+@@ error_from_text
+error "x" from "y"
+@@ error_long_message
+error "a very long message that goes on and on to see whether osascript wraps or truncates anything in its error output at all"
+@@ error_message_unicode
+error "chyba č"
+@@ error_line_location
+set x to 1
+set y to 2
+error "on line three"
+@@ error_location_expression
+set x to 1
+set y to x + "abc"
+@@ error_location_list_item
+set l to {1, 2}
+set y to item 5 of l
+@@ error_location_handler
+on f()
+	error "inner"
+end f
+set z to 1
+f()
+@@ considering_parse_only
+considering application responses
+	1
+end considering
+@@ timeout_block_parse
+with timeout of 5 seconds
+	1 + 1
+end timeout
+@@ transaction_block_parse
+with transaction
+	2
+end transaction

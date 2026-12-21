@@ -1,0 +1,42 @@
+@@ and_tt
+true and true
+@@ and_tf
+true and false
+@@ or_ff
+false or false
+@@ or_ft
+false or true
+@@ not_true
+not true
+@@ not_false
+not false
+@@ precedence_not_and
+not false and false
+@@ precedence_and_or
+true or false and false
+@@ precedence_cmp_and
+1 < 2 and 3 < 4
+@@ short_circuit_and
+false and (1 / 0 = 1)
+@@ short_circuit_or
+true or (1 / 0 = 1)
+@@ and_non_boolean
+1 and true
+@@ or_non_boolean
+"x" or true
+@@ not_non_boolean
+not 1
+@@ and_text_true
+"true" and true
+@@ not_text_false
+not "false"
+@@ and_with_variable
+set a to true
+set b to false
+a and not b
+@@ boolean_from_comparison_chain
+(1 = 1) = (2 = 2)
+@@ not_not
+not not true
+@@ xor_via_ne
+true ≠ false

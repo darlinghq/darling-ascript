@@ -1,0 +1,338 @@
+@@ positional
+on add(a, b)
+	return a + b
+end add
+add(2, 3)
+@@ positional_no_args
+on f()
+	return "f"
+end f
+f()
+@@ implicit_return
+on f()
+	3 * 3
+end f
+f()
+@@ return_nothing
+on f()
+	return
+end f
+f()
+@@ empty_handler_result
+on f()
+end f
+f()
+@@ end_without_name
+on f()
+	return 1
+end
+f()
+@@ to_keyword
+to g()
+	return "g"
+end g
+g()
+@@ recursion
+on fact(n)
+	if n ≤ 1 then return 1
+	return n * fact(n - 1)
+end fact
+fact(10)
+@@ recursion_fib
+on fib(n)
+	if n < 2 then return n
+	return fib(n - 1) + fib(n - 2)
+end fib
+fib(15)
+@@ local_scope
+set x to 1
+on f()
+	set x to 2
+	return x
+end f
+{f(), x}
+@@ global_scope
+global x
+set x to 1
+on f()
+	set x to 2
+end f
+f()
+x
+@@ global_declared_in_handler
+on f()
+	global gg
+	set gg to 5
+end f
+f()
+gg
+@@ toplevel_not_visible_in_handler
+set y to 1
+on f()
+	return y
+end f
+f()
+@@ property_visible_in_handler
+property p : 10
+on f()
+	return p + 1
+end f
+f()
+@@ property_set_in_handler
+property p : 10
+on f()
+	set p to 20
+end f
+f()
+p
+@@ local_declaration
+on f()
+	local a
+	set a to 3
+	return a
+end f
+f()
+@@ local_undefined_use
+on f()
+	local a
+	return a
+end f
+f()
+@@ handler_as_value
+on f()
+	return "called"
+end f
+set g to f
+g()
+@@ handler_passed
+on twice(x)
+	return x * 2
+end twice
+on apply(h, v)
+	script s
+		property fn : h
+	end script
+	return s's fn(v)
+end apply
+apply(twice, 4)
+@@ labeled_of
+on area of r
+	return (width of r) * (height of r)
+end area
+area of {width:3, height:4}
+@@ labeled_given
+on greet given name:n, greeting:g
+	return g & ", " & n
+end greet
+greet given greeting:"Hi", name:"Bob"
+@@ labeled_given_with_boolean
+on f given flag:b
+	return b
+end f
+f with flag
+@@ labeled_without
+on f given flag:b
+	return b
+end f
+f without flag
+@@ labeled_prepositions
+on move from a to b
+	return {a, b}
+end move
+move from 1 to 2
+@@ labeled_direct_and_given
+on fmt of x given suffix:s
+	return (x as text) & s
+end fmt
+fmt of 5 given suffix:"!"
+@@ labeled_multiple_prepositions
+on f at a by b thru c
+	return a + b + c
+end f
+f at 1 by 2 thru 3
+@@ labeled_in_on
+on f in a on b
+	return a & b
+end f
+f in "x" on "y"
+@@ labeled_with_direct_param_no_of
+on double x
+	return x * 2
+end double
+double 4
+@@ labeled_order_independent
+on f from a to b
+	return a - b
+end f
+f to 1 from 10
+@@ my_call
+on f()
+	return 1
+end f
+my f()
+@@ tell_me_call
+on f()
+	return 7
+end f
+tell me to f()
+@@ handler_in_expression
+on sq(x)
+	return x * x
+end sq
+sq(3) + sq(4)
+@@ handler_list_param
+on first_of(l)
+	return item 1 of l
+end first_of
+first_of({9, 8})
+@@ handler_modifies_list_arg
+on f(l)
+	set end of l to 3
+end f
+set a to {1, 2}
+f(a)
+a
+@@ handler_reassign_param
+on f(x)
+	set x to 99
+end f
+set a to 1
+f(a)
+a
+@@ handler_record_param
+on f(r)
+	return name of r
+end f
+f({name:"z"})
+@@ handler_pattern_param
+on f({a, b})
+	return a + b
+end f
+f({1, 2})
+@@ handler_record_pattern_param
+on f({x:a, y:b})
+	return a - b
+end f
+f({y:1, x:5})
+@@ run_handler_explicit
+on run
+	return "running"
+end run
+@@ run_handler_with_toplevel_error
+on run
+	return 1
+end run
+2
+@@ run_handler_call_others
+on run
+	return helper()
+end run
+on helper()
+	return "helped"
+end helper
+@@ handler_name_case_insensitive
+on MyHandler()
+	return 1
+end MyHandler
+myhandler()
+@@ handler_call_before_definition
+f()
+on f()
+	return "later"
+end f
+@@ handler_redefinition_error
+on f()
+	return 1
+end f
+on f()
+	return 2
+end f
+f()
+@@ handler_shadows_variable
+on f()
+	return 1
+end f
+set f to 5
+f
+@@ handler_varargs_error
+on f(a, b)
+	return a
+end f
+f(1, 2, 3)
+@@ handler_param_names_overlap_global
+global v
+set v to 1
+on f(v)
+	return v
+end f
+f(5)
+@@ handler_returns_list
+on f()
+	return {1, {a:2}}
+end f
+f()
+@@ handler_return_in_loop
+on f()
+	repeat with i from 1 to 10
+		if i = 4 then return i
+	end repeat
+	return 0
+end f
+f()
+@@ handler_deep_recursion
+on f(n)
+	if n = 0 then return 0
+	return 1 + f(n - 1)
+end f
+f(500)
+@@ handler_given_missing_param
+on f given a:x, b:y
+	return x
+end f
+f given a:1
+@@ handler_given_extra_param
+on f given a:x
+	return x
+end f
+f given a:1, b:2
+@@ handler_labeled_call_with_parens
+on f of x
+	return x
+end f
+f of (1 + 1)
+@@ handler_with_parameters_and_my
+property base : 100
+on f(x)
+	return my base + x
+end f
+f(1)
+@@ handler_named_like_command
+on count_things(l)
+	return count l
+end count_things
+count_things({1, 2})
+@@ handler_optional_param_default
+on f(a, b : 7)
+	return a + b
+end f
+f(1)
+@@ handler_inside_tell_me
+on f()
+	return "x"
+end f
+tell me
+	f()
+end tell
+@@ handler_call_in_tell_block_needs_my
+on f()
+	return "x"
+end f
+tell {1, 2}
+	my f()
+end tell
+@@ handler_result_variable
+on f()
+	3
+end f
+f()
+result

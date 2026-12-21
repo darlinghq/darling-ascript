@@ -1,0 +1,76 @@
+@@ text_text
+"ab" & "cd"
+@@ text_number
+"a" & 1
+@@ text_real
+"a" & 1.5
+@@ number_text
+1 & "a"
+@@ number_number
+1 & 2
+@@ list_list
+{1, 2} & {3}
+@@ list_item
+{1, 2} & 3
+@@ item_list
+0 & {1, 2}
+@@ list_nested_list
+{1} & {{2, 3}}
+@@ text_list
+"a" & {"b", "c"}
+@@ list_text
+{"a"} & "b"
+@@ record_record
+{a:1} & {b:2}
+@@ record_record_dup
+{a:1} & {a:2, b:3}
+@@ record_list
+{a:1} & {2}
+@@ list_record
+{1} & {a:2}
+@@ text_boolean
+"x" & true
+@@ boolean_text
+true & "x"
+@@ text_missing
+"x" & missing value
+@@ text_class
+"x" & integer
+@@ text_list_of_numbers
+"n=" & {1, 2}
+@@ text_empty_list
+"a" & {}
+@@ empty_list_empty_list
+{} & {}
+@@ text_record
+"a" & {b:1}
+@@ chain
+"a" & "b" & "c" & 1
+@@ precedence_add_concat
+"a" & 1 + 2
+@@ precedence_concat_compare
+"a" & "b" = "ab"
+@@ class_text_number
+class of ("a" & 1)
+@@ class_number_text
+class of (1 & "a")
+@@ real_concat_format
+"x" & 0.1
+@@ big_real_concat
+"x" & 1.0E+20
+@@ int_concat_large
+"x" & 536870912
+@@ date_concat_class
+class of ("x" & (current date))
+@@ list_ref_concat
+set l to {1}
+set l2 to l & 2
+{l, l2}
+@@ concat_to_variable_in_loop
+set s to ""
+repeat with i from 1 to 5
+	set s to s & i
+end repeat
+s
+@@ concat_neg_number
+"a" & -1

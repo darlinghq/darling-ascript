@@ -1,0 +1,185 @@
+@@ tell_list_count
+tell {1, 2, 3}
+	count
+end tell
+@@ tell_list_item
+tell {1, 2, 3}
+	item 2
+end tell
+@@ tell_text_words
+tell "a b"
+	words
+end tell
+@@ tell_to_list
+tell {4, 5} to get item 1
+@@ tell_record_property
+tell {x:3} to get x
+@@ tell_nested
+tell {1, {2, 3}}
+	tell item 2
+		item 1
+	end tell
+end tell
+@@ tell_me_block
+tell me
+	1 + 1
+end tell
+@@ tell_its
+tell {1, 2}
+	its length
+end tell
+@@ tell_end_tell_short
+tell {1}
+	count
+end
+@@ using_terms_from_parse
+using terms from scripting additions
+	1 + 2
+end using terms from
+@@ reference_to
+set l to {1, 2}
+set r to a reference to item 1 of l
+set item 1 of l to 5
+contents of r
+@@ reference_to_class
+set l to {1, 2}
+set r to a reference to l
+class of r
+@@ reference_display
+set l to {1, 2}
+set r to a reference to item 1 of l
+r
+@@ reference_to_variable_display
+set x to 3
+set r to a reference to x
+r
+@@ reference_set_contents
+set x to 3
+set r to a reference to x
+set contents of r to 8
+x
+@@ reference_arith
+set l to {10}
+set r to a reference to item 1 of l
+r + 1
+@@ reference_ref_to_short
+set l to {1}
+set r to ref l
+count r
+@@ reference_to_property
+property p : 1
+set r to a reference to p
+set contents of r to 7
+p
+@@ contents_of_value
+contents of 5
+@@ count_with_each
+count each item of {1, 2}
+@@ get_property_of_value_error
+foo of 5
+@@ length_of_number_error
+length of 5
+@@ count_of_number
+count 5
+@@ log_statement
+log "hello"
+5
+@@ log_list
+log {1, "a"}
+6
+@@ log_returns
+log "x"
+@@ parenthesized_command
+(count {1, 2}) + 1
+@@ count_precedence
+count {1, 2} + 1
+@@ length_precedence
+length of {1, 2} + 1
+@@ of_chain
+item 1 of item 2 of {{1}, {2, 3}}
+@@ its_chain
+{{1}, {2, 3}}'s item 2's item 1
+@@ in_synonym_of
+item 2 in {4, 5}
+@@ property_class_of_list
+{1, 2}'s class
+@@ number_of
+number of {1, 2, 3}
+@@ every_item_range_of_ref
+items 1 thru 2 of items 2 thru 4 of {1, 2, 3, 4}
+@@ apostrophe_s_text
+"abc"'s length
+@@ deep_expression
+((((((1 + 2) * 3) - 4) / 5) div 1) mod 7) ^ 2
+@@ string_constant_quote
+quote & "x" & quote
+@@ my_property_toplevel
+property v : 4
+my v
+@@ its_toplevel
+property v : 4
+its v
+@@ applescript_version_class
+class of AppleScript's version
+@@ applescript_name
+name of AppleScript
+@@ applescript_class
+class of AppleScript
+@@ applescript_minutes
+AppleScript's minutes
+@@ result_of_get_constant
+get pi
+@@ count_text_items_list
+count text items of {"a"}
+@@ list_set_via_tell
+set l to {1, 2}
+tell l to set item 1 to 5
+l
+@@ assignment_to_literal_error
+set 1 to 2
+@@ copy_list_deep
+set a to {{1}}
+copy a to b
+set item 1 of item 1 of b to 9
+a
+@@ set_list_reference_items
+set l to {1, 2, 3}
+set r to items 1 thru 2 of l
+set item 1 of l to 0
+r
+@@ is_equal_ignoring_case_text_list
+{"A", "b"} = {"a", "B"}
+@@ global_property_init_expr
+property p : 2 + 3
+p
+@@ property_list_init
+property p : {1, {2}}
+p
+@@ property_record_init
+property p : {a:1}
+a of p
+@@ property_after_use
+set x to q
+property q : 3
+x
+@@ multiple_properties
+property a : 1
+property b : 2
+a + b
+@@ class_of_reference_item
+class of (item 1 of {1})
+@@ text_returned_by_count_class
+class of (count {1})
+@@ comment_in_middle_of_expression
+1 + -- comment here
+2
+@@ numeric_ident_error
+set 1x to 2
+@@ keyword_as_variable_error
+set if to 1
+@@ empty_statement_lines
+set a to 1
+
+set b to 2
+
+a + b

@@ -1,0 +1,371 @@
+@@ if_simple
+if 1 < 2 then
+	"yes"
+end if
+@@ if_false_no_result
+set x to 5
+if false then
+	set x to 1
+end if
+@@ if_else
+if 1 > 2 then
+	"a"
+else
+	"b"
+end if
+@@ if_else_if
+set x to 2
+if x = 1 then
+	"one"
+else if x = 2 then
+	"two"
+else
+	"other"
+end if
+@@ if_single_line
+if true then set x to 3
+x
+@@ if_single_line_return
+if true then return "early"
+"late"
+@@ if_end_only
+if true then
+	"x"
+end
+@@ if_non_boolean
+if 1 then
+	"x"
+end if
+@@ if_text_true
+if "true" then
+	"x"
+end if
+@@ if_then_optional
+if true
+	"no then"
+end if
+@@ if_nested
+set r to ""
+if true then
+	if false then
+		set r to "a"
+	else
+		set r to "b"
+	end if
+end if
+r
+@@ repeat_forever_exit
+set i to 0
+repeat
+	set i to i + 1
+	if i = 5 then exit repeat
+end repeat
+i
+@@ repeat_n_times
+set i to 0
+repeat 4 times
+	set i to i + 1
+end repeat
+i
+@@ repeat_zero_times
+set i to 0
+repeat 0 times
+	set i to i + 1
+end repeat
+i
+@@ repeat_negative_times
+set i to 0
+repeat -2 times
+	set i to i + 1
+end repeat
+i
+@@ repeat_real_times
+set i to 0
+repeat 2.6 times
+	set i to i + 1
+end repeat
+i
+@@ repeat_text_times
+set i to 0
+repeat "3" times
+	set i to i + 1
+end repeat
+i
+@@ repeat_while
+set i to 0
+repeat while i < 3
+	set i to i + 1
+end repeat
+i
+@@ repeat_until
+set i to 0
+repeat until i ≥ 3
+	set i to i + 1
+end repeat
+i
+@@ repeat_until_initially_true
+set i to 0
+repeat until true
+	set i to i + 1
+end repeat
+i
+@@ repeat_with_from_to
+set s to {}
+repeat with i from 1 to 4
+	set end of s to i
+end repeat
+s
+@@ repeat_with_by
+set s to {}
+repeat with i from 1 to 10 by 3
+	set end of s to i
+end repeat
+s
+@@ repeat_with_negative_by
+set s to {}
+repeat with i from 5 to 1 by -2
+	set end of s to i
+end repeat
+s
+@@ repeat_with_down_without_by
+set s to {}
+repeat with i from 5 to 1
+	set end of s to i
+end repeat
+s
+@@ repeat_with_real_bounds
+set s to {}
+repeat with i from 1 to 2 by 0.5
+	set end of s to i
+end repeat
+s
+@@ repeat_with_real_start
+set s to {}
+repeat with i from 0.5 to 2
+	set end of s to i
+end repeat
+s
+@@ repeat_with_var_after
+repeat with i from 1 to 3
+end repeat
+i
+@@ repeat_with_var_after_zero
+set i to 99
+repeat with i from 1 to 0
+end repeat
+i
+@@ repeat_with_modify_var
+set s to {}
+repeat with i from 1 to 3
+	set end of s to i
+	set i to 10
+end repeat
+s
+@@ repeat_with_bound_evaluated_once
+set n to 3
+set c to 0
+repeat with i from 1 to n
+	set n to 10
+	set c to c + 1
+end repeat
+c
+@@ repeat_with_by_zero
+repeat with i from 1 to 3 by 0
+end repeat
+@@ repeat_with_text_bounds
+set s to {}
+repeat with i from "1" to "3"
+	set end of s to i
+end repeat
+s
+@@ repeat_in_list_reference
+set s to {}
+repeat with x in {1, 2}
+	set end of s to x
+end repeat
+s
+@@ repeat_in_list_contents
+set s to {}
+repeat with x in {1, 2}
+	set end of s to contents of x
+end repeat
+s
+@@ repeat_in_list_class
+set r to missing value
+repeat with x in {1}
+	set r to class of x
+end repeat
+r
+@@ repeat_in_list_compare
+set c to 0
+repeat with x in {1, 2, 3}
+	if x = 2 then set c to c + 1
+end repeat
+c
+@@ repeat_in_list_compare_contents
+set c to 0
+repeat with x in {1, 2, 3}
+	if contents of x = 2 then set c to c + 1
+end repeat
+c
+@@ repeat_in_list_set_modifies
+set l to {1, 2}
+repeat with x in l
+	set contents of x to x * 10
+end repeat
+l
+@@ repeat_in_text
+set s to {}
+repeat with c in "abc"
+	set end of s to contents of c
+end repeat
+s
+@@ repeat_in_record_error
+repeat with x in {a:1}
+end repeat
+@@ repeat_in_empty
+set c to 0
+repeat with x in {}
+	set c to c + 1
+end repeat
+c
+@@ repeat_in_growing_list
+set l to {1, 2}
+set c to 0
+repeat with x in l
+	set c to c + 1
+	if c < 5 then set end of l to 0
+end repeat
+c
+@@ repeat_in_variable_after
+repeat with x in {1, 2}
+end repeat
+x
+@@ exit_repeat_nested
+set c to 0
+repeat 3 times
+	repeat
+		set c to c + 1
+		exit repeat
+	end repeat
+end repeat
+c
+@@ exit_outside_repeat
+exit repeat
+@@ exit_alone
+repeat 3 times
+	exit
+end repeat
+"done"
+@@ repeat_end
+set i to 0
+repeat 2 times
+	set i to i + 1
+end
+i
+@@ return_value
+return 42
+@@ return_nothing
+return
+@@ return_stops
+return 1
+2
+@@ result_after_set
+set x to 5
+@@ result_after_if
+set x to 1
+if x = 1 then
+	"branch"
+end if
+@@ result_after_repeat
+repeat 2 times
+	"inside"
+end repeat
+@@ result_after_handler_def
+on f()
+	return 1
+end f
+@@ get_statement
+get 3 + 4
+@@ get_sets_result
+get "abc"
+result
+@@ copy_statement
+copy 5 to x
+x
+@@ set_list_destructure
+set {a, b} to {1, 2}
+{b, a}
+@@ set_list_destructure_swap
+set a to 1
+set b to 2
+set {a, b} to {b, a}
+{a, b}
+@@ set_record_destructure
+set {x:a, y:b} to {y:2, x:1}
+{a, b}
+@@ set_destructure_short_error
+set {a, b, c} to {1, 2}
+@@ set_destructure_long
+set {a, b} to {1, 2, 3}
+{a, b}
+@@ copy_destructure
+copy {1, 2} to {a, b}
+a + b
+@@ set_returns_value
+set x to (set y to 3)
+x
+@@ set_result_value
+set x to 3
+result
+@@ undefined_variable
+x + 1
+@@ undefined_variable_in_handler
+on f()
+	return zz
+end f
+f()
+@@ repeat_with_loop_variable_global
+global g
+set g to 0
+repeat with g from 1 to 3
+end repeat
+g
+@@ repeat_nested_exit_inner_only
+set s to {}
+repeat with i from 1 to 2
+	repeat with j from 1 to 3
+		if j = 2 then exit repeat
+		set end of s to {i, j}
+	end repeat
+end repeat
+s
+@@ repeat_with_large
+set c to 0
+repeat with i from 1 to 10000
+	set c to c + i
+end repeat
+c
+@@ repeat_until_complex
+set {a, b} to {0, 10}
+repeat until a > b or a = 5
+	set a to a + 1
+end repeat
+a
+@@ if_with_and_condition
+if 1 = 1 and 2 = 2 then
+	"both"
+end if
+@@ if_else_if_no_else
+set x to 9
+set r to "none"
+if x = 1 then
+	set r to "one"
+else if x = 2 then
+	set r to "two"
+end if
+r
+@@ single_line_if_else_not_allowed
+if true then 1 else 2
+@@ statement_on_same_line_error
+set x to 1 set y to 2

@@ -1,0 +1,614 @@
+{
+ "ascii_character_128": {
+  "h": [
+   "196\n",
+   "",
+   0
+  ],
+  "s": [
+   "196\n",
+   "",
+   0
+  ]
+ },
+ "ascii_character_out_of_range": {
+  "h": [
+   "",
+   "SCRIPT:0:19: execution error: Invalid range. (-1720)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:19: execution error: Invalid range. (-1720)\n",
+   1
+  ]
+ },
+ "ascii_number_unicode": {
+  "h": [
+   "99\n",
+   "",
+   0
+  ],
+  "s": [
+   "99\n",
+   "",
+   0
+  ]
+ },
+ "count_command_list": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "current_date_class": {
+  "h": [
+   "date\n",
+   "",
+   0
+  ],
+  "s": [
+   "date\n",
+   "",
+   0
+  ]
+ },
+ "current_date_year_plausible": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_class": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_echo": {
+  "h": [
+   "hello\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"hello\"\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_empty": {
+  "h": [
+   "\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"\"\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_exit_status": {
+  "h": [
+   "",
+   "SCRIPT:0:24: execution error: The command exited with a non-zero status. (3)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:24: execution error: The command exited with a non-zero status. (3)\n",
+   1
+  ]
+ },
+ "do_shell_script_exit_status_127": {
+  "h": [
+   "127\n",
+   "",
+   0
+  ],
+  "s": [
+   "127\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_exit_status_caught": {
+  "h": [
+   "err, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"err\", 2}\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_multiline": {
+  "h": [
+   "a\nb\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a\nb\"\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_multiline_count": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_newline_id": {
+  "h": [
+   "13\n",
+   "",
+   0
+  ],
+  "s": [
+   "13\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_number_arg": {
+  "h": [
+   "",
+   "SCRIPT:0:17: execution error: sh: 5: command not found (127)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:17: execution error: sh: 5: command not found (127)\n",
+   1
+  ]
+ },
+ "do_shell_script_quoted_form": {
+  "h": [
+   "it's ok\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"it's ok\"\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_sh": {
+  "h": [
+   "sh\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"sh\"\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_stderr_ignored": {
+  "h": [
+   "out\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"out\"\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_trailing_newline_stripped": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_unicode": {
+  "h": [
+   "č\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"č\"\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_without_altering": {
+  "h": [
+   "10\n",
+   "",
+   0
+  ],
+  "s": [
+   "10\n",
+   "",
+   0
+  ]
+ },
+ "do_shell_script_without_altering_trailing": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "offset_in_list_error": {
+  "h": [
+   "",
+   "SCRIPT:0:21: execution error: Can’t make {1, 2} into type string. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:21: execution error: Can’t make {1, 2} into type string. (-1700)\n",
+   1
+  ]
+ },
+ "offset_multichar": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "offset_of_number": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "path_to_unsupported_check": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "random_default_real": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "random_number_upper": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "random_range_int": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "random_real_range": {
+  "h": [
+   "real\n",
+   "",
+   0
+  ],
+  "s": [
+   "real\n",
+   "",
+   0
+  ]
+ },
+ "random_single_value": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "random_upper_class": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "random_with_seed_repeatable": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "round_as_taught": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "round_as_taught_negative": {
+  "h": [
+   "-3\n",
+   "",
+   0
+  ],
+  "s": [
+   "-3\n",
+   "",
+   0
+  ]
+ },
+ "round_class": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "round_default": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "round_default_odd": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "round_down": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "round_down_negative": {
+  "h": [
+   "-3\n",
+   "",
+   0
+  ],
+  "s": [
+   "-3\n",
+   "",
+   0
+  ]
+ },
+ "round_integer": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "round_large": {
+  "h": [
+   "1.410065408E+9\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.410065408E+9\n",
+   "",
+   0
+  ]
+ },
+ "round_negative_half": {
+  "h": [
+   "-2\n",
+   "",
+   0
+  ],
+  "s": [
+   "-2\n",
+   "",
+   0
+  ]
+ },
+ "round_text": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "round_to_nearest": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "round_toward_zero": {
+  "h": [
+   "-2\n",
+   "",
+   0
+  ],
+  "s": [
+   "-2\n",
+   "",
+   0
+  ]
+ },
+ "round_up": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "summarize_not_used": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "time_to_gmt_class": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "time_to_gmt_multiple_of_900": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ }
+}

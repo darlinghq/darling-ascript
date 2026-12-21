@@ -1,0 +1,250 @@
+@@ character_n
+character 2 of "hello"
+@@ character_negative
+character -1 of "hello"
+@@ character_out_of_range
+character 10 of "hello"
+@@ character_zero
+character 0 of "hello"
+@@ first_character
+first character of "hello"
+@@ last_character
+last character of "hello"
+@@ middle_character
+middle character of "hello"
+@@ second_character
+second character of "hello"
+@@ third_word
+third word of "one two three four"
+@@ tenth_word
+tenth word of "a b"
+@@ every_character
+every character of "abc"
+@@ characters_of
+characters of "abc"
+@@ characters_range
+characters 2 thru 4 of "abcdef"
+@@ characters_range_through
+characters 2 through 3 of "abcdef"
+@@ text_range
+text 2 thru 4 of "abcdef"
+@@ text_range_negative
+text 2 thru -2 of "abcdef"
+@@ text_range_reversed
+text 4 thru 2 of "abcdef"
+@@ text_range_out_of_bounds
+text 2 thru 10 of "abc"
+@@ text_from_to
+text from character 2 to character 3 of "abcd"
+@@ word_n
+word 2 of "Hello, big world!"
+@@ words_of
+words of "Hello, big world! It's 3.5 o'clock"
+@@ words_punctuation
+words of "a-b c_d e.f"
+@@ words_numbers
+words of "1,000 and 2.5"
+@@ every_word_count
+count every word of "a b c"
+@@ word_range
+words 2 thru 3 of "a b c d"
+@@ text_words_range
+text from word 2 to word 3 of "a b c d"
+@@ paragraph_n
+paragraph 2 of ("a" & return & "b" & return & "c")
+@@ paragraphs_mixed_endings
+paragraphs of ("a" & return & "b" & linefeed & "c" & return & linefeed & "d")
+@@ paragraphs_trailing_newline
+paragraphs of ("a" & linefeed)
+@@ paragraphs_empty
+paragraphs of ""
+@@ count_paragraphs_empty_lines
+count paragraphs of ("a" & linefeed & linefeed & "b")
+@@ count_text
+count "hello"
+@@ count_of_text
+count of "hello"
+@@ length_of_text
+length of "hello"
+@@ text_length_property
+"hello"'s length
+@@ count_characters
+count characters of "hello"
+@@ count_words
+count words of "a b  c"
+@@ number_of_words
+number of words in "a b c"
+@@ text_items_default
+text items of "a,b"
+@@ text_items_tid
+set AppleScript's text item delimiters to ","
+set r to text items of "a,b,,c"
+set AppleScript's text item delimiters to ""
+r
+@@ text_item_n_tid
+set text item delimiters to ","
+set r to text item 2 of "a,b,c"
+set text item delimiters to ""
+r
+@@ tid_multiple
+set AppleScript's text item delimiters to {",", ";"}
+set r to text items of "a,b;c"
+set AppleScript's text item delimiters to ""
+r
+@@ tid_get_default
+AppleScript's text item delimiters
+@@ tid_class
+class of AppleScript's text item delimiters
+@@ tid_join
+set AppleScript's text item delimiters to "-"
+set r to {"a", "b", "c"} as text
+set AppleScript's text item delimiters to ""
+r
+@@ tid_replace_idiom
+set s to "one two three"
+set AppleScript's text item delimiters to " "
+set parts to text items of s
+set AppleScript's text item delimiters to "_"
+set r to parts as text
+set AppleScript's text item delimiters to ""
+r
+@@ tid_case_sensitivity
+set AppleScript's text item delimiters to "B"
+set r to text items of "abcABC"
+set AppleScript's text item delimiters to ""
+r
+@@ tid_considering_case
+set AppleScript's text item delimiters to "B"
+considering case
+	set r to text items of "abcABC"
+end considering
+set AppleScript's text item delimiters to ""
+r
+@@ tid_text_items_range
+set AppleScript's text item delimiters to ","
+set r to text items 2 thru 3 of "a,b,c,d"
+set AppleScript's text item delimiters to ""
+r
+@@ tid_text_range_items
+set AppleScript's text item delimiters to ","
+set r to text from text item 2 to text item 3 of "a,b,c,d"
+set AppleScript's text item delimiters to ""
+r
+@@ tid_empty_string_items
+set AppleScript's text item delimiters to ","
+set r to text items of ""
+set AppleScript's text item delimiters to ""
+r
+@@ id_of_character
+id of "A"
+@@ id_of_text
+id of "AB"
+@@ character_id
+character id 65
+@@ character_id_list
+character id {72, 105}
+@@ string_id_emoji
+id of "😀"
+@@ ascii_character
+ASCII character 65
+@@ ascii_number
+ASCII number "a"
+@@ ascii_number_empty_string
+ASCII number ""
+@@ offset_found
+offset of "lo" in "hello"
+@@ offset_not_found
+offset of "z" in "hello"
+@@ offset_case
+offset of "L" in "hello"
+@@ offset_considering_case
+considering case
+	offset of "L" in "hello"
+end considering
+@@ offset_empty
+offset of "" in "abc"
+@@ quoted_form
+quoted form of "it's"
+@@ quoted_form_plain
+quoted form of "abc"
+@@ text_reverse_idiom
+(reverse of characters of "abc") as text
+@@ reverse_text_error
+reverse of "abc"
+@@ rest_of_text_error
+rest of "abc"
+@@ text_contents
+contents of "abc"
+@@ every_character_where_not_supported
+characters 1 thru 2 of "abc" as text
+@@ text_item_minus_one
+set AppleScript's text item delimiters to "/"
+set r to text item -1 of "a/b/c"
+set AppleScript's text item delimiters to ""
+r
+@@ set_character_error
+set s to "abc"
+set character 1 of s to "x"
+s
+@@ some_character_class
+class of (some character of "abc")
+@@ text_ref_concat
+character 1 of "abc" & "z"
+@@ word_with_apostrophe
+word 1 of "don't stop"
+@@ words_unicode
+words of "čau světe"
+@@ text_class_of_character
+class of character 1 of "abc"
+@@ characters_class
+class of characters of "abc"
+@@ string_comparison_identifier
+"abc" is "abc"
+@@ count_unicode_combining
+count characters of ("e" & character id 769)
+@@ count_emoji_flag
+count characters of "🇨🇿"
+@@ text_of_number
+text 1 thru 2 of 12345
+@@ character_of_number
+character 1 of 123
+@@ word_of_list_error
+word 1 of {1, 2}
+@@ last_word
+last word of "one two three"
+@@ text_beginning_end
+{beginning of "abc", end of "abc"}
+@@ text_index_real
+character 2.0 of "abc"
+@@ text_index_string
+character "2" of "abc"
+@@ text_items_range_no_tid
+text items 1 thru 2 of "a b c"
+@@ text_upper_not_builtin
+"abc" as uppercase
+@@ number_of_characters_where
+number of characters of "abcd"
+@@ every_text_item
+set AppleScript's text item delimiters to ":"
+set r to every text item of "a:b"
+set AppleScript's text item delimiters to ""
+r
+@@ text_item_count_tid
+set AppleScript's text item delimiters to ":"
+set r to count text items of "a:b:c"
+set AppleScript's text item delimiters to ""
+r
+@@ tid_list_coerce_nested
+set AppleScript's text item delimiters to "+"
+set r to {1, {2, 3}} as text
+set AppleScript's text item delimiters to ""
+r
+@@ tid_number_delimiter
+set AppleScript's text item delimiters to 1
+set r to text items of "a1b"
+set AppleScript's text item delimiters to ""
+r
+@@ text_text_range_words
+text from word 1 to word 2 of "  one, two three"
+@@ paragraph_last
+last paragraph of ("a" & linefeed & "b")

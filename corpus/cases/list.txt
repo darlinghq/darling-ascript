@@ -1,0 +1,219 @@
+@@ item_n
+item 2 of {10, 20, 30}
+@@ item_negative
+item -1 of {10, 20, 30}
+@@ item_out_of_range
+item 4 of {10, 20, 30}
+@@ item_zero
+item 0 of {10, 20, 30}
+@@ item_of_empty
+item 1 of {}
+@@ first_item
+first item of {10, 20, 30}
+@@ last_item
+last item of {10, 20, 30}
+@@ middle_item_odd
+middle item of {1, 2, 3}
+@@ middle_item_even
+middle item of {1, 2, 3, 4}
+@@ items_range
+items 2 thru 3 of {1, 2, 3, 4}
+@@ items_range_reversed
+items 3 thru 2 of {1, 2, 3, 4}
+@@ items_range_negative
+items 2 thru -1 of {1, 2, 3, 4}
+@@ items_range_out
+items 2 thru 9 of {1, 2, 3}
+@@ items_of
+items of {1, 2}
+@@ every_item
+every item of {1, "a"}
+@@ rest
+rest of {1, 2, 3}
+@@ rest_single
+rest of {1}
+@@ rest_empty
+rest of {}
+@@ reverse
+reverse of {1, 2, 3}
+@@ reverse_empty
+reverse of {}
+@@ length
+length of {1, 2, 3}
+@@ count
+count {1, 2, 3}
+@@ count_of
+count of {1, {2, 3}}
+@@ number_of_items
+number of items in {1, 2}
+@@ count_integers
+count integers of {1, "a", 2, 3.0}
+@@ every_integer
+every integer of {1, "a", 2, 3.0}
+@@ every_text
+every text of {1, "a", 2, "b"}
+@@ strings_of
+strings of {1, "a"}
+@@ reals_of
+reals of {1, 2.5}
+@@ every_list
+lists of {1, {2}, {3, 4}}
+@@ records_of
+records of {1, {a:1}}
+@@ numbers_of
+numbers of {1, 2.5, "x"}
+@@ integer_n
+integer 2 of {"a", 1, "b", 2}
+@@ last_text
+last text of {"a", 1, "b", 2}
+@@ count_text_elements
+count text of {"a", 1}
+@@ set_item
+set l to {1, 2, 3}
+set item 2 of l to 9
+l
+@@ set_item_out_of_range
+set l to {1, 2, 3}
+set item 5 of l to 9
+l
+@@ set_end
+set l to {1, 2}
+set end of l to 3
+l
+@@ set_beginning
+set l to {1, 2}
+set beginning of l to 0
+l
+@@ copy_to_end
+set l to {1}
+copy 2 to end of l
+l
+@@ set_last_item
+set l to {1, 2}
+set last item of l to 5
+l
+@@ set_shares
+set a to {1, 2}
+set b to a
+set item 1 of b to 9
+a
+@@ copy_does_not_share
+set a to {1, 2}
+copy a to b
+set item 1 of b to 9
+a
+@@ set_end_shares
+set a to {1}
+set b to a
+set end of b to 2
+a
+@@ concat_does_not_share
+set a to {1}
+set b to a
+set b to b & 2
+a
+@@ nested_set
+set l to {{1, 2}, {3, 4}}
+set item 2 of item 1 of l to 0
+l
+@@ nested_shared
+set inner to {1}
+set l to {inner, inner}
+set item 1 of inner to 5
+l
+@@ list_contains_nested
+{{1, 2}, 3} contains {{1, 2}}
+@@ some_item_class
+class of (some item of {1, 2, 3})
+@@ some_item_member
+{1, 2, 3} contains (some item of {1, 2, 3})
+@@ some_item_empty
+some item of {}
+@@ item_real_index
+item 1.0 of {5, 6}
+@@ item_text_index
+item "1" of {5, 6}
+@@ item_fractional_index
+item 1.5 of {5, 6}
+@@ list_index_variable
+set i to 2
+item i of {5, 6}
+@@ item_of_item
+item 1 of item 2 of {1, {2, 3}}
+@@ items_of_text_list
+items 1 thru 2 of {"a", "b", "c"}
+@@ list_equal_after_change
+set a to {1}
+set b to {1}
+a = b
+@@ list_length_property
+{1, 2}'s length
+@@ reverse_property_syntax
+{1, 2}'s reverse
+@@ rest_property_syntax
+{1, 2}'s rest
+@@ list_property_class
+class of {1}
+@@ list_of_lists_count
+count of {{}, {}, {}}
+@@ every_item_where_error
+every item of {1, 2} where it > 1
+@@ list_item_as_text
+(item 1 of {1, 2}) as text
+@@ list_in_list
+{1, 2} is in {{1, 2}, 3}
+@@ list_append_loop
+set l to {}
+repeat with i from 1 to 3
+	set end of l to i * i
+end repeat
+l
+@@ list_prepend_concat
+set l to {2}
+set l to {1} & l
+l
+@@ list_sum
+set total to 0
+repeat with n in {1, 2, 3, 4}
+	set total to total + n
+end repeat
+total
+@@ list_large_count
+set l to {}
+repeat 1000 times
+	set end of l to 1
+end repeat
+count l
+@@ first_of_empty
+first item of {}
+@@ last_of_empty
+last item of {}
+@@ list_index_beyond_negative
+item -5 of {1, 2}
+@@ items_zero_range
+items 0 thru 1 of {1, 2}
+@@ every_item_count_text
+count (every text of {"a", 1, "b"})
+@@ get_item
+get item 1 of {7}
+@@ list_record_item
+item 1 of {a:1}
+@@ list_of_records_property
+a of item 1 of {{a:5}}
+@@ items_after_property
+set l to {1, 2, 3}
+items 2 thru -1 of l
+@@ second_item
+second item of {1, 2, 3}
+@@ fourth_item
+fourth item of {1, 2, 3, 4, 5}
+@@ tenth_item_error
+tenth item of {1}
+@@ front_item
+front item of {1, 2}
+@@ back_item
+back item of {1, 2}
+@@ item_after
+item after item 1 of {1, 2, 3}
+@@ item_before
+item before item 3 of {1, 2, 3}

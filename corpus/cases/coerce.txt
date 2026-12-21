@@ -1,0 +1,159 @@
+@@ int_as_text
+42 as text
+@@ real_as_text
+3.5 as text
+@@ real_whole_as_text
+3.0 as text
+@@ big_real_as_text
+1.0E+20 as text
+@@ small_real_as_text
+1.0E-5 as text
+@@ text_as_integer
+"42" as integer
+@@ text_real_as_integer
+"3.7" as integer
+@@ text_as_real
+"3.25" as real
+@@ text_as_number
+"3" as number
+@@ text_as_number_class
+class of ("3.5" as number)
+@@ text_bad_as_integer
+"abc" as integer
+@@ text_empty_as_integer
+"" as integer
+@@ real_as_integer_round
+3.7 as integer
+@@ real_as_integer_half
+2.5 as integer
+@@ real_as_integer_half_odd
+3.5 as integer
+@@ real_as_integer_neg
+-2.5 as integer
+@@ real_big_as_integer
+1.0E+10 as integer
+@@ int_as_real
+3 as real
+@@ int_as_list
+3 as list
+@@ text_as_list
+"abc" as list
+@@ list_as_text
+{1, 2, 3} as text
+@@ list_as_text_tid
+set AppleScript's text item delimiters to ", "
+set r to {1, 2, 3} as text
+set AppleScript's text item delimiters to ""
+r
+@@ list_nested_as_text
+{1, {2, 3}, "a"} as text
+@@ list_single_as_integer
+{5} as integer
+@@ list_multi_as_integer
+{5, 6} as integer
+@@ record_as_list
+{a:1, b:2} as list
+@@ list_as_record
+{1, 2} as record
+@@ bool_as_text
+true as text
+@@ text_true_as_boolean
+"true" as boolean
+@@ text_yes_as_boolean
+"yes" as boolean
+@@ text_false_as_boolean
+"FALSE" as boolean
+@@ int_as_boolean
+1 as boolean
+@@ int0_as_boolean
+0 as boolean
+@@ bool_as_integer
+true as integer
+@@ missing_as_text
+missing value as text
+@@ class_as_text
+integer as text
+@@ text_as_string
+class of ("x" as string)
+@@ int_as_string
+5 as string
+@@ list_as_list
+{1} as list
+@@ record_as_record
+{a:1} as record
+@@ int_as_number
+class of (5 as number)
+@@ real_as_number
+class of (5.5 as number)
+@@ number_as_class
+5 as class
+@@ text_as_date_class
+class of (date "1/1/2000")
+@@ list_coerce_items
+{"1", "2"} as list
+@@ text_as_text
+"x" as text
+@@ coerce_to_unknown
+1 as record
+@@ text_as_constant
+"x" as constant
+@@ negative_text_as_integer
+"-12" as integer
+@@ plus_text_as_integer
+"+12" as integer
+@@ spaces_text_as_number
+" 12 " as number
+@@ hex_text_as_number
+"0x10" as number
+@@ text_exponent_as_number
+"1.5e3" as number
+@@ real_text_formatting
+"1.0E+3" as real
+@@ real_as_text_twelve_digits
+123456789012.0 as text
+@@ real_as_text_neg
+-0.5 as text
+@@ list_of_reals_as_text
+{1.5, 2.0} as text
+@@ int_as_unicode_text
+5 as Unicode text
+@@ coerce_precedence
+"1" & 2 as integer
+@@ coerce_paren
+("1" & 2) as integer
+@@ string_as_reference
+"a" as reference
+@@ as_list_of_list
+{{1}} as list
+@@ integer_as_real_class
+class of (1 as real)
+@@ text_as_list_class
+class of ("" as list)
+@@ empty_list_as_text
+{} as text
+@@ missing_as_list
+missing value as list
+@@ number_with_comma_as_real
+"1,000" as real
+@@ coerce_record_text_error
+{a:1} as text
+@@ real_inf_as_integer
+1.0E+300 as integer
+@@ date_as_text_class
+class of ((current date) as text)
+@@ date_as_real_error
+(current date) as real
+@@ alias_text_as_file_spec
+class of ("/tmp" as POSIX file)
+@@ posix_file_display
+POSIX file "/tmp/x.txt"
+@@ posix_file_class
+class of POSIX file "/tmp/x.txt"
+@@ posix_path_of_file
+POSIX path of (POSIX file "/tmp/x.txt")
+@@ posix_file_as_text
+(POSIX file "/tmp/x.txt") as text
+@@ hfs_path_to_posix
+POSIX path of "Macintosh HD:Users:x"
+@@ file_spec_string
+file "Macintosh HD:tmp:x"

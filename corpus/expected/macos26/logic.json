@@ -1,0 +1,242 @@
+{
+ "and_non_boolean": {
+  "h": [
+   "",
+   "SCRIPT:0:1: execution error: Can’t make 1 into type boolean. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:1: execution error: Can’t make 1 into type boolean. (-1700)\n",
+   1
+  ]
+ },
+ "and_text_true": {
+  "h": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t make \"true\" into type boolean. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t make \"true\" into type boolean. (-1700)\n",
+   1
+  ]
+ },
+ "and_tf": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "and_tt": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "and_with_variable": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "boolean_from_comparison_chain": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "not_false": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "not_non_boolean": {
+  "h": [
+   "",
+   "SCRIPT:4:5: execution error: Can’t make 1 into type boolean. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:4:5: execution error: Can’t make 1 into type boolean. (-1700)\n",
+   1
+  ]
+ },
+ "not_not": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "not_text_false": {
+  "h": [
+   "",
+   "SCRIPT:4:11: execution error: Can’t make \"false\" into type boolean. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:4:11: execution error: Can’t make \"false\" into type boolean. (-1700)\n",
+   1
+  ]
+ },
+ "not_true": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "or_ff": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "or_ft": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "or_non_boolean": {
+  "h": [
+   "",
+   "SCRIPT:0:3: execution error: Can’t make \"x\" into type boolean. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:3: execution error: Can’t make \"x\" into type boolean. (-1700)\n",
+   1
+  ]
+ },
+ "precedence_and_or": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "precedence_cmp_and": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "precedence_not_and": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "short_circuit_and": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "short_circuit_or": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "xor_via_ne": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ }
+}

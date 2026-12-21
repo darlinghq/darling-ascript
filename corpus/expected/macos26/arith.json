@@ -1,0 +1,902 @@
+{
+ "add_constant_minutes": {
+  "h": [
+   "180\n",
+   "",
+   0
+  ],
+  "s": [
+   "180\n",
+   "",
+   0
+  ]
+ },
+ "add_date_number": {
+  "h": [
+   "date\n",
+   "",
+   0
+  ],
+  "s": [
+   "date\n",
+   "",
+   0
+  ]
+ },
+ "add_int": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "add_real": {
+  "h": [
+   "5.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5.5\n",
+   "",
+   0
+  ]
+ },
+ "add_reals_whole": {
+  "h": [
+   "5.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "5.0\n",
+   "",
+   0
+  ]
+ },
+ "big_int_text_coerce": {
+  "h": [
+   "1,099511627776E+12\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"1,099511627776E+12\"\n",
+   "",
+   0
+  ]
+ },
+ "big_real_format": {
+  "h": [
+   "1.099511627776E+12\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.099511627776E+12\n",
+   "",
+   0
+  ]
+ },
+ "boolean_add": {
+  "h": [
+   "",
+   "SCRIPT:7:8: execution error: Can’t make true into type number. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:7:8: execution error: Can’t make true into type number. (-1700)\n",
+   1
+  ]
+ },
+ "chain_mixed": {
+  "h": [
+   "5.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "5.0\n",
+   "",
+   0
+  ]
+ },
+ "div_by_zero_div": {
+  "h": [
+   "",
+   "SCRIPT:6:7: execution error: Can’t divide 1.0 by zero. (-2701)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:6:7: execution error: Can’t divide 1.0 by zero. (-2701)\n",
+   1
+  ]
+ },
+ "div_by_zero_mod": {
+  "h": [
+   "",
+   "SCRIPT:6:7: execution error: Can’t divide 1.0 by zero. (-2701)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:6:7: execution error: Can’t divide 1.0 by zero. (-2701)\n",
+   1
+  ]
+ },
+ "div_by_zero_real": {
+  "h": [
+   "",
+   "SCRIPT:6:7: execution error: Can’t divide 1.5 by zero. (-2701)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:6:7: execution error: Can’t divide 1.5 by zero. (-2701)\n",
+   1
+  ]
+ },
+ "div_by_zero_slash": {
+  "h": [
+   "",
+   "SCRIPT:4:5: execution error: Can’t divide 1.0 by zero. (-2701)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:4:5: execution error: Can’t divide 1.0 by zero. (-2701)\n",
+   1
+  ]
+ },
+ "div_class": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "div_int": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "div_negative": {
+  "h": [
+   "-3\n",
+   "",
+   0
+  ],
+  "s": [
+   "-3\n",
+   "",
+   0
+  ]
+ },
+ "div_negative_both": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "div_real": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "div_result_class": {
+  "h": [
+   "real\n",
+   "",
+   0
+  ],
+  "s": [
+   "real\n",
+   "",
+   0
+  ]
+ },
+ "div_slash_frac": {
+  "h": [
+   "3.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "3.5\n",
+   "",
+   0
+  ]
+ },
+ "div_slash_int": {
+  "h": [
+   "2.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "2.0\n",
+   "",
+   0
+  ]
+ },
+ "double_negation": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "hours_days_weeks": {
+  "h": [
+   "3600, 86400, 604800\n",
+   "",
+   0
+  ],
+  "s": [
+   "{3600, 86400, 604800}\n",
+   "",
+   0
+  ]
+ },
+ "int_div_large": {
+  "h": [
+   "333333333\n",
+   "",
+   0
+  ],
+  "s": [
+   "333333333\n",
+   "",
+   0
+  ]
+ },
+ "large_sum": {
+  "h": [
+   "1.0E+9\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0E+9\n",
+   "",
+   0
+  ]
+ },
+ "list_add": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "list_add_list": {
+  "h": [
+   "",
+   "SCRIPT:9:15: execution error: Can’t make {1, 2} into type number. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:9:15: execution error: Can’t make {1, 2} into type number. (-1700)\n",
+   1
+  ]
+ },
+ "list_single_mul": {
+  "h": [
+   "6\n",
+   "",
+   0
+  ],
+  "s": [
+   "6\n",
+   "",
+   0
+  ]
+ },
+ "missing_add": {
+  "h": [
+   "",
+   "SCRIPT:0:17: execution error: Can’t get missing value 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:17: execution error: Can’t get missing value 1. (-1728)\n",
+   1
+  ]
+ },
+ "mod_int": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "mod_negative_left": {
+  "h": [
+   "-1\n",
+   "",
+   0
+  ],
+  "s": [
+   "-1\n",
+   "",
+   0
+  ]
+ },
+ "mod_negative_right": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "mod_real": {
+  "h": [
+   "1.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.5\n",
+   "",
+   0
+  ]
+ },
+ "mod_zero_real": {
+  "h": [
+   "",
+   "SCRIPT:6:9: execution error: Can’t divide 5.0 by zero. (-2701)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:6:9: execution error: Can’t divide 5.0 by zero. (-2701)\n",
+   1
+  ]
+ },
+ "mul": {
+  "h": [
+   "42\n",
+   "",
+   0
+  ],
+  "s": [
+   "42\n",
+   "",
+   0
+  ]
+ },
+ "mul_neg_zero": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ },
+ "mul_real": {
+  "h": [
+   "6.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "6.0\n",
+   "",
+   0
+  ]
+ },
+ "negative_mod_real": {
+  "h": [
+   "-1.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "-1.5\n",
+   "",
+   0
+  ]
+ },
+ "overflow_add": {
+  "h": [
+   "536870912\n",
+   "",
+   0
+  ],
+  "s": [
+   "536870912\n",
+   "",
+   0
+  ]
+ },
+ "overflow_add_class": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "overflow_mul": {
+  "h": [
+   "1.0E+9\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0E+9\n",
+   "",
+   0
+  ]
+ },
+ "overflow_mul_class": {
+  "h": [
+   "real\n",
+   "",
+   0
+  ],
+  "s": [
+   "real\n",
+   "",
+   0
+  ]
+ },
+ "overflow_neg": {
+  "h": [
+   "-5.36870913E+8\n",
+   "",
+   0
+  ],
+  "s": [
+   "-5.36870913E+8\n",
+   "",
+   0
+  ]
+ },
+ "overflow_unary": {
+  "h": [
+   "real\n",
+   "",
+   0
+  ],
+  "s": [
+   "real\n",
+   "",
+   0
+  ]
+ },
+ "parens": {
+  "h": [
+   "20\n",
+   "",
+   0
+  ],
+  "s": [
+   "20\n",
+   "",
+   0
+  ]
+ },
+ "pow": {
+  "h": [
+   "1024.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "1024.0\n",
+   "",
+   0
+  ]
+ },
+ "pow_class": {
+  "h": [
+   "real\n",
+   "",
+   0
+  ],
+  "s": [
+   "real\n",
+   "",
+   0
+  ]
+ },
+ "pow_fraction": {
+  "h": [
+   "2.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "2.0\n",
+   "",
+   0
+  ]
+ },
+ "pow_neg_base_frac": {
+  "h": [
+   "",
+   "SCRIPT:8:13: execution error: The result of a numeric operation was too large. (-2702)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:8:13: execution error: The result of a numeric operation was too large. (-2702)\n",
+   1
+  ]
+ },
+ "pow_negative": {
+  "h": [
+   "0.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "0.5\n",
+   "",
+   0
+  ]
+ },
+ "pow_zero": {
+  "h": [
+   "1.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0\n",
+   "",
+   0
+  ]
+ },
+ "precedence_div_left_assoc": {
+  "h": [
+   "2.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "2.0\n",
+   "",
+   0
+  ]
+ },
+ "precedence_div_mod": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "precedence_mul_add": {
+  "h": [
+   "14\n",
+   "",
+   0
+  ],
+  "s": [
+   "14\n",
+   "",
+   0
+  ]
+ },
+ "precedence_pow_mul": {
+  "h": [
+   "18.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "18.0\n",
+   "",
+   0
+  ]
+ },
+ "precedence_pow_right_assoc": {
+  "h": [
+   "512.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "512.0\n",
+   "",
+   0
+  ]
+ },
+ "precedence_sub_left_assoc": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "precedence_unary_pow": {
+  "h": [
+   "4.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "4.0\n",
+   "",
+   0
+  ]
+ },
+ "real_int_compare_whole": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "real_mod_result": {
+  "h": [
+   "1.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0\n",
+   "",
+   0
+  ]
+ },
+ "real_mul_neg_zero": {
+  "h": [
+   "0.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0.0\n",
+   "",
+   0
+  ]
+ },
+ "sqrt_neg": {
+  "h": [
+   "",
+   "SCRIPT:7:10: execution error: The result of a numeric operation was too large. (-2702)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:7:10: execution error: The result of a numeric operation was too large. (-2702)\n",
+   1
+  ]
+ },
+ "sub": {
+  "h": [
+   "6\n",
+   "",
+   0
+  ],
+  "s": [
+   "6\n",
+   "",
+   0
+  ]
+ },
+ "sub_negative_result": {
+  "h": [
+   "-6\n",
+   "",
+   0
+  ],
+  "s": [
+   "-6\n",
+   "",
+   0
+  ]
+ },
+ "text_multiply": {
+  "h": [
+   "12\n",
+   "",
+   0
+  ],
+  "s": [
+   "12\n",
+   "",
+   0
+  ]
+ },
+ "text_nonnumber_add": {
+  "h": [
+   "",
+   "SCRIPT:8:9: execution error: Can’t make \"abc\" into type number. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:8:9: execution error: Can’t make \"abc\" into type number. (-1700)\n",
+   1
+  ]
+ },
+ "text_number_add": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "text_number_add_class": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "text_number_comma": {
+  "h": [
+   "1.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.5\n",
+   "",
+   0
+  ]
+ },
+ "text_number_exponent": {
+  "h": [
+   "100\n",
+   "",
+   0
+  ],
+  "s": [
+   "100\n",
+   "",
+   0
+  ]
+ },
+ "text_number_leading_space": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "text_real_add": {
+  "h": [
+   "",
+   "SCRIPT:8:9: execution error: Can’t make \"2.5\" into type number. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:8:9: execution error: Can’t make \"2.5\" into type number. (-1700)\n",
+   1
+  ]
+ },
+ "text_text_add": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "unary_minus": {
+  "h": [
+   "-7\n",
+   "",
+   0
+  ],
+  "s": [
+   "-7\n",
+   "",
+   0
+  ]
+ },
+ "unary_plus": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ }
+}

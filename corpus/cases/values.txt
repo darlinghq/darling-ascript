@@ -1,0 +1,158 @@
+@@ integer
+42
+@@ real_whole
+2.0
+@@ real_third
+1 / 3
+@@ real_large
+1.0E+15
+@@ real_1e16
+1.0E+16
+@@ real_big_mult
+100000 * 100000
+@@ real_tiny
+1 / 1000000
+@@ real_neg_small
+-0.5
+@@ real_precision
+0.1 + 0.2
+@@ real_12_digits
+123456789.123456
+@@ real_1e4
+10000.0
+@@ real_1e5
+123456.789
+@@ text
+"hello"
+@@ text_empty
+""
+@@ text_with_quote
+"say \"hi\""
+@@ boolean_true
+true
+@@ boolean_false
+false
+@@ list_simple
+{1, 2, 3}
+@@ list_mixed
+{1, "two", 3.0, true}
+@@ list_nested
+{1, {2, {3, "x"}}}
+@@ list_empty
+{}
+@@ list_of_empty
+{{}, {}}
+@@ record_simple
+{name:"Bob", age:30}
+@@ record_nested
+{a:{b:{c:1}}}
+@@ record_empty_list_value
+{a:{}}
+@@ record_pipe_label
+{|hello world|:1}
+@@ record_in_list
+{{a:1}, {b:2}}
+@@ missing_value
+missing value
+@@ null_value
+null
+@@ class_of_integer
+class of 1
+@@ class_of_real
+class of 1.5
+@@ class_of_text
+class of "a"
+@@ class_of_list
+class of {}
+@@ class_of_record
+class of {a:1}
+@@ class_of_boolean
+class of true
+@@ class_of_class
+class of integer
+@@ class_of_missing
+class of missing value
+@@ class_of_null
+class of null
+@@ class_of_handler
+on f()
+end f
+class of f
+@@ class_of_script
+script s
+end script
+class of s
+@@ class_of_date
+class of (current date)
+@@ class_of_constant
+class of yes
+@@ class_of_pi
+class of pi
+@@ constant_pi
+pi
+@@ constant_tab
+id of tab
+@@ constant_return
+id of return
+@@ constant_linefeed
+id of linefeed
+@@ constant_space
+space
+@@ constant_quote
+quote
+@@ constant_yes
+yes
+@@ constant_ask
+{yes, no, ask}
+@@ constant_minutes
+{minutes, hours, days, weeks}
+@@ class_values
+{integer, real, text, list, record, boolean, date, string, number}
+@@ list_of_classes
+{class of 1, class of "a"}
+@@ text_class_string
+class of ("a" as string)
+@@ unicode_text_class
+"a" as Unicode text
+@@ class_of_unicode_text
+class of ("a" as Unicode text)
+@@ result_negative_zero
+-0.0
+@@ integer_max
+536870911
+@@ integer_min
+-536870912
+@@ integer_above_max_literal
+536870912
+@@ class_integer_above_max_literal
+class of 536870912
+@@ class_integer_below_min
+class of -536870913
+@@ real_huge
+1.0E+300 * 1.0E+300
+@@ real_huge_class
+1.0E+308 * 10
+@@ list_with_missing
+{missing value, null}
+@@ real_neg_exponent_format
+0.000123
+@@ real_e_format_boundary
+0.001
+@@ real_e_neg_boundary
+0.0001234
+@@ text_multiline_result
+"a" & return & "b"
+@@ text_linefeed_result
+"a" & linefeed & "b"
+@@ alias_class_name
+alias
+@@ file_class_name
+file
+@@ property_label_result
+{class:integer}
+@@ record_reserved_labels
+{length:3, name:"x"}
+@@ weekday_constants
+{Monday, January}
+@@ months_class
+class of January

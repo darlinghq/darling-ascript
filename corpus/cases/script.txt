@@ -1,0 +1,308 @@
+@@ script_property
+script s
+	property x : 5
+end script
+x of s
+@@ script_property_its
+script s
+	property x : 5
+end script
+s's x
+@@ script_handler_call_tell
+script s
+	on hi()
+		return "hi"
+	end hi
+end script
+tell s to hi()
+@@ script_handler_call_of
+script s
+	on hi()
+		return "hi"
+	end hi
+end script
+hi() of s
+@@ script_handler_call_its
+script s
+	on hi()
+		return "hi"
+	end hi
+end script
+s's hi()
+@@ script_set_property
+script s
+	property x : 5
+end script
+set x of s to 9
+x of s
+@@ script_handler_uses_property
+script counter
+	property n : 0
+	on inc()
+		set n to n + 1
+		return n
+	end inc
+end script
+counter's inc()
+counter's inc()
+@@ script_set_shares
+script s
+	property n : 0
+end script
+set t to s
+set n of t to 4
+n of s
+@@ script_copy_independent
+script s
+	property n : 0
+end script
+copy s to t
+set n of t to 4
+n of s
+@@ script_display
+script s
+end script
+s
+@@ script_display_named
+script foo
+	property a : 1
+end script
+foo
+@@ script_anonymous_value
+set s to script
+	property q : 3
+end script
+q of s
+@@ script_parent_inherit_handler
+script base
+	on who()
+		return "base"
+	end who
+end script
+script child
+	property parent : base
+end script
+child's who()
+@@ script_parent_override
+script base
+	on who()
+		return "base"
+	end who
+end script
+script child
+	property parent : base
+	on who()
+		return "child"
+	end who
+end script
+child's who()
+@@ script_continue
+script base
+	on who()
+		return "base"
+	end who
+end script
+script child
+	property parent : base
+	on who()
+		return "child+" & (continue who())
+	end who
+end script
+child's who()
+@@ script_parent_property
+script base
+	property v : 1
+end script
+script child
+	property parent : base
+end script
+v of child
+@@ script_me_dispatch
+script base
+	on name_()
+		return "base"
+	end name_
+	on describe()
+		return my name_()
+	end describe
+end script
+script child
+	property parent : base
+	on name_()
+		return "child"
+	end name_
+end script
+child's describe()
+@@ script_parent_of_toplevel
+class of parent
+@@ script_parent_of_script
+script s
+end script
+class of (parent of s)
+@@ script_factory
+on make_counter(start)
+	script c
+		property n : start
+		on next_()
+			set n to n + 1
+			return n
+		end next_
+	end script
+	return c
+end make_counter
+set a to make_counter(10)
+set b to make_counter(20)
+a's next_()
+{a's next_(), b's next_()}
+@@ script_missing_property
+script s
+end script
+zz of s
+@@ script_missing_handler
+script s
+end script
+s's nope()
+@@ script_run_handler
+script s
+	on run
+		return "ran"
+	end run
+end script
+run s
+@@ script_implicit_run
+script s
+	return "implicit"
+end script
+run s
+@@ script_tell_set
+script s
+	property x : 1
+end script
+tell s
+	set x to 2
+end tell
+x of s
+@@ script_tell_get_property
+script s
+	property x : 3
+end script
+tell s
+	x
+end tell
+@@ script_property_initializer_evaluated_once
+property counter : 0
+set counter to counter + 1
+counter
+@@ script_properties_list
+script s
+	property a : {1, 2}
+end script
+set end of a of s to 3
+a of s
+@@ script_nested
+script outer
+	script inner
+		property v : "in"
+	end script
+end script
+v of inner of outer
+@@ script_class_of_me
+class of me
+@@ script_me_display
+me
+@@ script_name_property
+script foo
+end script
+name of foo
+@@ script_its_in_tell
+script s
+	property x : 4
+end script
+tell s
+	its x
+end tell
+@@ script_global_inside
+script s
+	on f()
+		global gq
+		set gq to 2
+	end f
+end script
+s's f()
+gq
+@@ script_handler_sees_outer_property
+property top : "top"
+script s
+	on f()
+		return top
+	end f
+end script
+s's f()
+@@ script_parent_list
+script s
+	property parent : {1, 2}
+end script
+count s
+@@ script_continue_without_parent
+on f()
+	continue f()
+end f
+f()
+@@ script_equality
+script s
+end script
+s = s
+@@ script_property_unicode
+script s
+	property |č| : 1
+end script
+|č| of s
+@@ script_property_defaults_list
+script s
+	property l : {}
+	on add(x)
+		set end of l to x
+	end add
+end script
+s's add(1)
+s's add(2)
+l of s
+@@ script_object_in_list
+script s
+	property v : 5
+end script
+v of item 1 of {s}
+@@ script_property_shorthand_prop
+script s
+	prop x : 7
+end script
+x of s
+@@ script_parent_chain_three
+script a
+	on f()
+		return "a"
+	end f
+end script
+script b
+	property parent : a
+end script
+script c
+	property parent : b
+end script
+c's f()
+@@ script_parent_property_shared
+script base
+	property v : 1
+end script
+script child
+	property parent : base
+end script
+set v of child to 9
+v of base
+@@ script_handler_given
+script s
+	on f given x:a
+		return a
+	end f
+end script
+tell s to f given x:3

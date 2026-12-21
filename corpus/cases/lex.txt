@@ -1,0 +1,118 @@
+@@ comment_dash
+-- a comment
+1 + 1 -- trailing
+@@ comment_hash
+# hash comment
+2 # trailing hash
+@@ comment_block
+(* block
+comment *) 3
+@@ comment_block_nested
+(* outer (* inner *) still outer *) 4
+@@ comment_block_inline
+5 (* in the middle *) + 1
+@@ continuation
+set x to 1 + ¬
+	2
+x
+@@ continuation_in_list
+{1, ¬
+	2, ¬
+	3}
+@@ string_escapes
+"a\"b\\c"
+@@ string_escape_tab
+"a\tb"
+@@ string_escape_newline_count
+count of "a\nb"
+@@ string_escape_return_id
+id of character 2 of "a\rb"
+@@ string_escape_newline_id
+id of character 2 of "a\nb"
+@@ string_literal_newline
+"line1
+line2"
+@@ string_unicode
+"čřž€"
+@@ string_unicode_length
+length of "čřž€😀"
+@@ number_exponent
+1.5E+3
+@@ number_exponent_lower
+2e3
+@@ number_negative_exponent
+1.5E-3
+@@ number_leading_dot
+.5
+@@ number_trailing_dot
+5.
+@@ number_large_integer
+123456789012
+@@ number_small_real
+0.0001
+@@ number_tiny_real
+1.0E-5
+@@ number_neg
+-3
+@@ number_neg_real
+-3.25
+@@ pipe_identifier
+set |my var| to 3
+|my var| + 1
+@@ pipe_identifier_keyword
+set |repeat| to 7
+|repeat|
+@@ keyword_case_insensitive
+SET x TO 4
+RETURN x
+@@ identifier_case_insensitive
+set Foo to 1
+foo + FOO
+@@ underscore_identifier
+set my_var_1 to 2
+my_var_1 * 3
+@@ unicode_neq
+1 ≠ 2
+@@ unicode_le
+2 ≤ 2
+@@ unicode_ge
+1 ≥ 2
+@@ semicolon_not_separator
+set x to 1
+set y to 2
+x + y
+@@ empty_script
+@@ only_comment
+-- nothing here
+@@ blank_lines
+
+1 + 1
+
+
+@@ chevron_constant
+«class pcls»
+@@ result_variable
+1 + 1
+result * 10
+@@ the_ignored
+set the x to 5
+the x
+@@ apostrophe_s
+set r to {a:1}
+r's a
+@@ syntax_error_unterminated_string
+"abc
+@@ syntax_error_unbalanced_paren
+(1 + 2
+@@ syntax_error_dangling_op
+1 +
+@@ syntax_error_missing_end
+if true then
+1
+@@ syntax_error_unexpected_end
+end if
+@@ syntax_error_unterminated_comment
+(* never closed
+1
+@@ unicode_escape_not_supported
+"A"

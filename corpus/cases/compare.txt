@@ -1,0 +1,172 @@
+@@ eq_int
+3 = 3
+@@ eq_synonym_is
+3 is 3
+@@ eq_synonym_equals
+3 equals 3
+@@ eq_synonym_is_equal_to
+3 is equal to 3
+@@ ne_synonyms
+{3 ≠ 4, 3 is not 4, 3 isn't 4, 3 is not equal to 4, 3 does not equal 4, 3 doesn't equal 4}
+@@ ne_ascii
+3 /= 4
+@@ lt_synonyms
+{1 < 2, 1 is less than 2, 1 comes before 2, 1 is not greater than or equal to 2}
+@@ gt_synonyms
+{2 > 1, 2 is greater than 1, 2 comes after 1, 2 is not less than or equal to 1}
+@@ le_synonyms
+{1 ≤ 1, 1 <= 1, 1 is less than or equal to 1, 1 is not greater than 1, 1 does not come after 1}
+@@ ge_synonyms
+{1 ≥ 1, 1 >= 1, 1 is greater than or equal to 1, 1 is not less than 1, 1 does not come before 1}
+@@ eq_int_real
+2 = 2.0
+@@ eq_int_text
+2 = "2"
+@@ lt_int_text
+2 < "10"
+@@ lt_text_int
+"10" < 2
+@@ lt_text_text
+"10" < "2"
+@@ eq_text_case
+"abc" = "ABC"
+@@ eq_text_considering_case
+considering case
+	"abc" = "ABC"
+end considering
+@@ lt_text_case
+"a" < "B"
+@@ lt_text_considering_case
+considering case
+	"a" < "B"
+end considering
+@@ eq_list
+{1, 2} = {1, 2}
+@@ eq_list_order
+{1, 2} = {2, 1}
+@@ eq_list_nested
+{1, {2, "a"}} = {1, {2, "A"}}
+@@ eq_record
+{a:1, b:2} = {b:2, a:1}
+@@ eq_record_diff
+{a:1} = {a:2}
+@@ eq_different_types
+"1" = {1}
+@@ lt_list
+{1} < {2}
+@@ eq_boolean
+true = true
+@@ lt_boolean
+false < true
+@@ eq_missing
+missing value = missing value
+@@ eq_class
+class of 1 = integer
+@@ eq_number_class
+integer = number
+@@ contains_text
+"hello world" contains "lo w"
+@@ contains_text_case
+"Hello" contains "hello"
+@@ does_not_contain
+"hello" does not contain "z"
+@@ doesnt_contain
+"hello" doesn't contain "h"
+@@ contains_list_item
+{1, 2, 3} contains 2
+@@ contains_list_sublist
+{1, 2, 3} contains {2, 3}
+@@ contains_list_sublist_noncontig
+{1, 2, 3} contains {1, 3}
+@@ contains_record
+{a:1, b:2} contains {a:1}
+@@ is_in
+2 is in {1, 2}
+@@ is_contained_by
+"b" is contained by "abc"
+@@ is_not_in
+5 is not in {1, 2}
+@@ is_not_contained_by
+"z" is not contained by "abc"
+@@ starts_with
+"hello" starts with "he"
+@@ begins_with
+"hello" begins with "HE"
+@@ ends_with
+"hello" ends with "lo"
+@@ list_starts_with
+{1, 2, 3} starts with 1
+@@ list_starts_with_list
+{1, 2, 3} begins with {1, 2}
+@@ list_ends_with
+{1, 2, 3} ends with {3}
+@@ does_not_start_with
+"abc" does not start with "b"
+@@ text_contains_number
+"a1b" contains 1
+@@ list_contains_text_number
+{"1"} contains 1
+@@ compare_date
+(current date) > (current date) - 10
+@@ compare_text_list_error
+"a" < {1, 2}
+@@ compare_record_lt_error
+{a:1} < {a:2}
+@@ ignoring_white_space
+ignoring white space
+	"a b c" = "abc"
+end ignoring
+@@ ignoring_punctuation
+ignoring punctuation
+	"a.b,c!" = "abc"
+end ignoring
+@@ ignoring_hyphens
+ignoring hyphens
+	"a-b" = "ab"
+end ignoring
+@@ ignoring_case_default
+ignoring case
+	"A" = "a"
+end ignoring
+@@ considering_case_contains
+considering case
+	"Hello" contains "hello"
+end considering
+@@ considering_nested_ignoring
+considering case
+	ignoring case
+		"A" = "a"
+	end ignoring
+end considering
+@@ ignoring_diacriticals
+ignoring diacriticals
+	"café" = "cafe"
+end ignoring
+@@ default_diacriticals
+"café" = "cafe"
+@@ considering_numeric_strings
+considering numeric strings
+	"1.10" > "1.9"
+end considering
+@@ default_numeric_strings
+"1.10" > "1.9"
+@@ considering_case_but_ignoring
+considering case but ignoring white space
+	{"a b" = "ab", "A" = "a"}
+end considering
+@@ ignoring_application_responses_parse
+ignoring application responses
+	1 + 1
+end ignoring
+@@ eq_real_precision
+0.1 + 0.2 = 0.3
+@@ text_compare_unicode
+"é" > "e"
+@@ text_compare_lengths
+"abc" < "abcd"
+@@ eq_text_list_single
+"a" = {"a"}
+@@ eq_int_bool
+1 = true
+@@ lt_missing_error
+missing value < 1
