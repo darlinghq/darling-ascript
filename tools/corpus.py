@@ -102,12 +102,16 @@ def strip_ranges(s):
     return RANGE.sub(r"\1N:N: ", s)
 
 
+def limit_memory():
+    import resource
+    resource.setrlimit(resource.RLIMIT_AS, (2 << 30, 2 << 30))
+
+
 def cmd_run(asrun, osnames):
     cases = load_cases()
     if not osnames:
         osnames = sorted(d for d in os.listdir(EXPECTED) if os.path.isdir(os.path.join(EXPECTED, d)))
-    tmp = os.environ.get("TMPDIR", "/tmp")
-    workdir = os.path.join(tmp, "asrun-corpus")
+    workdir = os.path.join(ROOT, "build", "corpus-work")
     os.makedirs(workdir, exist_ok=True)
     cmd_export(workdir)
     verbose = os.environ.get("VERBOSE")
@@ -139,7 +143,8 @@ def cmd_run(asrun, osnames):
                 exp = exp_topic[name][mode]
                 try:
                     pr = subprocess.run([asrun] + flags + [fname], cwd=workdir,
-                                        capture_output=True, timeout=20, env=env)
+                                        capture_output=True, timeout=10, env=env,
+                                        preexec_fn=limit_memory)
                     got = [pr.stdout.decode("utf-8", "replace"),
                            normalise(pr.stderr.decode("utf-8", "replace"), fname),
                            1 if pr.returncode else 0]

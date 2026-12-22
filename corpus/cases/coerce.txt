@@ -142,7 +142,13 @@ missing value as list
 @@ date_as_text_class
 class of ((current date) as text)
 @@ date_as_real_error
-(current date) as real
+set d to current date
+set day of d to 1
+set year of d to 2001
+set month of d to 3
+set day of d to 4
+set time of d to 3723
+d as real
 @@ alias_text_as_file_spec
 class of ("/tmp" as POSIX file)
 @@ posix_file_display

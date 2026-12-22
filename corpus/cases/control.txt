@@ -135,7 +135,7 @@ end repeat
 s
 @@ repeat_with_real_bounds
 set s to {}
-repeat with i from 1 to 2 by 0.5
+repeat with i from 1.0 to 4.0 by 2.0
 	set end of s to i
 end repeat
 s
@@ -169,9 +169,12 @@ repeat with i from 1 to n
 	set c to c + 1
 end repeat
 c
-@@ repeat_with_by_zero
-repeat with i from 1 to 3 by 0
+@@ repeat_with_real_by_rounds
+set s to {}
+repeat with i from 1 to 3 by 0.6
+	set end of s to i
 end repeat
+s
 @@ repeat_with_text_bounds
 set s to {}
 repeat with i from "1" to "3"

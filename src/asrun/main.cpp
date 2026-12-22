@@ -51,6 +51,8 @@ void* runJob(void* arg)
 		std::optional<Value> r = interp.run(job->source);
 		if (r) {
 			std::string out = job->sourceForm ? sourceForm(*r) : humanForm(*r);
+			// osascript writes return characters in results as line feeds
+			for (auto& c : out) if (c == '\r') c = '\n';
 			fwrite(out.data(), 1, out.size(), stdout);
 			fputc('\n', stdout);
 		}

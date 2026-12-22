@@ -146,7 +146,18 @@ std::optional<Value> Interpreter::evalCommand(const NodeP& n)
 		return fin(Value::real(d(rng)));
 	}
 	if (name == "round") {
-		double x = toNumber(eval(n->kids[0]));
+		// The parameter is a real; text converts with "." as the decimal separator
+		// whatever the locale (observed on macOS 26 with a decimal-comma region).
+		Value arg = deref(eval(n->kids[0]));
+		double x;
+		if (arg.type == VT::Text) {
+			char* end = nullptr;
+			std::string t = arg.str();
+			x = strtod(t.c_str(), &end);
+			if (t.empty() || *end) x = toNumber(arg);
+		} else {
+			x = toNumber(arg);
+		}
 		std::string mode = "to nearest";
 		if (NodeP m = label("rounding")) mode = m->lit.str();
 		double r;

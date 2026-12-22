@@ -89,7 +89,6 @@ static const Term kTerms[] = {
 	{fcc("obj "), "reference", true},
 	{fcc("alis"), "alias", true},
 	{fcc("file"), "file", true},
-	{fcc("furl"), "file", true},
 	{fcc("cobj"), "item", true},
 	{fcc("cha "), "character", true},
 	{fcc("cwor"), "word", true},

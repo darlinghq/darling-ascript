@@ -163,7 +163,17 @@ std::optional<Value> Interpreter::run(const std::string& source)
 	top_ = instantiate(def, nullptr, nullptr);
 	top_->parent.type = VT::Script;
 	top_->parent.script = appleScript_;
-	return runScript(top_);
+	try {
+		return runScript(top_);
+	} catch (ScriptError& e) {
+		// errors raised without a location point at the last evaluated part of the script
+		if (!e.hasRange && !e.noRange) {
+			e.hasRange = true;
+			e.b = curB_;
+			e.e = curE_;
+		}
+		throw;
+	}
 }
 
 std::optional<Value> Interpreter::runScript(const ScriptP& s)
@@ -292,6 +302,9 @@ BoxP Interpreter::lookupBox(const std::string& name, bool forWrite)
 		f->locals[ln] = b;
 		return b;
 	}
+	// a global declared elsewhere (e.g. in a handler that already ran)
+	auto g = globals_.find(ln);
+	if (g != globals_.end() && g->second->defined) return g->second;
 	return nullptr;
 }
 

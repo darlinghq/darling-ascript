@@ -1,0 +1,351 @@
+@@ count_equals_precedence
+count {1, 2} = 2
+@@ length_equals
+length of "abc" = 3
+@@ not_equal_precedence
+not 1 = 2
+@@ concat_number_list_text
+{1, 2} & "a" & 3
+@@ as_text_concat
+(1 as text) & 2
+@@ list_reverse_text
+reverse of {"a", "b"}
+@@ rest_of_rest
+rest of rest of {1, 2, 3}
+@@ items_negative_range
+items -2 thru -1 of {1, 2, 3, 4}
+@@ text_items_join_list_tid
+set AppleScript's text item delimiters to {"-", "+"}
+set r to {"a", "b"} as text
+set AppleScript's text item delimiters to ""
+r
+@@ tid_restored_value
+set AppleScript's text item delimiters to ","
+set r to AppleScript's text item delimiters
+set AppleScript's text item delimiters to ""
+r
+@@ tid_multi_char
+set AppleScript's text item delimiters to "ab"
+set r to text items of "xabyabz"
+set AppleScript's text item delimiters to ""
+r
+@@ words_hyphen_numbers
+words of "3-4 x"
+@@ words_email_like
+words of "foo@bar.com is"
+@@ characters_crlf
+count characters of ("a" & return & linefeed & "b")
+@@ paragraphs_crlf
+paragraphs of ("a" & return & linefeed & "b")
+@@ string_compare_space
+"a b" < "ab"
+@@ string_compare_digits_letters
+"1" < "a"
+@@ string_compare_punct
+"!" < "1"
+@@ string_compare_upper_lower_equal
+"abc" < "ABD"
+@@ considering_case_order
+considering case
+	{"a" < "A", "A" < "b", "Z" < "a"}
+end considering
+@@ considering_case_list_equal
+considering case
+	{"A"} = {"a"}
+end considering
+@@ contains_considering_punct
+ignoring punctuation
+	"a.b.c" contains "abc"
+end ignoring
+@@ starts_with_ignoring_case
+"ABC" starts with "a"
+@@ equal_real_int_list
+{1, 2.0} = {1.0, 2}
+@@ record_equal_order_values
+{a:{1, 2}} = {a:{1, 2}}
+@@ class_of_text_item
+class of text item 1 of "a"
+@@ integer_division_negative_real
+-7.5 div 2
+@@ mod_real_negative_right
+7.5 mod -2
+@@ large_int_mult_class
+class of (46341 * 46341)
+@@ int_sub_overflow
+-2147483647 - 10
+@@ int_add_big
+2147483000 + 1000
+@@ power_int_int
+3 ^ 2
+@@ real_add_int_whole
+1.5 + 1.5
+@@ unary_minus_text
+-"3"
+@@ unary_minus_list
+-{2}
+@@ coerce_real_text_dot
+"1.5" as number
+@@ coerce_text_with_plus_exp
+"2E+2" as number
+@@ coerce_boolean_list
+{true} as boolean
+@@ coerce_list_to_list_of_text
+{1, 2} as list
+@@ coerce_record_values_nested
+{a:{b:1}} as list
+@@ coerce_number_to_text_neg
+-42 as text
+@@ coerce_integer_class_as_text
+(class of 1) as text
+@@ coerce_constant_text
+yes as text
+@@ coerce_month_text
+(month of (current date)) as text is in {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"}
+@@ script_property_count_list
+script s
+	property items_ : {1, 2, 3}
+end script
+count items_ of s
+@@ script_handler_recursion_property
+script s
+	property depth : 0
+	on dive(n)
+		set depth to depth + 1
+		if n > 0 then dive(n - 1)
+		return depth
+	end dive
+end script
+s's dive(3)
+@@ script_inherit_set_property_child
+script base
+	property v : 1
+	on bump()
+		set v to v + 1
+		return v
+	end bump
+end script
+script child
+	property parent : base
+end script
+child's bump()
+v of base
+@@ script_me_in_handler
+script s
+	on who()
+		return me
+	end who
+end script
+s's who()
+@@ script_name_anon_in_handler
+on mk()
+	script
+		property z : 1
+	end script
+end mk
+z of mk()
+@@ handler_result_of_if
+on f(x)
+	if x then
+		"yes"
+	else
+		"no"
+	end if
+end f
+{f(true), f(false)}
+@@ handler_param_shadow_property
+property p : 1
+on f(p)
+	return p
+end f
+{f(5), p}
+@@ handler_global_list_mutation
+global g
+set g to {}
+on add(x)
+	set end of g to x
+end add
+add(1)
+add(2)
+g
+@@ handler_return_list_shared
+property store : {1}
+on getStore()
+	return store
+end getStore
+set l to getStore()
+set end of l to 2
+store
+@@ handler_call_handler_value_in_list
+on f()
+	return "f"
+end f
+set hs to {f}
+set h to item 1 of hs
+h()
+@@ handler_labeled_given_order
+on f given b:y, a:x
+	return x & y
+end f
+f given a:"A", b:"B"
+@@ handler_labeled_with_and
+on f given p:a, q:b
+	return {a, b}
+end f
+f with p and q
+@@ try_error_number_var_only
+try
+	1 / 0
+on error number n
+	n
+end try
+@@ try_partial_result_absent
+try
+	error "x"
+on error partial result p
+	class of p
+end try
+@@ try_from_absent
+try
+	error "x"
+on error from f
+	f
+end try
+@@ error_message_record
+error {a:1}
+@@ error_message_real
+error 1.5
+@@ error_number_large
+error "x" number 70000
+@@ error_number_negative_large
+error "x" number -70000
+@@ tell_count_words
+tell "one two three" to count words
+@@ tell_text_item_tid
+set AppleScript's text item delimiters to ","
+tell "a,b" to set r to text items
+set AppleScript's text item delimiters to ""
+r
+@@ considering_restores_after_error
+try
+	considering case
+		error "x"
+	end considering
+end try
+"A" = "a"
+@@ repeat_until_with_exit
+set i to 0
+repeat until i > 10
+	set i to i + 1
+	if i = 3 then exit repeat
+end repeat
+i
+@@ repeat_in_list_modify_item
+set l to {1, 2, 3}
+repeat with x in l
+	if contents of x = 2 then set contents of x to 20
+end repeat
+l
+@@ repeat_with_negative_range_by_one
+set c to 0
+repeat with i from -3 to -1
+	set c to c + i
+end repeat
+c
+@@ repeat_times_expression
+set c to 0
+repeat (2 + 1) times
+	set c to c + 1
+end repeat
+c
+@@ log_number
+log 5
+@@ log_record
+log {a:1, b:"x"}
+@@ log_nested_list
+log {1, {2, "x"}}
+@@ result_after_try_error
+try
+	error "x"
+on error
+	"caught"
+end try
+@@ result_after_log_then_value
+3
+log "x"
+@@ result_after_global
+set x to 1
+global y
+@@ quoted_form_of_number
+quoted form of 5
+@@ offset_unicode
+offset of "ř" in "čřž"
+@@ id_of_empty_text
+id of ""
+@@ character_id_zero_list
+character id {}
+@@ text_items_newline_tid
+set AppleScript's text item delimiters to linefeed
+set r to text items of ("a" & linefeed & "b")
+set AppleScript's text item delimiters to ""
+r
+@@ round_negative_up
+round -2.5 rounding up
+@@ round_half_even_large
+round 4.5
+@@ random_from_only
+class of (random number from 5)
+@@ date_time_arith_hours
+set d to current date
+set time of d to 0
+hours of (d + 2 * hours + 30 * minutes)
+@@ date_weekday_of_known
+set d to current date
+set day of d to 1
+set year of d to 1970
+set month of d to 1
+weekday of d
+@@ date_old_year
+set d to current date
+set day of d to 1
+set year of d to 1800
+set month of d to 3
+set day of d to 1
+{year of d, weekday of d}
+@@ date_month_set_text_error
+set d to current date
+set month of d to "x"
+@@ list_set_item_negative
+set l to {1, 2, 3}
+set item -1 of l to 9
+l
+@@ list_middle_empty
+middle item of {}
+@@ list_every_number_mixed
+every number of {1, "2", 3.5, {4}}
+@@ list_count_reals
+count reals of {1, 2.5, 3.5}
+@@ list_strings_count
+count strings of {"a", 1, "b"}
+@@ list_item_of_text_list_ref
+set l to {"ab", "cd"}
+character 2 of item 2 of l
+@@ list_concat_nested_shares
+set inner to {1}
+set l to {inner} & {2}
+set end of inner to 5
+l
+@@ record_with_list_shares
+set l to {1}
+set r to {k:l}
+set end of l to 2
+r
+@@ record_keys_case_display
+{Abc:1}
+@@ record_set_case_insensitive
+set r to {Abc:1}
+set abc of r to 2
+r
+@@ property_case_display
+property MyProp : 1
+set myprop to 2
+MyProp

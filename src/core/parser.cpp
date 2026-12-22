@@ -15,12 +15,12 @@
 namespace as {
 
 static const char* const kReserved[] = {
-	"about", "above", "after", "against", "and", "apart", "around", "as", "aside", "at", "back", "before",
+	"about", "above", "after", "against", "and", "around", "as", "at", "back", "before",
 	"beginning", "behind", "below", "beneath", "beside", "between", "but", "by", "considering", "contain",
 	"contains", "continue", "copy", "div", "does", "eighth", "else", "end", "equal", "equals", "error",
 	"every", "exit", "false", "fifth", "first", "for", "fourth", "from", "front", "get", "given", "global",
-	"if", "ignoring", "in", "instead", "into", "is", "it", "its", "last", "local", "me", "middle", "mod",
-	"my", "ninth", "not", "of", "on", "onto", "or", "out", "over", "prop", "property", "put", "ref",
+	"if", "ignoring", "in", "into", "is", "it", "its", "last", "local", "me", "middle", "mod",
+	"my", "ninth", "not", "of", "on", "onto", "or", "over", "prop", "property", "put", "ref",
 	"reference", "repeat", "return", "returning", "script", "second", "set", "seventh", "since", "sixth",
 	"some", "tell", "tenth", "that", "the", "then", "third", "through", "thru", "timeout", "times", "to",
 	"transaction", "true", "try", "until", "where", "while", "whose", "with", "without",
@@ -106,10 +106,11 @@ const char* const kOrdinals[] = {"first", "second", "third", "fourth", "fifth", 
 
 class Parser {
 public:
-	explicit Parser(const std::string& src) : src_(src), t_(tokenize(src)) {}
+	explicit Parser(const std::string& src) : src_(src) {}
 
 	ScriptDefP run()
 	{
+		t_ = tokenize(src_);
 		prescan();
 		auto sd = std::make_shared<ScriptDef>();
 		parseScriptBody(sd, true);
@@ -251,7 +252,19 @@ private:
 	// ---- statements ----
 	void skipNewlines()
 	{
-		while (cur().kind == Tok::Newline) advance();
+		while (cur().kind == Tok::Newline) {
+			if (cur().blockOpen) {
+				size_t idx = p_;
+				advance();
+				if (!atEOL()) {
+					const Token& c = t_[idx];
+					const Token& t = cur();
+					throw SyntaxError{"A " + describe(t) + " can’t go after this “*)”.", c.end - 2, t.end};
+				}
+				continue;
+			}
+			advance();
+		}
 	}
 
 	void endStatement()
@@ -285,6 +298,13 @@ private:
 				break;
 			}
 			if (!topLevel && w("end")) break;
+			if (w("end")) {
+				size_t idx = p_;
+				advance();
+				if (!atEOL()) cantGoAfter(idx);
+				p_ = idx;
+				expected("expression");
+			}
 			if (w("on") || w("to")) {
 				size_t b = cur().begin;
 				HandlerDefP h = parseHandler();
@@ -430,8 +450,10 @@ private:
 					if (!acceptOp(",")) break;
 				}
 			}
-			if (!any && !atEOL())
+			if (!any && !atEOL() && h->direct)
 				expected("“given”, “in”, “of”, expression, “with”, “without”, other parameter name, etc.");
+			if (!any && !atEOL())
+				expected("“given”, “into”, “with”, “without” or other parameter name");
 			if (!any && h->direct)
 				expected("“given”, “into”, “with”, “without” or other parameter name");
 		}
@@ -548,7 +570,7 @@ private:
 		if (w("considering") || w("ignoring")) return parseConsidering();
 		if (ph({"using", "terms", "from"})) {
 			advance(); advance(); advance();
-			parseExpr();
+			while (!atEOL()) advance();
 			NodeP body = parseBlock();
 			expectEnd("using");
 			return body;
@@ -1072,6 +1094,13 @@ private:
 			if (cur().kind == Tok::Possessive) {
 				advance();
 				NodeP rhs = parsePrimary(true);
+				if (rhs->k == NK::Var) {
+					NodeP pn = mk(NK::Property, rhs->b);
+					pn->name = rhs->name;
+					pn->key.label = rhs->name;
+					pn->specEnd = rhs->e;
+					rhs = pn;
+				}
 				attachContainer(rhs, n);
 				rhs->b = b;
 				finish(rhs);
@@ -1175,7 +1204,6 @@ private:
 			return fold(n);
 		}
 		NodeP x = parsePrimary(false, true);
-		while (cur().kind == Tok::Possessive) x = parsePostfix(x);
 		return x;
 	}
 
@@ -1237,7 +1265,16 @@ private:
 					int saveIn = noIn_, saveLabels = noLabels_;
 					noIn_ = 0; noLabels_ = 0;
 					skipNewlines();
-					NodeP x = parseExpr();
+					NodeP x;
+					size_t first = p_;
+					try {
+						x = parseExpr();
+					} catch (SyntaxError& e) {
+						const std::string pre = "Expected expression but found";
+						if (e.message.compare(0, pre.size(), pre) == 0 && e.begin == t_[first].begin)
+							e.message = "Expected expression, “)”, etc. but found" + e.message.substr(pre.size());
+						throw;
+					}
 					noIn_ = saveIn; noLabels_ = saveLabels;
 					if (!acceptOp(")")) expected("“,”");
 					x->b = b;
@@ -1322,10 +1359,19 @@ private:
 				n->code = ec ? ec->code : fcc("citm");
 				if (!acceptW("of")) acceptW("in");
 			}
+			{
+				// "count text of x", "count words in x": a class filter
+				size_t save = p_, saveEnd = lastEnd_;
+				const ElemClass* ec; std::string nm;
+				if ((parseElemClassWord(true, &ec, &nm) || parseElemClassWord(false, &ec, &nm)) && (w("of") || w("in"))) {
+					n->code = ec ? ec->code : fcc("citm");
+					advance();
+				} else {
+					p_ = save; lastEnd_ = saveEnd;
+				}
+			}
 			if (!atEOL() && !w("end") && !w("else") && !op(")") && !op(",") && !op("}")) {
-				noIn_++;
 				n->kids.push_back(parseExpr());
-				noIn_--;
 			} else {
 				n->kids.push_back(nullptr);
 			}
@@ -1642,7 +1688,7 @@ private:
 				return parseLabeledCall(name, b);
 			}
 		}
-		if (w("of") || (w("in") && !noIn_)) {
+		if (!indexContext && (w("of") || (w("in") && !noIn_))) {
 			NodeP n = mk(NK::Property, b);
 			n->name = name;
 			n->key.label = name;

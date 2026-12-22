@@ -93,7 +93,7 @@ bool classMatches(const Value& v, FourCC cls)
 	switch (cls) {
 		case fcc("cobj"): case fcc("****"): return true;
 		case fcc("nmbr"): return v.type == VT::Integer || v.type == VT::Real;
-		case fcc("TEXT"): case fcc("utxt"): case fcc("ctxt"): return v.type == VT::Text;
+		case fcc("TEXT"): case fcc("utxt"): case fcc("ctxt"): case fcc("citm"): return v.type == VT::Text;
 		default: return classOf(v) == cls;
 	}
 }
@@ -115,6 +115,18 @@ std::string shellQuote(const std::string& s)
 		else out += c;
 	}
 	return out + "'";
+}
+
+// Month constants count from 1 (January), weekdays from 1 (Sunday).
+int calendarIndex(FourCC c)
+{
+	static const char* const names[] = {"jan ", "feb ", "mar ", "apr ", "may ", "jun ", "jul ", "aug ", "sep ", "oct ", "nov ", "dec ",
+		"sun ", "mon ", "tue ", "wed ", "thu ", "fri ", "sat "};
+	for (int k = 0; k < 19; k++) {
+		FourCC x = (FourCC(uint8_t(names[k][0])) << 24) | (FourCC(uint8_t(names[k][1])) << 16) | (FourCC(uint8_t(names[k][2])) << 8) | FourCC(uint8_t(names[k][3]));
+		if (x == c) return k < 12 ? k + 1 : k - 11;
+	}
+	return 0;
 }
 
 } // namespace
@@ -269,6 +281,11 @@ Value Interpreter::coerce(const Value& in, FourCC cls)
 					return Value::integer((long long) std::nearbyint(v.r));
 				}
 				case VT::Boolean: return Value::integer(v.i ? 1 : 0);
+				case VT::Class: {
+					int k = calendarIndex(FourCC(v.i));
+					if (k) return Value::integer(k);
+					break;
+				}
 				case VT::Text: {
 					double d; bool isInt;
 					if (!parseNumber(v.str(), locale_.decimal, &d, &isInt) || !(std::fabs(d) <= 2147483647.0)) cantMake(v, "integer");
@@ -304,6 +321,11 @@ Value Interpreter::coerce(const Value& in, FourCC cls)
 		case fcc("nmbr"): {
 			switch (v.type) {
 				case VT::Integer: case VT::Real: return v;
+				case VT::Class: {
+					int k = calendarIndex(FourCC(v.i));
+					if (k) return Value::integer(k);
+					break;
+				}
 				case VT::Text: {
 					double d; bool isInt;
 					if (!parseNumber(v.str(), locale_.decimal, &d, &isInt)) cantMake(v, "number");
