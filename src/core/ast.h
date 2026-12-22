@@ -104,6 +104,9 @@ struct ScriptDef {
 	std::vector<std::string> order;    // property / script names in declaration order
 	std::map<std::string, HandlerDefP> handlers; // by lower-case name
 	NodeP runBody;                     // implicit run handler (top-level statements)
+	// the definition that the script ends with, when no statement follows it
+	enum class Last { Statement, Handler, Script, Property } lastKind = Last::Statement;
+	std::string lastName;              // canonical spelling
 	bool hasExplicitRun = false;
 };
 

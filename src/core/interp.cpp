@@ -158,6 +158,16 @@ std::string posixToHFS(const std::string& posix)
 	return out;
 }
 
+static std::string paramList(const HandlerDefP& h)
+{
+	std::string s = "{";
+	for (size_t i = 0; i < h->params.size(); i++) {
+		if (i) s += ", ";
+		s += h->params[i]->k == NK::Var ? h->params[i]->name : "…";
+	}
+	return s + "}";
+}
+
 // ---- running a script ----
 
 void Interpreter::makeCurrent()
@@ -182,7 +192,46 @@ ScriptP Interpreter::compile(const std::string& source)
 	return s;
 }
 
-std::optional<Value> Interpreter::execute(const ScriptP& script, const ScriptP& context)
+std::optional<Value> Interpreter::execute(const ScriptP& script, const ScriptP& context, const RunOptions& options)
+{
+	return runIn(script, context, [&]() { return runScript(script, options); });
+}
+
+bool Interpreter::hasHandler(const ScriptP& script, const std::string& lname)
+{
+	return findHandler(script, lname, nullptr) != nullptr;
+}
+
+std::optional<Value> Interpreter::callForEvent(const ScriptP& script, const std::string& lname,
+	const std::optional<Value>& direct, const std::vector<std::pair<std::string, Value>>& labels)
+{
+	return runIn(script, nullptr, [&]() -> std::optional<Value> {
+		ScriptP owner;
+		HandlerDefP h = findHandler(script, lname, &owner);
+		if (!h) fail(-1708, "«script» doesn’t understand the “" + lname + "” message.");
+		if (h->labeled) return callLabeled(h, owner, script, direct, labels, nullptr);
+		std::vector<Value> args;
+		if (direct) {
+			// run, open, quit, idle and reopen take the direct parameter as it is
+			bool whole = lname == "open" || lname == "quit" || lname == "idle" || lname == "reopen";
+			if (whole) {
+				if (!h->params.empty()) args.push_back(*direct);
+			} else if (direct->type == VT::List) {
+				args = direct->list->items;
+			} else {
+				ScriptError e;
+				e.number = -1721;
+				e.noRange = true;
+				e.message = Value::text(sourceForm(*direct) + " doesn’t match the parameters " + paramList(h) + " for " + h->name + ".");
+				throw e;
+			}
+		}
+		return callHandler(h, owner, script, args, nullptr);
+	});
+}
+
+std::optional<Value> Interpreter::runIn(const ScriptP& script, const ScriptP& context,
+	const std::function<std::optional<Value>()>& body)
 {
 	g_current = this;
 	ScriptP savedTop = top_, savedContext = globalContext_;
@@ -204,7 +253,7 @@ std::optional<Value> Interpreter::execute(const ScriptP& script, const ScriptP& 
 	};
 	try {
 		checkActive();
-		std::optional<Value> r = runScript(top_);
+		std::optional<Value> r = body();
 		restore();
 		return r;
 	} catch (ScriptError& e) {
@@ -422,11 +471,58 @@ void Interpreter::checkCompileTime(const NodeP& n)
 	if (n->script) checkCompileTime(n->script);
 }
 
-std::optional<Value> Interpreter::runScript(const ScriptP& s)
+std::optional<Value> Interpreter::lastDefinition(const ScriptP& s)
+{
+	std::string ln = lower(s->def->lastName);
+	Value v;
+	switch (s->def->lastKind) {
+		case ScriptDef::Last::Handler: {
+			auto h = s->handlers.find(ln);
+			if (h == s->handlers.end()) return std::nullopt;
+			v.type = VT::Handler;
+			v.handler = std::make_shared<HandlerValue>();
+			v.handler->def = h->second;
+			v.handler->owner = s;
+			return v;
+		}
+		case ScriptDef::Last::Script:
+		case ScriptDef::Last::Property: {
+			auto p = s->props.find(ln);
+			if (p == s->props.end() || !p->second->defined) return std::nullopt;
+			return p->second->v;
+		}
+		default:
+			return std::nullopt;
+	}
+}
+
+std::optional<Value> Interpreter::runScript(const ScriptP& s, const RunOptions& options)
 {
 	auto it = s->handlers.find("run");
-	if (it != s->handlers.end())
-		return callHandler(it->second, s, s, {}, nullptr);
+	if (!options.plain && it != s->handlers.end()) {
+		HandlerDefP h = it->second;
+		std::vector<Value> args;
+		if (!h->params.empty()) {
+			Value self;
+			self.type = VT::Script;
+			self.script = s;
+			Value arg = options.argument ? *options.argument : self;
+			// "on run {x, y}" takes the items of the list, which must be long enough
+			const NodeP& p = h->params[0];
+			if (p->k == NK::ListLit && arg.type == VT::List && arg.list->items.size() < p->kids.size()) {
+				std::string names;
+				for (auto& k : p->kids)
+					names += (names.empty() ? "" : ", ") + (k->k == NK::Var ? k->name : std::string("…"));
+				ScriptError e;
+				e.number = -1721;
+				e.noRange = true;
+				e.message = Value::text(sourceForm(arg) + " doesn’t match the parameters {" + names + "} for run.");
+				throw e;
+			}
+			args.push_back(arg);
+		}
+		return callHandler(h, s, s, args, nullptr);
+	}
 	Frame f;
 	f.me = s;
 	f.owner = s;
@@ -455,6 +551,8 @@ std::optional<Value> Interpreter::runScript(const ScriptP& s)
 	}
 	frame_ = saved;
 	tell_.swap(savedTell);
+	if (options.plain && s->def && s->def->lastKind != ScriptDef::Last::Statement)
+		return lastDefinition(s);
 	return f.result;
 }
 
@@ -859,6 +957,7 @@ void Interpreter::execError(const NodeP& s)
 	e.hasRange = true;
 	e.b = rangeNode->b;
 	e.e = rangeNode->e;
+	e.fromApplication = true;
 	throw e;
 }
 
@@ -982,16 +1081,6 @@ void Interpreter::bindPattern(const NodeP& pattern, const Value& v)
 			bindPattern(pattern->kids[i], getProperty(r, pattern->keys[i], lower(pattern->keys[i].label), pattern.get()));
 		return;
 	}
-}
-
-static std::string paramList(const HandlerDefP& h)
-{
-	std::string s = "{";
-	for (size_t i = 0; i < h->params.size(); i++) {
-		if (i) s += ", ";
-		s += h->params[i]->k == NK::Var ? h->params[i]->name : "…";
-	}
-	return s + "}";
 }
 
 std::optional<Value> Interpreter::callHandler(const HandlerDefP& h, const ScriptP& owner, const ScriptP& me,
@@ -1142,7 +1231,12 @@ std::optional<Value> Interpreter::evalCall(const NodeP& n)
 	auto notUnderstood = [&](const Value& target) {
 		std::string who = target.type == VT::Script ? sourceForm(target) : sourceForm(target);
 		if (target.type == VT::Script && target.script && target.script->name.empty()) who = "«script»";
-		failAt(n.get(), -1708, who + " doesn’t understand the “" + n->name + "” message.");
+		try {
+			failAt(n.get(), -1708, who + " doesn’t understand the “" + n->name + "” message.");
+		} catch (ScriptError& e) {
+			e.fromApplication = true;
+			throw;
+		}
 	};
 	Value target;
 	bool explicitTarget = false;

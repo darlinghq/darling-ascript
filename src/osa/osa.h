@@ -57,7 +57,36 @@ constexpr DescType typeOSAErrorRange = code("erng");
 constexpr AEKeyword keyOSASourceStart = code("srcs");
 constexpr AEKeyword keyOSASourceEnd = code("srce");
 
+// Apple events (AEDataModel.h, AERegistry.h, ASRegistry.h)
+constexpr DescType kCoreEventClass = code("aevt");
+constexpr DescType kAEOpenApplication = code("oapp");
+constexpr DescType kAEOpenDocuments = code("odoc");
+constexpr DescType kAEQuitApplication = code("quit");
+constexpr DescType kAEReopenApplication = code("rapp");
+constexpr DescType kAEAnswer = code("ansr");
+constexpr DescType kASAppleScriptSuite = code("ascr");
+constexpr DescType kASSubroutineEvent = code("psbr");
+constexpr AEKeyword keyASSubroutineName = code("snam");
+constexpr AEKeyword keyDirectObject = code("----");
+constexpr AEKeyword keyErrorNumber = code("errn");
+constexpr AEKeyword keyErrorString = code("errs");
+constexpr AEKeyword keyEventClassAttr = code("evcl");
+constexpr AEKeyword keyEventIDAttr = code("evid");
+constexpr SInt16 kAutoGenerateReturnID = -1;
+constexpr SInt32 kAnyTransactionID = 0;
+constexpr DescType typeProcessSerialNumber = code("psn ");
+
+// OSAGetScriptInfo and OSASetScriptInfo selectors
+constexpr OSType kOSAScriptIsModified = code("modi");
+constexpr OSType kOSAScriptIsTypeCompiledScript = code("cscr");
+constexpr OSType kOSAScriptIsTypeScriptValue = code("valu");
+constexpr OSType kOSAScriptIsTypeScriptContext = code("cntx");
+constexpr OSType kOSAScriptBestType = code("best");
+constexpr OSType kOSACanGetSource = code("gsrc");
+
 // result codes
+constexpr OSAError paramErr = -50;
+constexpr OSAError errAEEventNotHandled = -1708;
 constexpr OSAError noErr = 0;
 constexpr OSAError errAECoercionFail = -1700;
 constexpr OSAError errAEDescNotFound = -1701;

@@ -46,10 +46,13 @@ enum : SInt16 {
 	selDisplay = 0x0004,
 	selScriptError = 0x0005,
 	selDispose = 0x0006,
+	selSetScriptInfo = 0x0007,
+	selGetScriptInfo = 0x0008,
 	selSetActiveProc = 0x0009,
 	selGetActiveProc = 0x000A,
 	selScriptingComponentName = 0x0102,
 	selCompile = 0x0103,
+	selCopyID = 0x0104,
 	selGetSource = 0x0201,
 	selCoerceFromDesc = 0x0301,
 	selCoerceToDesc = 0x0302,
@@ -60,6 +63,8 @@ enum : SInt16 {
 	selLoadExecute = 0x0601,
 	selCompileExecute = 0x0602,
 	selDoScript = 0x0603,
+	selExecuteEvent = 0x0803,
+	selDoEvent = 0x0804,
 	selMakeContext = 0x0805,
 	selASInit = 0x1001,
 };
@@ -218,6 +223,31 @@ ComponentResult doMakeContext(Handle s, const AEDesc* name, OSAID parent, OSAID*
 	return self(s)->makeContext(name, parent, result);
 }
 
+ComponentResult doCopyID(Handle s, OSAID from, OSAID* to)
+{
+	return self(s)->copyID(from, to);
+}
+
+ComponentResult doGetScriptInfo(Handle s, OSAID id, OSType selector, long* result)
+{
+	return self(s)->getScriptInfo(id, selector, result);
+}
+
+ComponentResult doSetScriptInfo(Handle s, OSAID id, OSType selector, long value)
+{
+	return self(s)->setScriptInfo(id, selector, value);
+}
+
+ComponentResult doExecuteEvent(Handle s, const AppleEvent* event, OSAID context, SInt32 mode, OSAID* result)
+{
+	return self(s)->executeEvent(event, context, mode, result);
+}
+
+ComponentResult doDoEvent(Handle s, const AppleEvent* event, OSAID context, SInt32 mode, AppleEvent* reply)
+{
+	return self(s)->doEvent(event, context, mode, reply);
+}
+
 // ASInit: the stack and heap sizes are limits of the original implementation's
 // memory model; this interpreter has none to set.
 ComponentResult doASInit(Handle s, SInt32 mode, UInt32 minStack, UInt32 prefStack, UInt32 maxStack,
@@ -283,6 +313,11 @@ const Request kRequests[] = {
 	{selCompileExecute, (ProcPtr) doCompileExecute},
 	{selDoScript, (ProcPtr) doDoScript},
 	{selMakeContext, (ProcPtr) doMakeContext},
+	{selCopyID, (ProcPtr) doCopyID},
+	{selGetScriptInfo, (ProcPtr) doGetScriptInfo},
+	{selSetScriptInfo, (ProcPtr) doSetScriptInfo},
+	{selExecuteEvent, (ProcPtr) doExecuteEvent},
+	{selDoEvent, (ProcPtr) doDoEvent},
 	{selASInit, (ProcPtr) doASInit},
 	{kDarlingOSASelectGetProperty, (ProcPtr) doGetProperty},
 	{kDarlingOSASelectSetProperty, (ProcPtr) doSetProperty},

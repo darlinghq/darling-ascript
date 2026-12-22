@@ -328,6 +328,8 @@ private:
 				if (sd->handlers.count(h->lname))
 					throw SyntaxError{"The " + h->name + " handler is specified more than once.", b, lastEnd_, -2752};
 				sd->handlers[h->lname] = h;
+				sd->lastKind = ScriptDef::Last::Handler;
+				sd->lastName = h->name;
 				endStatement();
 				continue;
 			}
@@ -338,6 +340,8 @@ private:
 				NodeP init = parseExpr();
 				sd->properties.push_back({name, init});
 				sd->order.push_back(name);
+				sd->lastKind = ScriptDef::Last::Property;
+				sd->lastName = name;
 				endStatement();
 				continue;
 			}
@@ -351,11 +355,14 @@ private:
 				expectEnd("script");
 				sd->scripts.push_back({name, child});
 				sd->order.push_back(name);
+				sd->lastKind = ScriptDef::Last::Script;
+				sd->lastName = name;
 				endStatement();
 				continue;
 			}
 			NodeP s = parseStatement();
 			body->kids.push_back(s);
+			if (s->k != NK::Nop) sd->lastKind = ScriptDef::Last::Statement;
 			endStatement();
 		}
 		if (sd->hasExplicitRun) {
@@ -418,9 +425,11 @@ private:
 		auto h = std::make_shared<HandlerDef>();
 		h->b = b;
 		const Token& nt = cur();
-		if (nt.kind != Tok::Word && nt.kind != Tok::Piped) expected("identifier");
-		h->name = nt.text;
-		h->lname = nt.lower;
+		// a handler of an event written with its codes, «event xxxxyyyy»
+		bool event = nt.kind == Tok::Chevron && nt.text.compare(0, 6, "event ") == 0;
+		if (!event && nt.kind != Tok::Word && nt.kind != Tok::Piped) expected("identifier");
+		h->name = event ? "«" + nt.text + "»" : nt.text;
+		h->lname = event ? eventHandlerKey(nt.text.substr(6)) : nt.lower;
 		advance();
 		if (acceptOp("(")) {
 			if (!acceptOp(")")) {
@@ -439,6 +448,9 @@ private:
 			if (w("of") || w("in")) {
 				advance();
 				h->direct = parseParamPattern();
+			} else if (event && !atEOL() && !w("given")) {
+				h->direct = parseParamPattern();
+				any = true;
 			}
 			for (;;) {
 				size_t len;
@@ -455,7 +467,13 @@ private:
 			}
 			if (acceptW("given")) {
 				for (;;) {
-					std::string label = parseIdentifier("parameter name");
+					std::string label;
+					if (cur().kind == Tok::Chevron) {
+						label = "«" + cur().text + "»";
+						advance();
+					} else {
+						label = parseIdentifier("parameter name");
+					}
 					if (!acceptOp(":")) expected("“:”");
 					h->givenParams.push_back({label, parseParamPattern()});
 					any = true;
@@ -473,8 +491,8 @@ private:
 		h->body = parseBlock();
 		if (!acceptW("end")) expected("“end”");
 		if (!atEOL()) {
-			if (cur().kind == Tok::Word || cur().kind == Tok::Piped) {
-				if (cur().lower != h->lname)
+			if (cur().kind == Tok::Word || cur().kind == Tok::Piped || cur().kind == Tok::Chevron) {
+				if (cur().kind == Tok::Chevron ? eventHandlerKey(cur().text.size() > 6 ? cur().text.substr(6) : "") != h->lname : cur().lower != h->lname)
 					expected("“end” or “end " + h->name + "”");
 				advance();
 			}
@@ -1956,6 +1974,13 @@ private:
 };
 
 } // namespace
+
+std::string eventHandlerKey(const std::string& codes)
+{
+	std::u32string u = utf8Decode("«event " + codes + "»");
+	for (auto& c : u) c = simpleLower(c);
+	return utf8Encode(u);
+}
 
 ScriptDefP parseScript(const std::string& source)
 {

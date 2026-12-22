@@ -69,7 +69,7 @@ std::optional<Value> Interpreter::evalCommand(const NodeP& n)
 		Value target = n->kids[0] ? deref(eval(n->kids[0])) : implicitTarget();
 		if (target.type != VT::Script)
 			failAt(n.get(), -1708, sourceForm(target) + " doesn’t understand the “run” message.");
-		return runScript(target.script);
+		return runScript(target.script, RunOptions());
 	}
 	if (name == "current date")
 		return fin(Value::date(std::floor(host_->now())));

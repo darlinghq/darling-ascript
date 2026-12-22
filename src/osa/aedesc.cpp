@@ -202,7 +202,9 @@ OSAError valueToDesc(const Value& v, AEDesc* result)
 			if (err) AEDisposeDesc(result);
 			return err;
 		}
-		case VT::Reference: case VT::Script: case VT::Handler:
+		case VT::Script:
+			return AECreateDesc(typeScript, nullptr, 0, result);
+		case VT::Reference: case VT::Handler:
 			return errOSACantCoerce;
 	}
 	return errOSACantCoerce;
