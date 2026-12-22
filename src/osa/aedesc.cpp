@@ -204,7 +204,7 @@ OSAError valueToDesc(const Value& v, AEDesc* result)
 		}
 		case VT::Script:
 			return AECreateDesc(typeScript, nullptr, 0, result);
-		case VT::Reference: case VT::Handler:
+		case VT::Reference: case VT::Handler: case VT::Application:
 			return errOSACantCoerce;
 	}
 	return errOSACantCoerce;

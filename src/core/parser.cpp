@@ -52,6 +52,8 @@ static const struct { const char* name; FourCC code; } kProps[] = {
 	{"date string", fcc("dstr")}, {"time string", fcc("tstr")}, {"short date string", fcc("shdt")},
 	{"quoted form", fcc("strq")}, {"posix path", fcc("psxp")}, {"properties", fcc("pALL")},
 	{"days", fcc("days")}, {"weeks", fcc("week")},
+	// the fields of the records the Standard Additions dialogs return
+	{"button returned", fcc("bhit")}, {"text returned", fcc("ttxt")}, {"gave up", fcc("gavu")},
 	{nullptr, 0},
 };
 
@@ -1374,6 +1376,16 @@ private:
 		if (ph({"current", "date"})) { advance(); advance(); NodeP n = mk(NK::Command, b); n->name = "current date"; n->kids.push_back(nullptr); return n; }
 		if (ph({"current", "application"})) { advance(); advance(); NodeP n = mk(NK::Var, b); n->name = "current application"; return n; }
 		if (ph({"time", "to", "gmt"})) { advance(); advance(); advance(); NodeP n = mk(NK::Command, b); n->name = "time to GMT"; n->kids.push_back(nullptr); return n; }
+		if (ph({"display", "dialog"})) { advance(); advance(); return parseDialogCommand("display dialog", b); }
+		if (ph({"choose", "folder"})) { advance(); advance(); return parseDialogCommand("choose folder", b); }
+		if (l == "application" && !afterPossessive && (at(1).kind == Tok::String || (at(1).kind == Tok::Word && at(1).lower == "id" && at(2).kind == Tok::String))) {
+			advance();
+			NodeP n = mk(NK::FileSpec, b);
+			n->name = acceptW("id") ? "application id" : "application";
+			n->kids.push_back(parseIndexExpr());
+			finish(n);
+			return n;
+		}
 		if (ph({"do", "shell", "script"})) { advance(); advance(); advance(); return parseCommandArgs("do shell script", b, true); }
 		if (ph({"ascii", "character"})) { advance(); advance(); return parseCommandArgs("ASCII character", b, true); }
 		if (ph({"ascii", "number"})) { advance(); advance(); return parseCommandArgs("ASCII number", b, true); }
@@ -1466,6 +1478,7 @@ private:
 			static const char* const props2[][3] = {
 				{"text", "item", "delimiters"}, {"date", "string", nullptr}, {"time", "string", nullptr},
 				{"quoted", "form", nullptr}, {"posix", "path", nullptr}, {"short", "date", "string"},
+				{"button", "returned", nullptr}, {"text", "returned", nullptr}, {"gave", "up", nullptr},
 				{nullptr, nullptr, nullptr}};
 			for (int k = 0; props2[k][0]; k++) {
 				bool m = props2[k][2] ? ph({props2[k][0], props2[k][1], props2[k][2]}) : ph({props2[k][0], props2[k][1]});
@@ -1802,6 +1815,79 @@ private:
 				continue;
 			}
 			break;
+		}
+		finish(n);
+		return n;
+	}
+
+	// The parameters of the Standard Additions commands that show a dialog.  A boolean
+	// parameter is also written "with x" or "without x".
+	NodeP parseDialogCommand(const std::string& name, size_t b)
+	{
+		struct Param { const char* label; std::initializer_list<const char*> words; bool boolean; };
+		static const Param dialog[] = {
+			{"default answer", {"default", "answer"}, false}, {"hidden answer", {"hidden", "answer"}, true},
+			{"buttons", {"buttons"}, false}, {"default button", {"default", "button"}, false},
+			{"cancel button", {"cancel", "button"}, false}, {"with title", {"with", "title"}, false},
+			{"with icon", {"with", "icon"}, false}, {"giving up after", {"giving", "up", "after"}, false},
+		};
+		static const Param folder[] = {
+			{"with prompt", {"with", "prompt"}, false}, {"default location", {"default", "location"}, false},
+			{"invisibles", {"invisibles"}, true},
+			{"multiple selections allowed", {"multiple", "selections", "allowed"}, true},
+			{"showing package contents", {"showing", "package", "contents"}, true},
+		};
+		bool isDialog = name == "display dialog";
+		const Param* params = isDialog ? dialog : folder;
+		size_t count = isDialog ? sizeof(dialog) / sizeof(*dialog) : sizeof(folder) / sizeof(*folder);
+		auto accept = [&](const Param& p) {
+			size_t save = p_, saveEnd = lastEnd_;
+			for (const char* word : p.words)
+				if (!acceptW(word)) { p_ = save; lastEnd_ = saveEnd; return false; }
+			return true;
+		};
+		auto literal = [&](const Value& v) {
+			NodeP m = mk(NK::Literal, b);
+			m->lit = v;
+			return m;
+		};
+
+		NodeP n = mk(NK::Command, b);
+		n->name = name;
+		bool direct = isDialog && !atEOL() && !w("end") && !w("else") && !op(")") && !op(",") && !op("}");
+		if (direct) {
+			noLabels_++;
+			n->kids.push_back(parseExpr());
+			noLabels_--;
+		} else {
+			n->kids.push_back(nullptr);
+		}
+		for (;;) {
+			bool found = false;
+			for (size_t k = 0; k < count && !found; k++) {
+				const Param& p = params[k];
+				if (p.boolean && (w("with") || w("without"))) {
+					bool value = w("with");
+					size_t save = p_, saveEnd = lastEnd_;
+					advance();
+					if (accept(p)) { n->labels.push_back({p.label, literal(Value::boolean(value))}); found = true; }
+					else { p_ = save; lastEnd_ = saveEnd; }
+				} else if (accept(p)) {
+					static const char* const icons[] = {"stop", "note", "caution"};
+					NodeP value;
+					if (std::string(p.label) == "with icon")
+						for (const char* icon : icons)
+							if (acceptW(icon)) { value = literal(Value::text(icon)); break; }
+					if (!value) {
+						noLabels_++;
+						value = parseExpr();
+						noLabels_--;
+					}
+					n->labels.push_back({p.label, value});
+					found = true;
+				}
+			}
+			if (!found) break;
 		}
 		finish(n);
 		return n;

@@ -308,6 +308,7 @@ static std::string form(const Value& v, bool source, bool top)
 		case VT::Alias: return source ? "alias " + quoteText(posixToHFS(v.str())) : "alias " + posixToHFS(v.str());
 		case VT::File: return source ? "file " + quoteText(posixToHFS(v.str())) : "file " + posixToHFS(v.str());
 		case VT::Data: return "«data " + v.str() + "»";
+		case VT::Application: return "application " + quoteText(v.str());
 	}
 	return "?";
 }

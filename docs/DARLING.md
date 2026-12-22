@@ -12,6 +12,13 @@ directory is the AppleScript component (entry point `darling/entry.cpp`, host
 events from scripts, and writing `.scpt` files. [PHASES.md](PHASES.md) has the layering
 and the list of calls. The portable component it builds on is `src/osa/`.
 
+`display dialog` and `choose folder` of the Standard Additions are built-in
+commands for now: the core asks the host, and `darling/dialogs.mm` shows an
+`NSAlert` or `NSOpenPanel`, loading AppKit only then. They move into
+`StandardAdditions.osax` with the other built-ins ([PHASES.md](PHASES.md), 2e).
+`application "name"` can be the target of `tell`, but no events are sent to it
+yet: only commands of the language and the built-ins work inside such a block.
+
 ## 1. Headers (prepared)
 
 A Darling branch, `openscripting-osa-headers`, replaces

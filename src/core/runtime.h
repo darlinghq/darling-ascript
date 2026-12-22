@@ -222,6 +222,11 @@ private:
 	Value evalBinary(const NodeP& n);
 	std::optional<Value> evalCall(const NodeP& n);
 	std::optional<Value> evalCommand(const NodeP& n);
+	// Standard Additions commands that ask the user
+	Value displayDialog(const Node* n);
+	Value chooseFolder(const Node* n);
+	Value dialogParameter(const Node* n, const char* label);
+	std::string userCancelledMessage() const { return locale_.britishSpelling ? "User cancelled." : "User canceled."; }
 	Value evalFileSpec(const NodeP& n);
 	Value evalRefTo(const NodeP& n);
 	Value implicitTarget();

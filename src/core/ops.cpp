@@ -84,6 +84,7 @@ FourCC classOf(const Value& v)
 		case VT::Alias: return fcc("alis");
 		case VT::File: return fcc("furl");
 		case VT::Data: return fcc("rdat");
+		case VT::Application: return fcc("capp");
 	}
 	return fcc("****");
 }
@@ -449,7 +450,7 @@ bool Interpreter::equals(const Value& a, const Value& b)
 		case VT::Script: return a.script == b.script;
 		case VT::Handler: return a.handler->def == b.handler->def;
 		case VT::Reference: return a.ref == b.ref || (a.ref->box && a.ref->box == b.ref->box);
-		case VT::File: case VT::Alias: case VT::Data: return a.str() == b.str();
+		case VT::File: case VT::Alias: case VT::Data: case VT::Application: return a.str() == b.str();
 		default: return false;
 	}
 }

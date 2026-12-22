@@ -40,7 +40,7 @@ constexpr FourCC fcc(const char (&s)[5])
 
 enum class VT {
 	Integer, Real, Text, Boolean, List, Record, Date, Class, Constant, Missing, Null,
-	Reference, Script, Handler, Alias, File, Data,
+	Reference, Script, Handler, Alias, File, Data, Application,
 };
 
 struct Value;
@@ -55,7 +55,7 @@ struct Value {
 	long long i = 0;       // Integer, Boolean, Class/Constant code
 	double r = 0;          // Real
 	std::shared_ptr<double> d; // Date: seconds since 1904-01-01 00:00 local time; dates are shared like lists
-	std::shared_ptr<const std::string> s; // Text, Class/Constant name, Alias/File path, Data
+	std::shared_ptr<const std::string> s; // Text, Class/Constant name, Alias/File path, Data, Application name
 	std::shared_ptr<ListData> list;
 	std::shared_ptr<RecordData> rec;
 	std::shared_ptr<RefData> ref;
@@ -75,6 +75,8 @@ struct Value {
 	static Value newList(std::vector<Value> items = {});
 	static Value newRecord();
 	static Value file(VT kind, std::string posixPath) { Value x; x.type = kind; x.s = std::make_shared<const std::string>(std::move(posixPath)); return x; }
+
+	static Value application(std::string name) { Value x; x.type = VT::Application; x.s = std::make_shared<const std::string>(std::move(name)); return x; }
 
 	const std::string& str() const { return *s; }
 	bool isNumber() const { return type == VT::Integer || type == VT::Real; }

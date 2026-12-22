@@ -18,6 +18,9 @@ public:
 	// the name of the volume mounted at /
 	std::string bootVolumeName() override;
 	unsigned randomSeed() override;
+	// the dialogs of the Standard Additions, shown with AppKit (dialogs.mm)
+	UIStatus displayDialog(const DialogRequest& request, DialogReply& reply) override;
+	UIStatus chooseFolder(const ChooseFolderRequest& request, std::vector<std::string>& paths) override;
 	// the formats of the user's region (decimal separator, date order, clock)
 	LocaleSettings localeSettings();
 };

@@ -1629,6 +1629,8 @@ Value Interpreter::evalFileSpec(const NodeP& n)
 		return Value::date(secs);
 	}
 	std::string s = toText(arg);
+	if (n->name == "application" || n->name == "application id")
+		return Value::application(s);
 	if (n->name == "posix file") return Value::file(VT::File, s);
 	// file / alias specifiers use HFS paths
 	std::string posix = "/";
