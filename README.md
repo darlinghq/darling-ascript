@@ -51,6 +51,10 @@ src/core/            portable language core (C++17, standard library only)
   host.h             interface to the OS (time, shell, log, paths, random seed)
 src/host/posix_host.* Host implementation for Linux/POSIX
 src/asrun/main.cpp   osascript-like driver
+src/osa/             the OSA scripting component (phase 2a): Value <-> AEDesc
+                     conversion and the OSA calls, on the Apple Event Manager API
+tests/osa_test.cpp   unit tests of the component, run against tests/ae_memory.cpp,
+                     an in-memory stand-in for the Apple Event Manager
 corpus/cases/*.txt   black-box test scripts, one topic per file
 corpus/expected/<os>/ recorded osascript results per macOS version (+ LOCALE)
 corpus/scpt/         the corpus compiled by osacompile (.scpt) and osadecompile text (.dec)

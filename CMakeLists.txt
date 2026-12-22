@@ -30,7 +30,16 @@ add_executable(asrun src/host/posix_host.cpp src/asrun/main.cpp)
 target_link_libraries(asrun ascore pthread)
 target_compile_options(asrun PRIVATE -Wall -Wextra -Wno-unused-parameter)
 
+# The OSA scripting component.  Inside Darling it is built against CoreServices with
+# AS_DARLING defined; here its unit tests run against an in-memory Apple Event Manager.
+add_library(asosa STATIC src/osa/aedesc.cpp src/osa/component.cpp)
+target_link_libraries(asosa ascore)
+target_compile_options(asosa PRIVATE -Wall -Wextra -Wno-unused-parameter)
+add_executable(osa_test tests/osa_test.cpp tests/ae_memory.cpp src/host/posix_host.cpp)
+target_link_libraries(osa_test asosa pthread)
+
 enable_testing()
+add_test(NAME osa COMMAND osa_test ${CMAKE_SOURCE_DIR}/corpus/scpt)
 add_test(NAME corpus COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/corpus.py run $<TARGET_FILE:asrun>)
 add_test(NAME scpt-decompile COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/corpus.py decompile $<TARGET_FILE:asrun>)
 add_test(NAME scpt-run COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/corpus.py run $<TARGET_FILE:asrun>)
