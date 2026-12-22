@@ -160,20 +160,32 @@ std::string posixToHFS(const std::string& posix)
 
 // ---- running a script ----
 
+void Interpreter::makeCurrent()
+{
+	g_current = this;
+}
+
 std::string Interpreter::decompile(const std::string& compiled)
 {
 	g_current = this;
 	return decompileScript(compiled);
 }
 
-std::optional<Value> Interpreter::run(const std::string& source)
+ScriptP Interpreter::compile(const std::string& source)
 {
 	g_current = this;
 	ScriptDefP def = parseScript(source);
 	checkCompileTime(def);
-	top_ = instantiate(def, nullptr, nullptr);
-	top_->parent.type = VT::Script;
-	top_->parent.script = appleScript_;
+	ScriptP s = instantiate(def, nullptr, nullptr);
+	s->parent.type = VT::Script;
+	s->parent.script = appleScript_;
+	return s;
+}
+
+std::optional<Value> Interpreter::execute(const ScriptP& script)
+{
+	g_current = this;
+	top_ = script;
 	try {
 		return runScript(top_);
 	} catch (ScriptError& e) {
@@ -185,6 +197,11 @@ std::optional<Value> Interpreter::run(const std::string& source)
 		}
 		throw;
 	}
+}
+
+std::optional<Value> Interpreter::run(const std::string& source)
+{
+	return execute(compile(source));
 }
 
 // Work the compiler does beyond parsing: date literals with a constant text become

@@ -83,6 +83,12 @@ public:
 	// Compiles and runs a script.  Returns the result (no value if the script produced
 	// none).  Throws SyntaxError or ScriptError.
 	std::optional<Value> run(const std::string& source);
+	// The two steps of run: compiling a script into a script object (throws
+	// SyntaxError) and running its run handler (throws ScriptError).
+	ScriptP compile(const std::string& source);
+	std::optional<Value> execute(const ScriptP& script);
+	// Makes this interpreter the one that formats values on this thread.
+	void makeCurrent();
 
 	void setRecursionLimit(int n) { maxDepth_ = n; }
 	Host* host() { return host_; }
