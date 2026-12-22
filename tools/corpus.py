@@ -63,13 +63,16 @@ def normalise(stderr, fname):
 def cmd_export(outdir):
     os.makedirs(outdir, exist_ok=True)
     for (topic, name), src in load_cases().items():
+        if ONLY and topic not in ONLY:
+            continue
         with open(os.path.join(outdir, case_file(topic, name)), "w", encoding="utf-8") as f:
             f.write(src)
 
 
 def cmd_collect(resdir, osname):
     results = {}
-    for (topic, name) in load_cases():
+    cases = load_cases()
+    for (topic, name) in cases:
         fname = case_file(topic, name)
         entry = {}
         for mode in MODES:
@@ -88,7 +91,14 @@ def cmd_collect(resdir, osname):
     d = os.path.join(EXPECTED, osname)
     os.makedirs(d, exist_ok=True)
     for topic, r in results.items():
-        with open(os.path.join(d, topic + ".json"), "w", encoding="utf-8") as f:
+        path = os.path.join(d, topic + ".json")
+        if os.path.exists(path):
+            # Merge, so that a run over some cases keeps the others' results.
+            with open(path, encoding="utf-8") as f:
+                old = json.load(f)
+            old.update(r)
+            r = {k: v for k, v in old.items() if (topic, k) in cases}
+        with open(path, "w", encoding="utf-8") as f:
             json.dump(r, f, indent=1, ensure_ascii=False, sort_keys=True)
             f.write("\n")
 

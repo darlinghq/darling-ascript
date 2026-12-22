@@ -163,6 +163,7 @@ std::optional<Value> Interpreter::run(const std::string& source)
 {
 	g_current = this;
 	ScriptDefP def = parseScript(source);
+	checkCompileTime(def);
 	top_ = instantiate(def, nullptr, nullptr);
 	top_->parent.type = VT::Script;
 	top_->parent.script = appleScript_;
@@ -177,6 +178,36 @@ std::optional<Value> Interpreter::run(const std::string& source)
 		}
 		throw;
 	}
+}
+
+// Work the compiler does beyond parsing: date literals with a constant text become
+// dates when the script is compiled, so a text that is not a date is a compile error.
+void Interpreter::checkCompileTime(const ScriptDefP& def)
+{
+	if (!def) return;
+	for (auto& p : def->properties) checkCompileTime(p.second);
+	for (auto& sc : def->scripts) checkCompileTime(sc.second);
+	for (auto& h : def->handlers) {
+		checkCompileTime(h.second->body);
+		for (auto& p : h.second->params) checkCompileTime(p);
+	}
+	checkCompileTime(def->runBody);
+}
+
+void Interpreter::checkCompileTime(const NodeP& n)
+{
+	if (!n) return;
+	if (n->k == NK::FileSpec && n->name == "date" && !n->cont && !n->kids.empty() && n->kids[0]
+		&& n->kids[0]->k == NK::Literal && n->kids[0]->lit.type == VT::Text) {
+		bool ok = false;
+		parseDate(n->kids[0]->lit.str(), host_->now(), &ok);
+		if (!ok)
+			throw SyntaxError{"Invalid date and time date " + n->kids[0]->lit.str() + ".", n->b, n->e, -30720};
+	}
+	for (auto& k : n->kids) checkCompileTime(k);
+	checkCompileTime(n->cont);
+	for (auto& l : n->labels) checkCompileTime(l.second);
+	if (n->script) checkCompileTime(n->script);
 }
 
 std::optional<Value> Interpreter::runScript(const ScriptP& s)
@@ -1024,6 +1055,19 @@ std::optional<Value> Interpreter::evalOpt(const NodeP& n)
 			return evalCommand(n);
 		case NK::RefTo:
 			return evalRefTo(n);
+		case NK::Filter: {
+			Value r = evalFilter(n);
+			try {
+				return deref(r);
+			} catch (ScriptError& e) {
+				if (!e.hasRange && !e.noRange) {
+					e.hasRange = true;
+					e.b = n->b;
+					e.e = n->e;
+				}
+				throw;
+			}
+		}
 		case NK::Continue: {
 			const NodeP& call = n->kids[0];
 			ScriptP owner = frame_->owner;
@@ -1049,9 +1093,95 @@ std::optional<Value> Interpreter::evalOpt(const NodeP& n)
 	return std::nullopt;
 }
 
+// "x whose test": a reference whose container is x, kept as a reference to the
+// specifier when x is one.  The parts of the test that do not refer to "it" are
+// evaluated now, as their values become part of the reference.
+Value Interpreter::evalFilter(const NodeP& n)
+{
+	const NodeP& base = n->cont;
+	Value cont;
+	if ((base->k == NK::Element || base->k == NK::Property) && base->cont) {
+		auto ref = std::make_shared<Node>();
+		ref->k = NK::RefTo;
+		ref->b = base->b;
+		ref->e = base->e;
+		ref->kids = {base};
+		cont = evalRefTo(ref);
+	} else {
+		cont = eval(base);
+	}
+	Value r;
+	r.type = VT::Reference;
+	r.ref = std::make_shared<RefData>();
+	r.ref->form = RefForm::Filter;
+	if (cont.type == VT::Reference) r.ref->containerRef = cont.ref;
+	else r.ref->container = cont;
+	r.ref->test = filterTestText(n->kids[0]);
+	setCur(n.get());
+	return r;
+}
+
+static bool refersToIt(const NodeP& n)
+{
+	if (!n) return false;
+	if (n->k == NK::It) return true;
+	if (n->k == NK::Its) return true;
+	return refersToIt(n->cont);
+}
+
+std::string Interpreter::filterTestText(const NodeP& t)
+{
+	switch (t->k) {
+		case NK::And: return filterTestText(t->kids[0]) + " and " + filterTestText(t->kids[1]);
+		case NK::Or: return filterTestText(t->kids[0]) + " or " + filterTestText(t->kids[1]);
+		case NK::Unary:
+			if (t->op == "not") {
+				filterTestText(t->kids[0]);
+				// QUIRK: a negated test is written back as "not 64" whatever it negates.
+				// Evidence: black-box observation through osascript on macOS 10.14.4 and
+				// 26.7.3 (tier 2), for "whose not (it = 1)" and "whose it does not
+				// contain ...". Test: corpus whose/whose_not, whose/whose_does_not_contain.
+				return "not 64";
+			}
+			break;
+		case NK::Binary: {
+			const std::string& o = t->op;
+			if (o == "notcontains" || o == "notstarts" || o == "notends" || o == "notin") {
+				filterTestText(t->kids[0]);
+				filterTestText(t->kids[1]);
+				return "not 64"; // see the QUIRK above
+			}
+			std::string l = filterTestText(t->kids[0]), r = filterTestText(t->kids[1]);
+			if (o == "in") return r + " contains " + l;
+			if (o == "starts") return l + " starts with " + r;
+			if (o == "ends") return l + " ends with " + r;
+			if (o == "=" || o == "≠" || o == "<" || o == ">" || o == "≤" || o == "≥" || o == "contains")
+				return l + " " + o + " " + r;
+			break;
+		}
+		case NK::It: return "it";
+		case NK::Property:
+			if (t->cont && t->cont->k == NK::It) return t->key.code ? recordLabel(t->key) : t->name;
+			break;
+		default: break;
+	}
+	if (refersToIt(t)) {
+		// other specifiers of "it" are written without "of it"
+		if (t->k == NK::Element && t->cont && t->cont->k == NK::It) {
+			Value k1 = t->kids.size() > 0 ? deref(eval(t->kids[0])) : Value();
+			Value k2 = t->kids.size() > 1 ? deref(eval(t->kids[1])) : Value();
+			return describeSpec(t, k1, k2);
+		}
+		return "it";
+	}
+	return sourceForm(deref(eval(t)));
+}
+
 Value Interpreter::evalRefTo(const NodeP& n)
 {
 	const NodeP& x = n->kids[0];
+	if (x->k == NK::Filter)
+		return evalFilter(x);
 	if (x->k == NK::Var) {
 		BoxP b = lookupBox(x->name, false);
 		if (!b) failAt(x.get(), -2753, "The variable " + x->name + " is not defined.");

@@ -124,6 +124,7 @@ private:
 	size_t lastEnd_ = 0;
 	std::set<std::string> labeledHandlers_;
 	int noIn_ = 0;     // "in" is a command label, not a synonym for "of"
+	bool noWhoseOnce_ = false; // the next parsePostfix is a container in an "of" chain
 	int noLabels_ = 0; // stop expressions at handler-call labels
 
 	// ---- token helpers ----
@@ -1082,6 +1083,8 @@ private:
 	// primary followed by possessives and "of" on calls
 	NodeP parsePostfix(NodeP n)
 	{
+		bool allowWhose = !noWhoseOnce_;
+		noWhoseOnce_ = false;
 		for (;;) {
 			size_t b = n->b;
 			if (cur().kind == Tok::Possessive) {
@@ -1105,6 +1108,18 @@ private:
 				n->cont = parseContainer();
 				continue;
 			}
+			// A filter applies to the whole specifier with its "of" chain, so it is only
+			// taken here and not by the containers inside the chain.
+			if (allowWhose && (w("whose") || w("where"))) {
+				advance();
+				NodeP test = parseOr();
+				NodeP f = mk(NK::Filter, b);
+				f->cont = n;
+				f->kids = {test};
+				finish(f);
+				n = f;
+				continue;
+			}
 			break;
 		}
 		return n;
@@ -1122,7 +1137,9 @@ private:
 			n->kids = {x};
 			return fold(n);
 		}
-		return parsePostfix(parsePrimary());
+		NodeP p = parsePrimary();
+		noWhoseOnce_ = true;
+		return parsePostfix(p);
 	}
 
 	void attachContainer(const NodeP& n, const NodeP& cont)

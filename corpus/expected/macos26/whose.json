@@ -1,0 +1,338 @@
+{
+ "whose_and": {
+  "h": [
+   "",
+   "SCRIPT:0:47: execution error: Can’t get {1, 2, 3} whose it > 1 and it < 3. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:47: execution error: Can’t get {1, 2, 3} whose it > 1 and it < 3. (-1728)\n",
+   1
+  ]
+ },
+ "whose_class_filter": {
+  "h": [
+   "",
+   "SCRIPT:0:38: execution error: Can’t get {1} whose it > 0. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:38: execution error: Can’t get {1} whose it > 0. (-1728)\n",
+   1
+  ]
+ },
+ "whose_comes_after": {
+  "h": [
+   "",
+   "SCRIPT:0:44: execution error: Can’t get {\"a\"} whose it > \"0\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:44: execution error: Can’t get {\"a\"} whose it > \"0\". (-1728)\n",
+   1
+  ]
+ },
+ "whose_contains": {
+  "h": [
+   "",
+   "SCRIPT:0:47: execution error: Can’t get {\"ab\", \"c\"} whose it contains \"a\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:47: execution error: Can’t get {\"ab\", \"c\"} whose it contains \"a\". (-1728)\n",
+   1
+  ]
+ },
+ "whose_count": {
+  "h": [
+   "",
+   "SCRIPT:0:41: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:41: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ]
+ },
+ "whose_does_not_contain": {
+  "h": [
+   "",
+   "SCRIPT:0:49: execution error: Can’t get {\"a\"} whose not 64. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:49: execution error: Can’t get {\"a\"} whose not 64. (-1728)\n",
+   1
+  ]
+ },
+ "whose_ends_with": {
+  "h": [
+   "",
+   "SCRIPT:0:42: execution error: Can’t get {\"a\"} whose it ends with \"a\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:42: execution error: Can’t get {\"a\"} whose it ends with \"a\". (-1728)\n",
+   1
+  ]
+ },
+ "whose_error_number": {
+  "h": [
+   "Can’t get {1, 2} whose it = 1., -1728\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"Can’t get {1, 2} whose it = 1.\", -1728}\n",
+   "",
+   0
+  ]
+ },
+ "whose_every_item": {
+  "h": [
+   "",
+   "SCRIPT:0:33: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:33: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ]
+ },
+ "whose_first": {
+  "h": [
+   "",
+   "SCRIPT:0:33: execution error: Can’t get 1 whose it > 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:33: execution error: Can’t get 1 whose it > 1. (-1728)\n",
+   1
+  ]
+ },
+ "whose_get_compile": {
+  "h": [
+   "every item of 1, 2 whose it > 1\n",
+   "",
+   0
+  ],
+  "s": [
+   "every item of {1, 2} whose it > 1\n",
+   "",
+   0
+  ]
+ },
+ "whose_is": {
+  "h": [
+   "",
+   "SCRIPT:0:34: execution error: Can’t get {1, 2} whose it = 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:34: execution error: Can’t get {1, 2} whose it = 1. (-1728)\n",
+   1
+  ]
+ },
+ "whose_is_in": {
+  "h": [
+   "",
+   "SCRIPT:0:39: execution error: Can’t get {1} whose {1, 2} contains it. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:39: execution error: Can’t get {1} whose {1, 2} contains it. (-1728)\n",
+   1
+  ]
+ },
+ "whose_items_plural": {
+  "h": [
+   "",
+   "SCRIPT:0:28: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:28: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ]
+ },
+ "whose_last_word": {
+  "h": [
+   "",
+   "SCRIPT:0:34: execution error: Can’t get \"b\" whose it = \"b\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:34: execution error: Can’t get \"b\" whose it = \"b\". (-1728)\n",
+   1
+  ]
+ },
+ "whose_middle": {
+  "h": [
+   "",
+   "SCRIPT:0:37: execution error: Can’t get 2 whose it > 0. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:37: execution error: Can’t get 2 whose it > 0. (-1728)\n",
+   1
+  ]
+ },
+ "whose_ne_ge": {
+  "h": [
+   "",
+   "SCRIPT:0:43: execution error: Can’t get {1, 2} whose it ≠ 1 or it ≥ 2. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:43: execution error: Can’t get {1, 2} whose it ≠ 1 or it ≥ 2. (-1728)\n",
+   1
+  ]
+ },
+ "whose_not": {
+  "h": [
+   "",
+   "SCRIPT:0:39: execution error: Can’t get {1, 2} whose not 64. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:39: execution error: Can’t get {1, 2} whose not 64. (-1728)\n",
+   1
+  ]
+ },
+ "whose_paragraphs": {
+  "h": [
+   "",
+   "SCRIPT:0:36: execution error: Can’t get {\"a\"} whose it ≠ \"\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:36: execution error: Can’t get {\"a\"} whose it ≠ \"\". (-1728)\n",
+   1
+  ]
+ },
+ "whose_parenthesised": {
+  "h": [
+   "",
+   "SCRIPT:0:35: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:35: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ]
+ },
+ "whose_property_bare": {
+  "h": [
+   "",
+   "SCRIPT:28:29: execution error: The variable a is not defined. (-2753)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:28:29: execution error: The variable a is not defined. (-2753)\n",
+   1
+  ]
+ },
+ "whose_range_item": {
+  "h": [
+   "",
+   "SCRIPT:0:29: execution error: Can’t get 1 whose it > 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:29: execution error: Can’t get 1 whose it > 1. (-1728)\n",
+   1
+  ]
+ },
+ "whose_record_property": {
+  "h": [
+   "",
+   "SCRIPT:0:39: execution error: Can’t get {{a:1}} whose a = 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:39: execution error: Can’t get {{a:1}} whose a = 1. (-1728)\n",
+   1
+  ]
+ },
+ "whose_starts_with": {
+  "h": [
+   "",
+   "SCRIPT:0:45: execution error: Can’t get {\"ab\"} whose it starts with \"a\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:45: execution error: Can’t get {\"ab\"} whose it starts with \"a\". (-1728)\n",
+   1
+  ]
+ },
+ "whose_text_value": {
+  "h": [
+   "",
+   "SCRIPT:0:18: execution error: Can’t get \"abc\" whose it = 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:18: execution error: Can’t get \"abc\" whose it = 1. (-1728)\n",
+   1
+  ]
+ },
+ "whose_value_directly": {
+  "h": [
+   "",
+   "SCRIPT:0:19: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:19: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ]
+ },
+ "whose_variable": {
+  "h": [
+   "",
+   "SCRIPT:16:44: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:16:44: execution error: Can’t get {1, 2} whose it > 1. (-1728)\n",
+   1
+  ]
+ },
+ "whose_words": {
+  "h": [
+   "",
+   "SCRIPT:0:35: execution error: Can’t get {\"a\", \"b\"} whose it = \"a\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:35: execution error: Can’t get {\"a\", \"b\"} whose it = \"a\". (-1728)\n",
+   1
+  ]
+ }
+}

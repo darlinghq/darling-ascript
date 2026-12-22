@@ -46,7 +46,17 @@ std::optional<Value> Interpreter::evalCommand(const NodeP& n)
 	};
 
 	if (name == "count") {
-		Value target = n->kids[0] ? eval(n->kids[0]) : implicitTarget();
+		Value target;
+		if (!n->kids[0]) {
+			target = implicitTarget();
+		} else if (n->kids[0]->k == NK::Filter) {
+			// the filter reaches the command as a reference, so failing to resolve it is
+			// an error of the whole command
+			setCur(n.get());
+			target = deref(evalFilter(n->kids[0]));
+		} else {
+			target = eval(n->kids[0]);
+		}
 		FourCC cls = n->code ? n->code : fcc("cobj");
 		return fin(Value::integer(count(target, cls, n.get())));
 	}

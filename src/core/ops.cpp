@@ -198,6 +198,11 @@ Value Interpreter::resolveRef(const RefData& r)
 		return r.box->v;
 	}
 	Value cont = r.containerRef ? resolveRef(*r.containerRef) : r.container;
+	if (r.form == RefForm::Filter) {
+		// Values inside the script have no elements to test one by one: only an
+		// application can resolve a filter.
+		fail(-1728, "Can’t get " + sourceForm(deref(cont)) + " whose " + r.test + ".");
+	}
 	if (r.form == RefForm::Property)
 		return getProperty(cont, r.prop, r.prop.code ? "" : lowerStr(r.prop.label), nullptr);
 	auto n = std::make_shared<Node>(specNode(r));

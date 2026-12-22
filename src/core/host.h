@@ -46,6 +46,13 @@ struct LocaleSettings {
 	// British spellings in messages ("User cancelled."), as English with a European
 	// region showed on macOS 10.14.
 	bool britishSpelling = false;
+	// Whether "AM"/"PM" are recognised when parsing times; a region with a 24-hour
+	// clock ignored them.
+	bool twelveHourClock = true;
+	// Whether numeric date fields out of range (day 32, month 13) are rejected rather
+	// than carried over into the next month or year: macOS 10.14 rejected them,
+	// macOS 26 carries them over.
+	bool strictDateFields = false;
 };
 
 } // namespace as

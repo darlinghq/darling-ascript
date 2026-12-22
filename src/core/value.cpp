@@ -319,6 +319,8 @@ static std::string refForm(const RefData& r, bool source)
 		return r.varName + " of «script»";
 	if (r.containerRef) cont = refForm(*r.containerRef, source);
 	else cont = form(r.container, source, false);
+	if (r.form == RefForm::Filter)
+		return cont + " whose " + r.test;
 	std::string what;
 	switch (r.form) {
 		case RefForm::Index: what = r.elemName + " " + form(r.key, source, false); break;

@@ -113,10 +113,13 @@ int main(int argc, char** argv)
 	if (localeName == "europe" || localeName == "cz") {
 		job.locale.decimal = ',';
 		job.locale.dateStyle = LocaleSettings::Europe;
+		job.locale.twelveHourClock = false;
 	} else if (localeName == "europe-10.14") {
 		job.locale.decimal = ',';
 		job.locale.dateStyle = LocaleSettings::EuropeComma;
 		job.locale.britishSpelling = true;
+		job.locale.twelveHourClock = false;
+		job.locale.strictDateFields = true;
 	}
 	if (!statements.empty()) {
 		for (size_t k = 0; k < statements.size(); k++) {
