@@ -15,7 +15,23 @@ const uint16_t kVersion = 1;
 // The trailer that ends OSA generic storage data, as seen at the end of files
 // written by osacompile: the component subtype, a version, the trailer length and
 // a fixed marker.  See docs/SCPT.md.
+// Data of odd length gets a padding byte before the trailer, whose length is then
+// 13 (as OSAAddStorageType does; storage type calls recognize a trailer only in
+// data of even length).
 const char kTrailer[12] = {'a', 's', 'c', 'r', 0, 1, 0, 12, char(0xfa), char(0xde), char(0xde), char(0xad)};
+const size_t kLengthByte = 7;
+
+// The length of the trailer that ends bytes (12, or 13 with the padding byte), or 0
+size_t trailerLength(const std::string& bytes)
+{
+	if (bytes.size() < sizeof kTrailer || bytes.size() % 2) return 0;
+	const char* t = bytes.data() + bytes.size() - sizeof kTrailer;
+	for (size_t k = 0; k < sizeof kTrailer; k++) {
+		if (k != kLengthByte && t[k] != kTrailer[k]) return 0;
+	}
+	size_t length = uint8_t(t[kLengthByte]);
+	return length == 12 || length == 13 ? length : 0;
+}
 const int kMaxDepth = 200;
 
 class Writer {
@@ -189,20 +205,23 @@ std::string encodeStoredScript(const StoredScript& s)
 	w.u32(uint32_t(s.sources.size()));
 	for (auto& src : s.sources) w.str(src);
 	w.state(s.state);
+	bool pad = w.out.size() % 2;
+	if (pad) w.out += '\0';
 	w.out.append(kTrailer, sizeof kTrailer);
+	if (pad) w.out[w.out.size() - sizeof kTrailer + kLengthByte] = 13;
 	return w.out;
 }
 
 bool isStoredScript(const std::string& bytes)
 {
-	return bytes.size() >= 8 + sizeof kTrailer && memcmp(bytes.data(), kMagic, 4) == 0
-		&& memcmp(bytes.data() + bytes.size() - sizeof kTrailer, kTrailer, sizeof kTrailer) == 0;
+	size_t length = trailerLength(bytes);
+	return length && bytes.size() >= 8 + length && memcmp(bytes.data(), kMagic, 4) == 0;
 }
 
 bool decodeStoredScript(const std::string& bytes, StoredScript* out)
 {
 	if (!isStoredScript(bytes)) return false;
-	Reader r(bytes, bytes.size() - sizeof kTrailer);
+	Reader r(bytes, bytes.size() - trailerLength(bytes));
 	for (int k = 0; k < 4; k++) r.u8();
 	if (r.u16() != kVersion) return false;
 	StoredScript s;
