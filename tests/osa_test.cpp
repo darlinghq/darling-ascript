@@ -317,6 +317,30 @@ static void testLoad(AppleScriptComponent& c, const std::string& scptPath)
 	CHECK_EQ(textOfDesc(shown), std::string("5"));
 	AEDisposeDesc(&shown);
 
+	// a compiled script that osascript ran once: the saved property and global
+	// values come back
+	std::ifstream ran(scptPath.substr(0, scptPath.rfind('/')) + "/../scpt-state/glob.scpt", std::ios::binary);
+	CHECK(bool(ran));
+	std::stringstream rs;
+	rs << ran.rdbuf();
+	std::string ranBytes = rs.str();
+	AECreateDesc(typeOSAGenericStorage, ranBytes.data(), Size(ranBytes.size()), &data);
+	CHECK_EQ(c.load(&data, kOSAModeNull, &compiled), noErr);
+	AEDisposeDesc(&data);
+	CHECK_EQ(c.execute(compiled, kOSANullScript, kOSAModeNull, &r), noErr);
+	c.display(r, typeUnicodeText, kOSAModeNull, &shown);
+	CHECK_EQ(textOfDesc(shown), std::string("{1, \"ab\", 5}"));
+	AEDisposeDesc(&shown);
+	// stored in our form, the next run continues from there
+	CHECK_EQ(c.store(compiled, typeOSAGenericStorage, kOSAModeNull, &data), noErr);
+	OSAID reloaded;
+	CHECK_EQ(c.load(&data, kOSAModeNull, &reloaded), noErr);
+	AEDisposeDesc(&data);
+	CHECK_EQ(c.execute(reloaded, kOSANullScript, kOSAModeNull, &r), noErr);
+	c.display(r, typeUnicodeText, kOSAModeNull, &shown);
+	CHECK_EQ(textOfDesc(shown), std::string("{2, \"abb\", 5}"));
+	AEDisposeDesc(&shown);
+
 	AEDesc junk;
 	AECreateDesc(typeOSAGenericStorage, "nope", 4, &junk);
 	CHECK_EQ(c.load(&junk, kOSAModeNull, &compiled), errOSABadStorageType);

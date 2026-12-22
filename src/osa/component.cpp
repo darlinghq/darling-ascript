@@ -677,6 +677,7 @@ OSAError AppleScriptComponent::loadEntry(const std::string& bytes, std::shared_p
 		try {
 			interp_->makeCurrent();
 			sources.push_back(interp_->decompile(bytes));
+			readScriptState(bytes, &state);
 		} catch (ScptError&) {
 			return errOSACorruptData;
 		}

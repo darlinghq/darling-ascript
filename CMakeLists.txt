@@ -44,3 +44,4 @@ add_test(NAME corpus COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/corpus.py run $<T
 add_test(NAME scpt-decompile COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/corpus.py decompile $<TARGET_FILE:asrun>)
 add_test(NAME scpt-run COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/corpus.py run $<TARGET_FILE:asrun>)
 set_tests_properties(scpt-run PROPERTIES ENVIRONMENT SCPT=1)
+add_test(NAME scpt-state COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/scpt-state-test.py $<TARGET_FILE:asrun>)

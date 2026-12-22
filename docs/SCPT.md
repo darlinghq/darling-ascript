@@ -218,7 +218,7 @@ value for each name.
   literals; and a
   `11` record with the handler's compiled code.
 - **Values.** Values of properties and globals are stored as records (`03`, `07`,
-  text, …). `osascript` rewrites them after a run.
+  text, …). `osascript` rewrites them after a run (see "Saved values" below).
 
 The compiled code is a byte code. Examples:
 
@@ -229,6 +229,61 @@ The compiled code is a byte code. Examples:
 Its opcodes are not documented here yet. Our reader does not use the code, because
 the source tree has everything needed to compile the script again.
 
+### Saved values
+
+The samples are `corpus/scpt-state`. Each script was compiled with `osacompile`
+(macOS 26.7.3) and then run once by `osascript`; the `.scpt` there is the
+rewritten file. A second run printed `.expected`. Every value kind below
+survived that second run.
+
+- **Names.** After a run the names vector has, in order:
+  - the properties;
+  - handlers;
+  - the run handler's event;
+  - every global variable;
+  - every top-level variable the run assigned (`set v to 3` without a
+    declaration);
+  - sometimes absent (`01`) names with absent values.
+
+  Names are identifiers (`0b` kind 30). Their order is the order of first
+  definition.
+- **Shared values.** A value reached under two names is one record, referenced
+  twice. Examples: a property set to a date another variable also holds; a
+  property set to a handler or to a script object the script declares.
+- **Value records** (value kinds as in "Records"):
+
+  | Value | Record |
+  |---|---|
+  | integer | `03` (signed 16 bit) or `07` (32 bit) |
+  | real | `08` |
+  | text | `0e` kind b1 pointing to an `11` record of UTF-16BE text |
+  | boolean | `0a` kind 0b: `boov` + `true`/`fals` |
+  | constant | `0a` kind 0b: type code + value code (`savo` `yes `) |
+  | class | `0a` kind 0a: the code; `missing value` is the class code `msng` |
+  | list | `0e` kind 04: item count (`03`), then a `0e` kind 00 vector of the items (absent when empty) |
+  | record | `06` triples (label, value, rest) ending in an empty `06`. A label is an identifier for a user label, or an `0a` kind 0a code for a keyword (`pnam`, `pcls`). |
+  | date | `0f` kind 0d: `ldt ` + 8-byte seconds since 1904 |
+  | file | `0f` kind 0d: `furl` + the file URL |
+  | raw data | `0f` kind 0d: type code + bytes |
+  | handler | the handler's `0e` kind 10 record |
+  | script object | `0e` kind 0f: name, the script's source tree, an absent part, and its own state vector (enclosing script's state, names, values) |
+  | reference | `0e` kind 14 around an object-specifier-like `0e` kind 18. Not decoded. |
+
+`readScriptState` (src/core/scpt.cpp) turns this into the same saved-state
+structure that our stored form uses ([STORE.md](STORE.md)). Both `asrun` and
+`OSALoad` apply it after compiling the decompiled source:
+
+- properties take their saved values;
+- script objects the script declares get their own properties back;
+- the remaining names become global variables of the script, which is how a
+  global keeps its value between runs.
+
+Saved references are skipped, so those variables keep their initial value. The
+test is `tools/scpt-state-test.py` (ctest `scpt-state`). It knows two
+differences: the `file` case, whose path depends on the host's volumes, and the
+`ref` case. `asrun` does not write values back into the file the way `osascript`
+does, because writing `.scpt` is not possible yet (below).
+
 ## What the reader does
 
 `decompileScript` (src/core/scpt.cpp) parses the records and writes the source tree
@@ -238,7 +293,6 @@ file, and `asrun --decompile FILE.scpt` prints its text like `osadecompile`.
 Not done yet:
 
 - line continuations (`¬`) are not written back;
-- the values saved in the script state are not loaded, so properties start from their
-  initial values;
+- saved references are not loaded (see "Saved values");
 - writing `.scpt` files. A file that `osascript` accepts needs the compiled code as
   well as the source tree, and the code's opcodes are not known yet.
