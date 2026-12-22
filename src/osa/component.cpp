@@ -10,6 +10,7 @@
 #include "aedesc.h"
 #include "store.h"
 #include "../core/lexer.h"
+#include "../core/parser.h"
 #include "../core/runtime.h"
 #include "../core/scpt.h"
 #include "../core/text.h"
@@ -26,6 +27,12 @@ struct AppleScriptComponent::Entry {
 	ScriptP script;
 	std::vector<std::string> sources;
 	bool preventGetSource = false;
+	// A compiled script came from source or stored data (OSAMakeContext makes a
+	// context that is none).  A context keeps its state and takes events: the
+	// scripts compiled with kOSAModeCompileIntoContext or kOSAModeAugmentContext,
+	// those made by OSAMakeContext and the script objects a script returns.
+	bool compiled = false;
+	bool context = false;
 	// Result: a value that a script produced or that came from a descriptor
 	Value value;
 	// Handler: a handler of a script
@@ -55,6 +62,7 @@ struct AppleScriptComponent::ErrorInfo {
 	std::optional<Value> partial, offending, expected;
 	bool hasRange = false;
 	SInt16 start = 0, end = 0;
+	bool fromApplication = false;
 };
 
 namespace {
@@ -225,6 +233,7 @@ std::shared_ptr<AppleScriptComponent::Entry> AppleScriptComponent::compileEntry(
 	auto e = std::make_shared<Entry>();
 	e->script = interp_->compile(source);
 	e->sources.push_back(source);
+	e->compiled = true;
 	return e;
 }
 
@@ -245,10 +254,12 @@ OSAError AppleScriptComponent::compileText(const std::string& source, SInt32 mod
 		return errOSAScriptError;
 	}
 	if (modeFlags & kOSAModePreventGetSource) e->preventGetSource = true;
+	if (modeFlags & (kOSAModeCompileIntoContext | kOSAModeAugmentContext)) e->context = true;
 	std::shared_ptr<Entry> old = idInOut && *idInOut != kOSANullScript ? find(*idInOut) : nullptr;
 	if (old && old->kind == Entry::Script && (modeFlags & kOSAModeAugmentContext)) {
 		augment(old->script, e->script);
 		old->sources.push_back(source);
+		old->context = true;
 		old->preventGetSource = old->preventGetSource || e->preventGetSource;
 		return noErr;
 	}
@@ -270,51 +281,241 @@ OSAError AppleScriptComponent::compile(const AEDesc* sourceData, SInt32 modeFlag
 	return compileText(source, modeFlags, previousAndResultingScriptID);
 }
 
+OSAID AppleScriptComponent::addValue(const Value& r)
+{
+	auto v = std::make_shared<Entry>();
+	if (r.type == VT::Script) {
+		v->script = r.script;
+		v->context = true;
+	} else if (r.type == VT::Handler) {
+		v->kind = Entry::Handler;
+		v->handler = r.handler->def;
+		v->owner = r.handler->owner;
+	} else {
+		v->kind = Entry::Result;
+		v->value = r;
+	}
+	return add(v);
+}
+
+void AppleScriptComponent::scriptFailed(const ScriptError& s, const Entry* entry)
+{
+	error_ = std::make_unique<ErrorInfo>();
+	error_->number = s.number;
+	error_->message = s.messageText();
+	error_->partial = s.partial;
+	error_->offending = s.from;
+	error_->expected = s.to;
+	error_->fromApplication = s.fromApplication;
+	if (s.hasRange && !s.noRange && entry && !entry->sources.empty()) {
+		// ranges refer to the most recently compiled source of the script
+		const std::string& src = entry->sources.back();
+		error_->hasRange = true;
+		error_->start = clampOffset(utf16Length(src, std::min(s.b, src.size())));
+		error_->end = clampOffset(utf16Length(src, std::min(s.e, src.size())));
+	}
+}
+
 OSAError AppleScriptComponent::execute(OSAID compiledScriptID, OSAID contextID, SInt32 modeFlags, OSAID* resultingScriptValueID)
 {
 	std::shared_ptr<Entry> e = find(compiledScriptID);
 	if (!e || e->kind != Entry::Script) return errOSAInvalidID;
-	ScriptP context;
+	std::shared_ptr<Entry> c;
 	if (contextID != kOSANullScript) {
-		std::shared_ptr<Entry> c = find(contextID);
+		c = find(contextID);
 		if (!c || c->kind != Entry::Script) return errOSAInvalidID;
-		context = c->script;
 	}
 	if (resultingScriptValueID) *resultingScriptValueID = kOSANullScript;
+	// QUIRK: a compiled script that is no context runs its top-level statements
+	// only: its run handler is not called, and a script that ends with a
+	// definition gives what it defines («handler run»).  Evidence: black-box
+	// observation of OSAExecute, OSADoScript and OSACompileExecute on macOS 26.7.3
+	// (tier 2).  Test: test_compiled_script in Darling's
+	// tests/src/openscripting_events.c.
+	RunOptions options;
+	options.plain = !e->context && !c;
 	std::optional<Value> r;
+	OSAError err = noErr;
 	try {
-		r = interp_->execute(e->script, context);
+		r = interp_->execute(e->script, c ? c->script : nullptr, options);
 	} catch (ScriptError& s) {
-		error_ = std::make_unique<ErrorInfo>();
-		error_->number = s.number;
-		error_->message = s.messageText();
-		error_->partial = s.partial;
-		error_->offending = s.from;
-		error_->expected = s.to;
-		if (s.hasRange && !s.noRange && !e->sources.empty()) {
-			// ranges refer to the most recently compiled source of the script
-			const std::string& src = e->sources.back();
-			error_->hasRange = true;
-			error_->start = clampOffset(utf16Length(src, std::min(s.b, src.size())));
-			error_->end = clampOffset(utf16Length(src, std::min(s.e, src.size())));
-		}
-		return errOSAScriptError;
+		scriptFailed(s, e.get());
+		err = errOSAScriptError;
 	}
-	if (r && resultingScriptValueID) {
-		auto v = std::make_shared<Entry>();
-		if (r->type == VT::Script) {
-			v->script = r->script;
-		} else if (r->type == VT::Handler) {
-			v->kind = Entry::Handler;
-			v->handler = r->handler->def;
-			v->owner = r->handler->owner;
+	if (!err && r && resultingScriptValueID) *resultingScriptValueID = addValue(*r);
+	return err;
+}
+
+// ---- Apple events ----
+
+namespace {
+
+// The labels of handler parameters and the keywords that carry them in a
+// subroutine event (ASRegistry.h)
+const struct { DescType key; const char* label; } kPrepositions[] = {
+	{'at  ', "at"}, {'in  ', "in"}, {'from', "from"}, {'for ', "for"}, {'to  ', "to"}, {'thru', "thru"},
+	{'thgh', "thru"}, {'by  ', "by"}, {'on  ', "on"}, {'into', "into"}, {'onto', "onto"}, {'btwn', "between"},
+	{'agst', "against"}, {'outo', "out of"}, {'isto', "instead of"}, {'asdf', "aside from"}, {'arnd', "around"},
+	{'bsid', "beside"}, {'bnth', "beneath"}, {'undr', "under"}, {'over', "over"}, {'abve', "above"},
+	{'belw', "below"}, {'aprt', "apart from"}, {'abou', "about"}, {'snce', "since"}, {'till', "until"},
+};
+
+std::string codeString(DescType c)
+{
+	return std::string{char(c >> 24), char(c >> 16), char(c >> 8), char(c)};
+}
+
+bool eventAttribute(const AppleEvent* event, AEKeyword key, DescType* code)
+{
+	AEDesc d;
+	AEInitializeDesc(&d);
+	if (AEGetAttributeDesc(event, key, typeWildCard, &d) != noErr) return false;
+	bool ok = AEGetDescDataSize(&d) == sizeof(*code) && AEGetDescData(&d, code, sizeof(*code)) == noErr;
+	AEDisposeDesc(&d);
+	return ok;
+}
+
+} // namespace
+
+// The direct parameter and the labeled parameters of an event.  A label that is no
+// preposition stands for itself («class xxxx»); user labels come in the 'usrf' list
+// of labels and values.
+OSAError AppleScriptComponent::eventParameters(const AppleEvent* event, std::optional<Value>* direct,
+	std::vector<std::pair<std::string, Value>>* labels)
+{
+	long count = 0;
+	OSErr listed = AECountItems(event, &count);
+	if (listed != noErr) return listed;
+	for (long i = 1; i <= count; i++) {
+		AEKeyword key = 0;
+		AEDesc d;
+		AEInitializeDesc(&d);
+		OSErr got = AEGetNthDesc(event, i, typeWildCard, &key, &d);
+		if (got != noErr) return got;
+		Value v;
+		OSAError err = descToValue(&d, &v);
+		AEDisposeDesc(&d);
+		if (err) return err;
+		if (key == keyDirectObject) {
+			*direct = v;
+		} else if (key == keyASSubroutineName) {
+			continue;
+		} else if (key == keyASUserRecordFields) {
+			if (v.type != VT::List) continue;
+			for (size_t k = 0; k + 1 < v.list->items.size(); k += 2)
+				if (v.list->items[k].type == VT::Text)
+					labels->push_back({"given:" + v.list->items[k].str(), v.list->items[k + 1]});
 		} else {
-			v->kind = Entry::Result;
-			v->value = *r;
+			std::string label = "given:«class " + codeString(key) + "»";
+			for (auto& p : kPrepositions)
+				if (p.key == key) label = p.label;
+			labels->push_back({label, v});
 		}
-		*resultingScriptValueID = add(v);
 	}
 	return noErr;
+}
+
+// A run event runs the context's run handler; a subroutine event calls the handler
+// it names; other events call the handler for them ("on open", «event xxxxyyyy»).
+// Anything that is not a script context has no handlers.
+OSAError AppleScriptComponent::executeEvent(const AppleEvent* event, OSAID contextID, SInt32 modeFlags, OSAID* resultingScriptValueID)
+{
+	if (resultingScriptValueID) *resultingScriptValueID = kOSANullScript;
+	if (!event) return errAEEventNotHandled;
+	std::shared_ptr<Entry> c;
+	if (contextID != kOSANullScript) {
+		c = find(contextID);
+		if (!c) return errOSAInvalidID;
+		if (c->kind != Entry::Script || !c->context) c = nullptr;
+	}
+	DescType eventClass = 0, eventID = 0;
+	if (!eventAttribute(event, keyEventClassAttr, &eventClass) || !eventAttribute(event, keyEventIDAttr, &eventID))
+		return errAEEventNotHandled;
+
+	std::string handler;
+	bool run = eventClass == kCoreEventClass && eventID == kAEOpenApplication;
+	if (eventClass == kASAppleScriptSuite && eventID == kASSubroutineEvent) {
+		AEDesc name;
+		AEInitializeDesc(&name);
+		OSErr got = AEGetParamDesc(event, keyASSubroutineName, typeWildCard, &name);
+		if (got != noErr) return got;
+		bool text = textOf(&name, &handler);
+		AEDisposeDesc(&name);
+		if (!text) return errAEWrongDataType;
+		handler = lower(handler);
+	} else if (eventClass == kCoreEventClass && eventID == kAEOpenDocuments) {
+		handler = "open";
+	} else if (eventClass == kCoreEventClass && eventID == kAEQuitApplication) {
+		handler = "quit";
+	} else if (eventClass == kCoreEventClass && eventID == kAEReopenApplication) {
+		handler = "reopen";
+	} else if (eventClass == 'misc' && eventID == 'idle') {
+		handler = "idle";
+	} else if (!run) {
+		handler = eventHandlerKey(codeString(eventClass) + codeString(eventID));
+	}
+
+	if (!c) return run ? noErr : errAEEventNotHandled;
+	if (!run && !interp_->hasHandler(c->script, handler)) return errAEEventNotHandled;
+
+	std::optional<Value> direct;
+	std::vector<std::pair<std::string, Value>> labels;
+	OSAError err = eventParameters(event, &direct, &labels);
+	if (err) return err;
+
+	std::optional<Value> r;
+	try {
+		if (run) {
+			RunOptions options;
+			options.argument = direct ? *direct : Value::constant(fcc("cura"));
+			r = interp_->execute(c->script, nullptr, options);
+		} else {
+			r = interp_->callForEvent(c->script, handler, direct, labels);
+		}
+	} catch (ScriptError& s) {
+		scriptFailed(s, c.get());
+		err = errOSAScriptError;
+	}
+	if (!err && r && resultingScriptValueID) *resultingScriptValueID = addValue(*r);
+	return err;
+}
+
+// OSAExecuteEvent with the outcome put into a reply event: the result as its direct
+// parameter, or the number and message of a script error
+OSAError AppleScriptComponent::doEvent(const AppleEvent* event, OSAID contextID, SInt32 modeFlags, AppleEvent* reply)
+{
+	if (!reply) return paramErr;
+	AEDesc nobody;
+	AEInitializeDesc(&nobody);
+	AEInitializeDesc(reply);
+	OSErr made = AECreateAppleEvent(kCoreEventClass, kAEAnswer, &nobody, kAutoGenerateReturnID, kAnyTransactionID, reply);
+	if (made != noErr) return made;
+
+	OSAID value = kOSANullScript;
+	OSAError err = executeEvent(event, contextID, modeFlags, &value);
+	if (err == noErr) {
+		AEDesc result;
+		AEInitializeDesc(&result);
+		if (value != kOSANullScript)
+			err = coerceToDesc(value, typeWildCard, modeFlags, &result);
+		else
+			err = AECreateDesc(typeNull, nullptr, 0, &result);
+		if (!err) err = AEPutParamDesc(reply, keyDirectObject, &result);
+		AEDisposeDesc(&result);
+		dispose(value);
+	} else if (err == errOSAScriptError && error_) {
+		SInt32 number = error_->number;
+		AEDesc d;
+		if (AECreateDesc(typeSInt32, &number, sizeof number, &d) == noErr) {
+			AEPutParamDesc(reply, keyErrorNumber, &d);
+			AEDisposeDesc(&d);
+		}
+		if (makeTextDesc(error_->message, typeUnicodeText, &d) == noErr) {
+			AEPutParamDesc(reply, keyErrorString, &d);
+			AEDisposeDesc(&d);
+		}
+	}
+	return err;
 }
 
 OSAError AppleScriptComponent::compileExecute(const AEDesc* sourceData, OSAID contextID, SInt32 modeFlags, OSAID* resultingScriptValueID)
@@ -351,8 +552,84 @@ OSAError AppleScriptComponent::makeContext(const AEDesc* contextName, OSAID pare
 	auto e = std::make_shared<Entry>();
 	e->script = interp_->makeEmptyScript(name, parent);
 	e->sources.push_back("");
+	e->context = true;
 	*resultingContextID = add(e);
 	return noErr;
+}
+
+// QUIRK: the new ID names the same script as the old one, so both see a change to
+// its properties.  The documentation speaks of a copy.  Evidence: black-box
+// observation on macOS 26.7.3 (tier 2): a handler that counts in a property goes
+// on counting through either ID.  Test: test_copy_and_info in Darling's
+// tests/src/openscripting_events.c.
+OSAError AppleScriptComponent::copyID(OSAID fromID, OSAID* toID)
+{
+	if (!toID) return paramErr;
+	std::shared_ptr<Entry> e = find(fromID);
+	if (!e) return errOSAInvalidID;
+	std::shared_ptr<Entry> old;
+	if (*toID != kOSANullScript) {
+		old = find(*toID);
+		if (!old) return errOSAInvalidID;
+	}
+	auto c = std::make_shared<Entry>(*e);
+	if (old) {
+		ids_[*toID] = c;
+		release({old});
+	} else {
+		*toID = add(c);
+	}
+	return noErr;
+}
+
+OSAError AppleScriptComponent::getScriptInfo(OSAID scriptID, OSType selector, long* result)
+{
+	std::shared_ptr<Entry> e = find(scriptID);
+	if (!e) return errOSAInvalidID;
+	if (!result) return paramErr;
+	bool script = e->kind == Entry::Script;
+	switch (selector) {
+		// QUIRK: every script context compiled from source or loaded reads as
+		// modified, also right after compiling or storing it; compiled scripts
+		// and contexts made by OSAMakeContext never do, and setting the value
+		// changes nothing.  The documentation gives the meaning of the selector
+		// only.  Evidence: black-box observation on macOS 26.7.3 (tier 2).
+		// Test: test_copy_and_info in Darling's tests/src/openscripting_events.c.
+		case kOSAScriptIsModified:
+			*result = script && e->compiled && e->context;
+			return noErr;
+		case kOSAScriptIsTypeCompiledScript:
+			*result = script && e->compiled;
+			return noErr;
+		case kOSAScriptIsTypeScriptValue:
+			*result = 1;
+			return noErr;
+		case kOSAScriptIsTypeScriptContext:
+			*result = script && e->context;
+			return noErr;
+		case kOSACanGetSource:
+			*result = script && e->compiled && !e->preventGetSource;
+			return noErr;
+		case kOSAScriptBestType: {
+			DescType best = typeScript;
+			if (e->kind == Entry::Result) {
+				AEDesc d;
+				AEInitializeDesc(&d);
+				best = valueToDesc(e->value, &d) == noErr ? d.descriptorType : typeWildCard;
+				AEDisposeDesc(&d);
+			}
+			*result = long(best);
+			return noErr;
+		}
+	}
+	return errOSABadSelector;
+}
+
+OSAError AppleScriptComponent::setScriptInfo(OSAID scriptID, OSType selector, long value)
+{
+	if (!find(scriptID)) return errOSAInvalidID;
+	// only the modification state can be set, and see above
+	return selector == kOSAScriptIsModified ? noErr : errOSABadSelector;
 }
 
 // ---- results and errors ----
@@ -413,7 +690,12 @@ OSAError AppleScriptComponent::scriptError(OSType selector, DescType desiredType
 	if (selector == kOSAErrorPartialResult) return valueOrNull(e.partial);
 	if (selector == kOSAErrorOffendingObject) return valueOrNull(e.offending);
 	if (selector == kOSAErrorExpectedType) return valueOrNull(e.expected);
-	if (selector == kOSAErrorApp) return AECreateDesc(typeNull, nullptr, 0, result);
+	if (selector == kOSAErrorApp) {
+		if (!e.fromApplication) return AECreateDesc(typeNull, nullptr, 0, result);
+		// the current process, as a process serial number (kCurrentProcess)
+		const UInt32 psn[2] = {0, 2};
+		return AECreateDesc(typeProcessSerialNumber, psn, sizeof psn, result);
+	}
 	if (selector == kOSAErrorRange) {
 		OSAError err = AECreateList(nullptr, 0, true, result);
 		if (err) return err;
@@ -449,6 +731,8 @@ OSAError AppleScriptComponent::coerceToDesc(OSAID scriptID, DescType desiredType
 {
 	std::shared_ptr<Entry> e = find(scriptID);
 	if (!e) return errOSAInvalidID;
+	// a script or script object; it has no data of its own in this form
+	if (e->kind == Entry::Script) return AECreateDesc(typeScript, nullptr, 0, result);
 	if (e->kind != Entry::Result) return errOSACantCoerce;
 	AEDesc d;
 	OSAError err = valueToDesc(e->value, &d);
@@ -667,12 +951,14 @@ OSAError AppleScriptComponent::loadEntry(const std::string& bytes, std::shared_p
 	std::vector<std::string> sources;
 	SavedState state;
 	bool preventGetSource = false;
+	bool context = true;
 	if (isStoredScript(bytes)) {
 		StoredScript s;
 		if (!decodeStoredScript(bytes, &s)) return errOSACorruptData;
 		sources = s.sources;
 		state = s.state;
 		preventGetSource = (s.flags & StoredScript::PreventGetSource) != 0;
+		context = (s.flags & StoredScript::NotContext) == 0;
 	} else if (isCompiledScript(bytes)) {
 		try {
 			interp_->makeCurrent();
@@ -700,6 +986,7 @@ OSAError AppleScriptComponent::loadEntry(const std::string& bytes, std::shared_p
 	}
 	interp_->restoreState(e->script, state);
 	e->preventGetSource = preventGetSource;
+	e->context = context;
 	*out = e;
 	return noErr;
 }
@@ -732,6 +1019,7 @@ OSAError AppleScriptComponent::store(OSAID scriptID, DescType desiredType, SInt3
 	StoredScript s;
 	s.sources = e->sources;
 	if (e->preventGetSource || (modeFlags & kOSAModePreventGetSource)) s.flags |= StoredScript::PreventGetSource;
+	if (!e->context) s.flags |= StoredScript::NotContext;
 	s.state = interp_->saveState(e->script);
 	std::string bytes = encodeStoredScript(s);
 	return AECreateDesc(typeOSAGenericStorage, bytes.data(), Size(bytes.size()), resultingScriptData);

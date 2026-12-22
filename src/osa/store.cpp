@@ -59,6 +59,7 @@ public:
 			case VT::Null: u8('n'); break;
 			case VT::File: u8('f'); str(v.str()); break;
 			case VT::Alias: u8('a'); str(v.str()); break;
+			case VT::Application: u8('p'); str(v.str()); break;
 			case VT::Data: u8('x'); str(v.str()); break;
 			case VT::List:
 				u8('l');
@@ -136,6 +137,7 @@ public:
 			case 'n': return Value::null();
 			case 'f': return Value::file(VT::File, str());
 			case 'a': return Value::file(VT::Alias, str());
+			case 'p': return Value::application(str());
 			case 'x': {
 				Value v;
 				v.type = VT::Data;

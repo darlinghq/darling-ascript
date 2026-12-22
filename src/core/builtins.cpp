@@ -69,12 +69,16 @@ std::optional<Value> Interpreter::evalCommand(const NodeP& n)
 		Value target = n->kids[0] ? deref(eval(n->kids[0])) : implicitTarget();
 		if (target.type != VT::Script)
 			failAt(n.get(), -1708, sourceForm(target) + " doesn’t understand the “run” message.");
-		return runScript(target.script);
+		return runScript(target.script, RunOptions());
 	}
 	if (name == "current date")
 		return fin(Value::date(std::floor(host_->now())));
 	if (name == "time to GMT")
 		return fin(Value::integer(host_->gmtOffset()));
+	if (name == "display dialog")
+		return fin(displayDialog(n.get()));
+	if (name == "choose folder")
+		return fin(chooseFolder(n.get()));
 	if (name == "do shell script") {
 		Value arg = eval(n->kids[0]);
 		std::string cmd;
@@ -185,6 +189,132 @@ std::optional<Value> Interpreter::evalCommand(const NodeP& n)
 		return fin(Value::integer((long long) characterSpans(hay.substr(0, pos)).size() + 1));
 	}
 	failAt(n.get(), -1708, "«script» doesn’t understand the “" + name + "” message.");
+}
+
+Value Interpreter::dialogParameter(const Node* n, const char* label)
+{
+	for (auto& p : n->labels)
+		if (p.first == label) return deref(eval(p.second));
+	return Value::missing();
+}
+
+static bool hasParameter(const Node* n, const char* label)
+{
+	for (auto& p : n->labels)
+		if (p.first == label) return true;
+	return false;
+}
+
+Value Interpreter::displayDialog(const Node* n)
+{
+	DialogRequest request;
+	// without a direct parameter the command is sent to the current application
+	if (!n->kids[0])
+		failAt(n, -1700, "Can’t make current application into type string.");
+	request.text = toText(deref(eval(n->kids[0])));
+	if (hasParameter(n, "default answer")) {
+		request.hasAnswer = true;
+		request.answer = toText(dialogParameter(n, "default answer"));
+	}
+	if (hasParameter(n, "hidden answer"))
+		request.hiddenAnswer = dialogParameter(n, "hidden answer").i != 0;
+	if (hasParameter(n, "with title"))
+		request.title = toText(dialogParameter(n, "with title"));
+	if (hasParameter(n, "with icon")) {
+		Value icon = dialogParameter(n, "with icon");
+		std::string name = icon.type == VT::Text ? icon.str() : "";
+		if (name == "stop" || (icon.type == VT::Integer && icon.i == 0)) request.icon = DialogRequest::Stop;
+		else if (name == "note" || (icon.type == VT::Integer && icon.i == 1)) request.icon = DialogRequest::Note;
+		else if (name == "caution" || (icon.type == VT::Integer && icon.i == 2)) request.icon = DialogRequest::Caution;
+	}
+	if (hasParameter(n, "giving up after"))
+		request.giveUpSeconds = double(toInteger(dialogParameter(n, "giving up after")));
+
+	if (hasParameter(n, "buttons")) {
+		Value list = dialogParameter(n, "buttons");
+		if (list.type == VT::List)
+			for (const Value& item : list.list->items)
+				request.buttons.push_back(toText(deref(item)));
+		else
+			request.buttons.push_back(toText(list));
+		if (request.buttons.size() > 3)
+			failAt(n, -50, "Maximum of 3 buttons allowed.");
+	} else {
+		request.buttons = {"Cancel", "OK"};
+	}
+	// a button given by its name or its number
+	auto button = [&](const char* label) {
+		Value v = dialogParameter(n, label);
+		if (v.type == VT::Integer) {
+			if (v.i >= 1 && v.i <= (long long) request.buttons.size()) return int(v.i);
+		} else {
+			std::string wanted = toText(v);
+			for (size_t k = 0; k < request.buttons.size(); k++)
+				if (request.buttons[k] == wanted) return int(k + 1);
+		}
+		failAt(n, -50, "Specified button does not exist.");
+	};
+	if (hasParameter(n, "default button"))
+		request.defaultButton = button("default button");
+	if (hasParameter(n, "cancel button"))
+		request.cancelButton = button("cancel button");
+	else
+		// a button named "Cancel" cancels the dialog
+		for (size_t k = 0; k < request.buttons.size(); k++)
+			if (request.buttons[k] == "Cancel") request.cancelButton = int(k + 1);
+
+	DialogReply reply;
+	setCur(n);
+	UIStatus status = host_->displayDialog(request, reply);
+	if (status == UIStatus::Unavailable)
+		failAt(n, -1713, "No user interaction allowed.");
+	if (status == UIStatus::Cancelled || (request.cancelButton && reply.button == request.cancelButton))
+		failAt(n, -128, userCancelledMessage());
+
+	Value record = Value::newRecord();
+	auto add = [&](FourCC code, Value v) {
+		RecordKey key;
+		key.code = code;
+		record.rec->fields.push_back({key, std::move(v)});
+	};
+	bool chose = reply.button >= 1 && reply.button <= (int) request.buttons.size();
+	add(fcc("bhit"), Value::text(chose ? request.buttons[reply.button - 1] : ""));
+	if (request.hasAnswer)
+		add(fcc("ttxt"), Value::text(reply.answer));
+	if (request.giveUpSeconds > 0)
+		add(fcc("gavu"), Value::boolean(!chose));
+	return record;
+}
+
+Value Interpreter::chooseFolder(const Node* n)
+{
+	ChooseFolderRequest request;
+	if (hasParameter(n, "with prompt"))
+		request.prompt = toText(dialogParameter(n, "with prompt"));
+	if (hasParameter(n, "default location")) {
+		Value v = dialogParameter(n, "default location");
+		request.defaultLocation = v.type == VT::Alias || v.type == VT::File ? v.str() : toText(v);
+	}
+	auto flag = [&](const char* label) { return hasParameter(n, label) && dialogParameter(n, label).i != 0; };
+	request.invisibles = flag("invisibles");
+	request.multiple = flag("multiple selections allowed");
+	request.packageContents = flag("showing package contents");
+
+	std::vector<std::string> paths;
+	setCur(n);
+	UIStatus status = host_->chooseFolder(request, paths);
+	if (status == UIStatus::Unavailable)
+		failAt(n, -1713, "No user interaction allowed.");
+	if (status == UIStatus::Cancelled || paths.empty())
+		failAt(n, -128, userCancelledMessage());
+
+	std::vector<Value> folders;
+	for (std::string path : paths) {
+		// the path of a folder ends in a slash
+		if (path.empty() || path.back() != '/') path += '/';
+		folders.push_back(Value::file(VT::Alias, std::move(path)));
+	}
+	return request.multiple ? Value::newList(std::move(folders)) : folders.front();
 }
 
 } // namespace as

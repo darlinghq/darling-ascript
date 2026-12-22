@@ -73,7 +73,10 @@ void* runJob(void* arg)
 	try {
 		ScriptP script = interp.compile(job->source);
 		interp.restoreState(script, saved);
-		std::optional<Value> r = interp.execute(script);
+		RunOptions options;
+		// osascript gives the run handler the list of the arguments
+		options.argument = Value::newList();
+		std::optional<Value> r = interp.execute(script, nullptr, options);
 		if (r) {
 			std::string out = job->sourceForm ? sourceForm(*r) : humanForm(*r);
 			// osascript writes return characters in results as line feeds

@@ -29,6 +29,9 @@ struct ScriptError {
 	bool hasRange = false;
 	bool noRange = false;
 	size_t b = 0, e = 0;
+	// Raised by the error command or by a message that nothing handles; OSAScriptError
+	// names the application for these errors and for no others.
+	bool fromApplication = false;
 
 	std::string messageText() const;
 };
@@ -86,6 +89,16 @@ struct SavedState {
 	std::vector<Entry> entries;
 };
 
+// How Interpreter::execute runs a script.
+struct RunOptions {
+	// A compiled script that is not a script context: its top-level statements run,
+	// its run handler does not, and a script that ends with a definition gives what
+	// it defines.
+	bool plain = false;
+	// What a run handler with a parameter receives; the script itself when empty.
+	std::optional<Value> argument;
+};
+
 // Date helpers (dates.cpp).  Seconds count from 1904-01-01 00:00 local time.
 struct DateParts {
 	int year, month, day, hours, minutes, seconds, weekday; // weekday: 1 = Sunday
@@ -112,7 +125,14 @@ public:
 	ScriptP compile(const std::string& source);
 	// Runs the script's run handler.  Global variables live in the context, or in
 	// the script itself when there is none.
-	std::optional<Value> execute(const ScriptP& script, const ScriptP& context = nullptr);
+	std::optional<Value> execute(const ScriptP& script, const ScriptP& context = nullptr, const RunOptions& options = RunOptions());
+	// Whether the script or one it inherits from has a handler of the lower-case name.
+	bool hasHandler(const ScriptP& script, const std::string& lname);
+	// Calls such a handler for an event: a handler with positional parameters takes
+	// the items of the direct parameter (which must be a list), a handler with
+	// labeled ones takes the direct parameter and the labels.
+	std::optional<Value> callForEvent(const ScriptP& script, const std::string& lname,
+		const std::optional<Value>& direct, const std::vector<std::pair<std::string, Value>>& labels);
 	// Called before the first statement and then periodically while a script runs;
 	// a non-zero result stops the script with that error number.
 	void setActiveHook(std::function<int()> hook) { activeHook_ = std::move(hook); }
@@ -202,6 +222,11 @@ private:
 	Value evalBinary(const NodeP& n);
 	std::optional<Value> evalCall(const NodeP& n);
 	std::optional<Value> evalCommand(const NodeP& n);
+	// Standard Additions commands that ask the user
+	Value displayDialog(const Node* n);
+	Value chooseFolder(const Node* n);
+	Value dialogParameter(const Node* n, const char* label);
+	std::string userCancelledMessage() const { return locale_.britishSpelling ? "User cancelled." : "User canceled."; }
 	Value evalFileSpec(const NodeP& n);
 	Value evalRefTo(const NodeP& n);
 	Value implicitTarget();
@@ -217,7 +242,10 @@ private:
 		const std::optional<Value>& direct, const std::vector<std::pair<std::string, Value>>& labels, const Node* call);
 	HandlerDefP findHandler(const ScriptP& s, const std::string& lname, ScriptP* owner);
 	void bindPattern(const NodeP& pattern, const Value& v);
-	std::optional<Value> runScript(const ScriptP& s);
+	std::optional<Value> runScript(const ScriptP& s, const RunOptions& options);
+	std::optional<Value> runIn(const ScriptP& script, const ScriptP& context,
+		const std::function<std::optional<Value>()>& body);
+	std::optional<Value> lastDefinition(const ScriptP& s);
 
 public:
 	// property and element access on values

@@ -694,6 +694,54 @@ static void testHooks(AppleScriptComponent& c)
 	CHECK(create == AppleScriptComponent::defaultCreateProc);
 }
 
+// An Apple event calling the named subroutine without arguments
+static AppleEvent subroutineEvent(AppleScriptComponent& c, const char* name)
+{
+	AppleEvent ev;
+	CHECK_EQ(c.createAppleEvent(code("ascr"), code("psbr"), nullptr, -1, 0, &ev), 0);
+	AEDesc d = text(name);
+	CHECK_EQ(AEPutParamDesc(&ev, code("snam"), &d), 0);
+	AEDisposeDesc(&d);
+	return ev;
+}
+
+static void testEventsCopyAndInfo(AppleScriptComponent& c)
+{
+	AEDesc source = text("property n : 0\non bump()\nset n to n + 1\nreturn n\nend bump\n");
+	OSAID script = kOSANullScript, plain = kOSANullScript, result = kOSANullScript;
+	CHECK_EQ(c.compile(&source, kOSAModeCompileIntoContext, &script), noErr);
+	CHECK_EQ(c.compile(&source, kOSAModeNull, &plain), noErr);
+	AEDisposeDesc(&source);
+
+	AppleEvent ev = subroutineEvent(c, "bump");
+	CHECK_EQ(c.executeEvent(&ev, script, kOSAModeNull, &result), noErr);
+	CHECK_EQ(c.executeEvent(&ev, plain, kOSAModeNull, &result), errAEEventNotHandled);
+
+	OSAID copy = kOSANullScript;
+	CHECK_EQ(c.copyID(script, &copy), noErr);
+	CHECK(copy != kOSANullScript && copy != script);
+	CHECK_EQ(c.executeEvent(&ev, copy, kOSAModeNull, &result), noErr);
+	AEDesc value;
+	CHECK_EQ(c.coerceToDesc(result, typeSInt32, kOSAModeNull, &value), noErr);
+	CHECK_EQ(int32Of(value), 2);
+	AEDisposeDesc(&value);
+	OSAID bad = 9999;
+	CHECK_EQ(c.copyID(script, &bad), errOSAInvalidID);
+	AEDisposeDesc(&ev);
+
+	ev = subroutineEvent(c, "missing");
+	CHECK_EQ(c.executeEvent(&ev, script, kOSAModeNull, &result), errAEEventNotHandled);
+	AEDisposeDesc(&ev);
+
+	long info = -1;
+	CHECK_EQ(c.getScriptInfo(script, kOSAScriptIsTypeScriptContext, &info), noErr);
+	CHECK_EQ(info, 1L);
+	CHECK_EQ(c.getScriptInfo(plain, kOSAScriptIsTypeCompiledScript, &info), noErr);
+	CHECK_EQ(info, 1L);
+	CHECK_EQ(c.getScriptInfo(plain, code("zzzz"), &info), errOSABadSelector);
+	CHECK_EQ(c.getScriptInfo(9999, kOSACanGetSource, &info), errOSAInvalidID);
+}
+
 int main(int argc, char** argv)
 {
 	if (argc < 2) {
@@ -716,6 +764,7 @@ int main(int argc, char** argv)
 	testHandlers(c);
 	testStore(c);
 	testHooks(c);
+	testEventsCopyAndInfo(c);
 	printf("osa_test: %d checks, %d failed\n", checks, failures);
 	return failures ? 1 : 0;
 }

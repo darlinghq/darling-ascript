@@ -37,8 +37,10 @@ kOSASupportsGetSource = 0x0004
 kOSASupportsAECoercion = 0x0008
 kOSASupportsAESending = 0x0010
 kOSASupportsConvenience = 0x0040
+kOSASupportsEventHandling = 0x0100
 FLAGS = (kOSASupportsCompiling | kOSASupportsGetSource | kOSASupportsAECoercion
-         | kOSASupportsAESending | kOSASupportsConvenience)
+         | kOSASupportsAESending | kOSASupportsConvenience
+         | kOSASupportsEventHandling)
 
 VERSION = 0x00010000
 componentHasMultiplePlatforms = 8

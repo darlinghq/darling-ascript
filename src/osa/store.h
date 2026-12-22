@@ -20,6 +20,9 @@ namespace osa {
 struct StoredScript {
 	enum : uint16_t {
 		PreventGetSource = 1,  // stored with kOSAModePreventGetSource
+		// not a script context: a compiled script whose run handler OSAExecute
+		// does not call, and which takes no events
+		NotContext = 2
 	};
 	uint16_t flags = 0;
 	// The script's source, then the sources compiled into it with

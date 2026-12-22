@@ -19,12 +19,15 @@
 
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
 namespace as {
 
 class Interpreter;
+struct ScriptError;
+struct Value;
 
 namespace osa {
 
@@ -39,6 +42,13 @@ public:
 	OSAError compileExecute(const AEDesc* sourceData, OSAID contextID, SInt32 modeFlags, OSAID* resultingScriptValueID);
 	OSAError dispose(OSAID scriptID);
 	OSAError makeContext(const AEDesc* contextName, OSAID parentContext, OSAID* resultingContextID);
+	OSAError copyID(OSAID fromID, OSAID* toID);
+	OSAError getScriptInfo(OSAID scriptID, OSType selector, long* result);
+	OSAError setScriptInfo(OSAID scriptID, OSType selector, long value);
+
+	// Apple events sent to a script context
+	OSAError executeEvent(const AppleEvent* event, OSAID contextID, SInt32 modeFlags, OSAID* resultingScriptValueID);
+	OSAError doEvent(const AppleEvent* event, OSAID contextID, SInt32 modeFlags, AppleEvent* reply);
 
 	// results and errors
 	OSAError display(OSAID scriptValueID, DescType desiredType, SInt32 modeFlags, AEDesc* resultingText);
@@ -108,6 +118,10 @@ private:
 	std::shared_ptr<Entry> compileEntry(const std::string& source);
 	OSAError compileText(const std::string& source, SInt32 modeFlags, OSAID* idInOut);
 	OSAError textDesc(const std::string& utf8, DescType desiredType, AEDesc* result);
+	OSAID addValue(const Value& v);
+	void scriptFailed(const ScriptError& e, const Entry* entry);
+	OSAError eventParameters(const AppleEvent* event, std::optional<Value>* direct,
+		std::vector<std::pair<std::string, Value>>* labels);
 	OSAError nameOf(const AEDesc* desc, std::string* name, FourCharCode* code);
 	OSAError notDefined(const std::string& name);
 	OSAError loadEntry(const std::string& bytes, std::shared_ptr<Entry>* out);

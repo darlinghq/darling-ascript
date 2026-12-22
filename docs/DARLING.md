@@ -2,14 +2,22 @@
 
 This describes phase 2a's Darling side: OpenScripting's `OSA*` entry
 points, the Component Manager dispatcher of the AppleScript component, and how
-the component is built and shipped. Sections 1 to 3 are implemented: Darling's
-`openscripting-osa-headers` branch has the headers, the OpenScripting calls and
-the `osascript`/`osacompile` tools, and this repository's `darling/` directory
-is the component (entry point `darling/entry.cpp`, host `darling/darling_host.cpp`,
-resource file written by `darling/component_rsrc.py`). Not done yet: the generic
-scripting component, `OSAExecuteEvent`/`OSADoEvent`, `OSACopyID`, script
-information, and dialects. [PHASES.md](PHASES.md) has the layering
+the component is built and shipped. Sections 1 to 3 are implemented: Darling has the headers, the OpenScripting
+calls, the `osascript`/`osacompile` tools, the generic scripting component
+(a bundle of its own, `GenericScripting.component`, which is a client of the OSA
+calls) and `NSAppleScript`/`OSAScript`, and this repository's `darling/`
+directory is the AppleScript component (entry point `darling/entry.cpp`, host
+`darling/darling_host.cpp`, resource file written by
+`darling/component_rsrc.py`). Not done yet: dialects, recording, sending Apple
+events from scripts, and writing `.scpt` files. [PHASES.md](PHASES.md) has the layering
 and the list of calls. The portable component it builds on is `src/osa/`.
+
+`display dialog` and `choose folder` of the Standard Additions are built-in
+commands for now: the core asks the host, and `darling/dialogs.mm` shows an
+`NSAlert` or `NSOpenPanel`, loading AppKit only then. They move into
+`StandardAdditions.osax` with the other built-ins ([PHASES.md](PHASES.md), 2e).
+`application "name"` can be the target of `tell`, but no events are sent to it
+yet: only commands of the language and the built-ins work inside such a block.
 
 ## 1. Headers (prepared)
 
@@ -91,13 +99,37 @@ OpenScripting also implements, without a component:
 - **String forms.** `OSACopySourceString` and `OSACopyDisplayString` wrap the
   text from `OSAGetSource`/`OSADisplay` in a `CFAttributedString`, without styles
   at first.
-- **The generic scripting component** (`'osa '`/`'scpt'`). OpenScripting
-  registers it with `RegisterComponent` when it loads. It picks the component for
-  stored data from the storage-type trailer, or uses the default component
-  (AppleScript). It maps its own IDs to (component instance, ID) pairs, which is
-  what `OSAGenericToRealID`/`OSARealToGenericID` expose. Whether it should live
-  in OpenScripting or in a component bundle of its own is a question for the
-  maintainer.
+- **The generic scripting component** (`'osa '`/`'scpt'`) is a component bundle
+  in Darling's OpenScripting directory, so that the Component Manager finds it
+  whether or not OpenScripting is loaded yet. It picks the component for stored
+  data from the storage-type trailer, or uses the default component
+  (AppleScript), and maps its own script IDs to (component instance, ID) pairs,
+  which is what `OSAGenericToRealID`/`OSARealToGenericID` expose.
+
+## Compiled scripts and script contexts
+
+Black-box observation on macOS 26.7.3 (Darling's
+`tests/src/openscripting_events.c` pins it):
+
+- `OSACompile` without `kOSAModeCompileIntoContext` gives a compiled script.
+  Executing it runs its top-level statements; its run handler is not called; a
+  script ending with a definition gives what it defines. It takes no events.
+- With that flag, and for `OSAMakeContext`, loaded `.scpt` files and script
+  object results, the script is a context: executing it calls the run handler,
+  its state persists, and `OSAExecuteEvent`/`OSADoEvent` reach its handlers.
+
+`osascript`, `osacompile`, `NSAppleScript` and `OSAScript` compile into a
+context.
+
+## Events
+
+A run event (`aevt`/`oapp`) calls the run handler, whose parameter is the direct
+parameter, or `current application` without one. A subroutine event
+(`ascr`/`psbr`) calls the handler its `snam` parameter names, positional
+parameters from the direct parameter's list, labeled ones from the preposition
+keywords and the `usrf` list. `odoc`, `quit`, `rapp` and `misc`/`idle` call `open`,
+`quit`, `reopen` and `idle`; other events call an `«event xxxxyyyy»` handler. An
+event nothing handles gives `errAEEventNotHandled`.
 
 ## 3. The AppleScript component
 
@@ -132,10 +164,8 @@ OpenScripting also implements, without a component:
   When the core starts sending Apple events, they go through the component's
   `createAppleEvent`/`sendAppleEvent`, so the send and create procedures apply.
 - **Other OSA calls.** `OSAScriptingComponentName`, `OSASetScriptInfo`,
-  `OSAGetScriptInfo` and `OSACopyID` are small additions to
-  `AppleScriptComponent`. `OSAExecuteEvent`/`OSADoEvent` (calling a script's
-  handler for an event) come with Apple event support.
-  `OSAStartRecording` and `OSAStopRecording` return `badComponentSelector`.
+  `OSAGetScriptInfo`, `OSACopyID`, `OSAExecuteEvent` and `OSADoEvent` are
+  methods of `AppleScriptComponent`. `OSAStartRecording` and `OSAStopRecording` return `badComponentSelector`.
 
 ## 4. Tests in Darling (need a build slot)
 

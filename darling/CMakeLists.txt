@@ -27,6 +27,7 @@ add_darling_bundle(AppleScriptComponent ""
 	${AS_SOURCE_DIR}/src/osa/store.cpp
 	${AS_SOURCE_DIR}/src/host/posix_host.cpp
 	darling_host.cpp
+	dialogs.mm
 	entry.cpp
 )
 target_include_directories(AppleScriptComponent PRIVATE
@@ -36,7 +37,8 @@ target_include_directories(AppleScriptComponent PRIVATE
 )
 target_compile_definitions(AppleScriptComponent PRIVATE AS_DARLING)
 target_compile_options(AppleScriptComponent PRIVATE -std=c++17 -fexceptions -frtti -fvisibility=hidden)
-target_link_libraries(AppleScriptComponent cxx system CoreFoundation CoreServices)
+set_source_files_properties(dialogs.mm PROPERTIES LANGUAGE CXX COMPILE_FLAGS "-fblocks -fobjc-exceptions")
+target_link_libraries(AppleScriptComponent cxx system objc CoreFoundation CoreServices)
 set_target_properties(AppleScriptComponent PROPERTIES OUTPUT_NAME "AppleScript" PREFIX "" SUFFIX "")
 
 # The 'thng' resource that registers the component (component_rsrc.py)

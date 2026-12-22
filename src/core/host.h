@@ -9,12 +9,41 @@
 #define AS_HOST_H
 
 #include <string>
+#include <vector>
 
 namespace as {
 
 struct ShellResult {
 	std::string out, err;
 	int status = 0;
+};
+
+// The outcome of a command that asks the user something.
+enum class UIStatus {
+	Done,
+	Cancelled,
+	Unavailable, // there is no way to show anything to a user
+};
+
+// Standard Additions "display dialog".  Buttons are numbered from 1; 0 means none.
+struct DialogRequest {
+	std::string text, title, answer;
+	bool hasAnswer = false, hiddenAnswer = false;
+	std::vector<std::string> buttons;
+	int defaultButton = 0, cancelButton = 0;
+	enum Icon { NoIcon, Stop, Note, Caution } icon = NoIcon;
+	double giveUpSeconds = 0; // 0: wait for the user
+};
+
+struct DialogReply {
+	int button = 0; // 0: the dialog gave up
+	std::string answer;
+};
+
+// Standard Additions "choose folder".
+struct ChooseFolderRequest {
+	std::string prompt, defaultLocation; // POSIX path, or empty
+	bool invisibles = false, multiple = false, packageContents = false;
 };
 
 class Host {
@@ -32,6 +61,11 @@ public:
 	// Canonical form of a POSIX path (symbolic links resolved where possible).
 	virtual std::string canonicalPath(const std::string& posixPath) { return posixPath; }
 	virtual unsigned randomSeed() = 0;
+	// The dialogs of the Standard Additions.  A host without a user interface keeps
+	// these, which report that no user interaction is possible.
+	virtual UIStatus displayDialog(const DialogRequest&, DialogReply&) { return UIStatus::Unavailable; }
+	// Fills in the chosen folders' POSIX paths.
+	virtual UIStatus chooseFolder(const ChooseFolderRequest&, std::vector<std::string>&) { return UIStatus::Unavailable; }
 };
 
 // Regional settings that affect coercions and date formatting.

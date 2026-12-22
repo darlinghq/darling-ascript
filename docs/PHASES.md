@@ -162,7 +162,7 @@ unchanged against the real tool inside Darling. That is the acceptance test.
 ## 2c. NSAppleScript, OSAKit, the Cocoa scripting bridge
 
 - **NSAppleScript** (Foundation, `src/external/foundation`). It is implemented
-  on OpenScripting through `OSACompile`/`OSAExecute`/`OSAScriptError`. Error
+  on the generic scripting component through `OSACompile`/`OSAExecute`/`OSAScriptError`. Error
   dictionaries use the documented `NSAppleScriptError*` keys, built from the
   `kOSAError*` values. `executeAppleEvent:error:` maps to `OSAExecuteEvent`,
   and results are wrapped as `NSAppleEventDescriptor`. Foundation must not
