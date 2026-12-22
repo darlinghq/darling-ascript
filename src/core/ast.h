@@ -34,6 +34,7 @@ enum class NK {
 	My, Its,     // kids[0] evaluated against me / it
 	RefTo,       // a reference to kids[0]
 	Continue,    // kids[0] = Call or LabeledCall
+	Filter,      // cont whose kids[0]
 	FileSpec,    // name = "posix file" | "file" | "alias" | "date"; kids[0]; cont (date ... of d)
 	// statements
 	Block,

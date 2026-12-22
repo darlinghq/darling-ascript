@@ -143,11 +143,15 @@ These commands are left out:
 - `do shell script ... with administrator privileges`. It is parsed and then
   ignored.
 
+`whose` / `where` filters build filter references. Values inside the script
+cannot resolve them, so getting one fails with error -1728, as osascript does
+("Can’t get {1, 2} whose it > 1."); resolving them against application objects
+comes with Apple-event dispatch.
+
 These language features are parsed but not yet functional:
 
 - `tell application` and Apple-event dispatch (phase 2d);
 - raw `«event»` commands;
-- `whose` filters;
 - relative specifiers (`item after`);
 - `considering application responses`;
 - `with timeout` / `with transaction`, which run their bodies unchanged.
@@ -158,7 +162,7 @@ Aliases and files are data only.
 
 The corpus was recorded on macOS 26.7.3 and on Mac OS X 10.14.4. Both Macs
 were set to English with a Czech region. 14 of the 1115 cases print different
-results on the two versions:
+results on the two versions (as of the phase 1 corpus):
 
 - **Date format.** 10.14 prints "Sunday, 2 January 2000 at 00:00:00". 26
   prints "Sunday 2 January 2000 at 0:00:00". The format comes from the
@@ -166,9 +170,14 @@ results on the two versions:
   `--locale=europe-10.14`.
 - **Spelling.** 10.14 spells the -128 message "User cancelled." (British).
   26 spells it "User canceled.".
-- **ISO-8601 date literals** (`date "2000-01-02"`). 10.14 rejects them at
-  compile time with error -30720; 26 accepts them. The core follows the wider
-  behaviour and accepts them.
+- **Numeric dates out of range.** Both versions read numeric dates in the
+  region's field order (day/month/year here), even when the first field looks
+  like a year. 26 carries over fields that are out of range, so
+  `date "2019-03-04"` is day 2019 of March 2004, which is 9 September 2009.
+  10.14 rejects such text with error -30720, and a date literal fails at
+  compile time. `--locale=europe-10.14` selects the strict behaviour. Neither
+  version reads ISO-8601 text as such. With a 24-hour region, "AM"/"PM" are
+  ignored.
 - **One error message.** For `{a:1} & {2}`, 10.14 names the item ("Can’t make
   2 into type record."). 26 names the whole list ("Can’t make {2} into type
   record."). The core follows 26.

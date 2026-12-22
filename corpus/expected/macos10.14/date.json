@@ -467,6 +467,222 @@
    0
   ]
  },
+ "iso_literal_date_only_text": {
+  "h": [
+   "",
+   "SCRIPT:0:17: script error: Invalid date and time date 2019-03-04. (-30720)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:17: script error: Invalid date and time date 2019-03-04. (-30720)\n",
+   1
+  ]
+ },
+ "iso_literal_full": {
+  "h": [
+   "",
+   "SCRIPT:0:26: script error: Invalid date and time date 2019-03-04T05:06:07. (-30720)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:26: script error: Invalid date and time date 2019-03-04T05:06:07. (-30720)\n",
+   1
+  ]
+ },
+ "iso_literal_space": {
+  "h": [
+   "",
+   "SCRIPT:0:26: script error: Invalid date and time date 2019-03-04 05:06:07. (-30720)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:26: script error: Invalid date and time date 2019-03-04 05:06:07. (-30720)\n",
+   1
+  ]
+ },
+ "iso_text_ampm": {
+  "h": [
+   "-30720, Invalid date and time date 2019-03-04 5:06 PM.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2019-03-04 5:06 PM.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_bad_month": {
+  "h": [
+   "-30720, Invalid date and time date 2019-13-04.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2019-13-04.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_basic": {
+  "h": [
+   "-30720, Invalid date and time date 20190304.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 20190304.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_date_only": {
+  "h": [
+   "-30720, Invalid date and time date 2019-03-04.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2019-03-04.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_fraction": {
+  "h": [
+   "-30720, Invalid date and time date 2019-03-04T05:06:07.5.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2019-03-04T05:06:07.5.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_full": {
+  "h": [
+   "-30720, Invalid date and time date 2019-03-04T05:06:07.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2019-03-04T05:06:07.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_no_seconds": {
+  "h": [
+   "-30720, Invalid date and time date 2019-03-04T05:06.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2019-03-04T05:06.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_offset": {
+  "h": [
+   "-30720, Invalid date and time date 2019-03-04T05:06:07+01:00.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2019-03-04T05:06:07+01:00.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_other_values": {
+  "h": [
+   "-30720, Invalid date and time date 1999-12-31T23:58:57.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 1999-12-31T23:58:57.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_short_fields": {
+  "h": [
+   "-30720, Invalid date and time date 2019-3-4.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2019-3-4.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_slashes": {
+  "h": [
+   "-30720, Invalid date and time date 2019/03/04.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2019/03/04.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_space_time": {
+  "h": [
+   "-30720, Invalid date and time date 2019-03-04 05:06:07.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2019-03-04 05:06:07.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_t_only": {
+  "h": [
+   "-30720, Invalid date and time date 2019-03-04T.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2019-03-04T.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_year_2000": {
+  "h": [
+   "-30720, Invalid date and time date 2000-01-02.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2000-01-02.\"}\n",
+   "",
+   0
+  ]
+ },
+ "iso_text_zulu": {
+  "h": [
+   "-30720, Invalid date and time date 2019-03-04T05:06:07Z.\n",
+   "",
+   0
+  ],
+  "s": [
+   "{-30720, \"Invalid date and time date 2019-03-04T05:06:07Z.\"}\n",
+   "",
+   0
+  ]
+ },
  "time_string_fixed": {
   "h": [
    "13:05:09\n",

@@ -1,0 +1,39 @@
+@@ end_script_top
+end script
+@@ end_if_top
+end if
+@@ end_repeat_top
+end repeat
+@@ end_item_top
+end item
+@@ end_identifier_top
+end x
+@@ end_number_top
+end 1
+@@ end_alone
+end
+@@ end_tell_top
+end tell
+@@ set_to_script_word
+set s to script
+s
+@@ script_class_value
+script
+@@ property_after_statement
+set s to 1
+property q : 3
+q
+@@ end_script_after_property
+property q : 3
+end script
+@@ end_script_after_statement
+set s to 1
+end script
+@@ end_script_after_set_script
+set s to script
+end script
+@@ end_after_set_script_plain
+set s to script
+property q : 3
+end
+q of s

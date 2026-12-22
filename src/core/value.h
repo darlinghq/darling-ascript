@@ -110,7 +110,7 @@ typedef std::shared_ptr<Box> BoxP;
 // Object specifier.  For values inside the script ("item 2 of {1, 2}") the container is
 // a value or a variable box; references to application objects would carry an Apple
 // Event target in a later phase.
-enum class RefForm { Variable, Index, Range, Every, Property, Some, Middle, Id, Name };
+enum class RefForm { Variable, Index, Range, Every, Property, Some, Middle, Id, Name, Filter };
 
 struct RefData {
 	RefForm form;
@@ -122,6 +122,7 @@ struct RefData {
 	Value container;               // container given as a value
 	Value key, key2;               // index / range / property code / id
 	RecordKey prop;                // RefForm::Property
+	std::string test;              // RefForm::Filter: the test as written back ("it > 1")
 };
 
 // Class and constant terms.

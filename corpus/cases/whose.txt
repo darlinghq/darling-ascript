@@ -1,0 +1,61 @@
+@@ whose_every_item
+every item of {1, 2} whose it > 1
+@@ whose_items_plural
+items of {1, 2} whose it > 1
+@@ whose_words
+every word of "a b" whose it is "a"
+@@ whose_contains
+every item of {"ab", "c"} where it contains "a"
+@@ whose_and
+every item of {1, 2, 3} whose it > 1 and it < 3
+@@ whose_error_number
+try
+	every item of {1, 2} whose it = 1
+on error m number n
+	{m, n}
+end try
+@@ whose_first
+first item of {1, 2} whose it > 1
+@@ whose_is
+every item of {1, 2} whose it is 1
+@@ whose_not
+every item of {1, 2} whose not (it = 1)
+@@ whose_class_filter
+every integer of {1, "a"} whose it > 0
+@@ whose_variable
+set l to {1, 2}
+every item of l whose it > 1
+@@ whose_value_directly
+{1, 2} whose it > 1
+@@ whose_starts_with
+every item of {"ab"} whose it starts with "a"
+@@ whose_record_property
+every item of {{a:1}} whose a of it = 1
+@@ whose_property_bare
+every item of {{a:1}} whose a = 1
+@@ whose_text_value
+"abc" whose it = 1
+@@ whose_parenthesised
+(every item of {1, 2}) whose it > 1
+@@ whose_ne_ge
+every item of {1, 2} whose it ≠ 1 or it ≥ 2
+@@ whose_comes_after
+every item of {"a"} whose it comes after "0"
+@@ whose_is_in
+every item of {1} whose it is in {1, 2}
+@@ whose_get_compile
+set x to a reference to (every item of {1, 2} whose it > 1)
+@@ whose_count
+count (every item of {1, 2} whose it > 1)
+@@ whose_middle
+middle item of {1, 2, 3} whose it > 0
+@@ whose_range_item
+item 1 of {1, 2} whose it > 1
+@@ whose_last_word
+last word of "a b" whose it is "b"
+@@ whose_does_not_contain
+every item of {"a"} whose it does not contain "b"
+@@ whose_ends_with
+every item of {"a"} whose it ends with "a"
+@@ whose_paragraphs
+paragraphs of "a" where it is not ""

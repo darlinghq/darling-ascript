@@ -124,6 +124,10 @@ private:
 
 	// script objects
 	ScriptP instantiate(const ScriptDefP& def, Frame* creator, const ScriptP& lexical);
+	Value evalFilter(const NodeP& n);
+	std::string filterTestText(const NodeP& t);
+	void checkCompileTime(const ScriptDefP& def);
+	void checkCompileTime(const NodeP& n);
 	ScriptP makeAppleScriptObject();
 
 	// statements

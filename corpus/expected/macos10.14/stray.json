@@ -1,0 +1,182 @@
+{
+ "end_after_set_script_plain": {
+  "h": [
+   "",
+   "SCRIPT:31:34: execution error: Can’t get end. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:31:34: execution error: Can’t get end. (-1728)\n",
+   1
+  ]
+ },
+ "end_alone": {
+  "h": [
+   "",
+   "SCRIPT:0:3: execution error: Can’t get end. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:3: execution error: Can’t get end. (-1728)\n",
+   1
+  ]
+ },
+ "end_identifier_top": {
+  "h": [
+   "",
+   "SCRIPT:0:5: script error: A identifier can’t go after this “end”. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:5: script error: A identifier can’t go after this “end”. (-2740)\n",
+   1
+  ]
+ },
+ "end_if_top": {
+  "h": [
+   "",
+   "SCRIPT:0:6: script error: A “if” can’t go after this “end”. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:6: script error: A “if” can’t go after this “end”. (-2740)\n",
+   1
+  ]
+ },
+ "end_item_top": {
+  "h": [
+   "",
+   "SCRIPT:0:8: script error: A class name can’t go after this “end”. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:8: script error: A class name can’t go after this “end”. (-2740)\n",
+   1
+  ]
+ },
+ "end_number_top": {
+  "h": [
+   "",
+   "SCRIPT:0:5: script error: A number can’t go after this “end”. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:5: script error: A number can’t go after this “end”. (-2740)\n",
+   1
+  ]
+ },
+ "end_repeat_top": {
+  "h": [
+   "",
+   "SCRIPT:0:10: script error: A “repeat” can’t go after this “end”. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:10: script error: A “repeat” can’t go after this “end”. (-2740)\n",
+   1
+  ]
+ },
+ "end_script_after_property": {
+  "h": [
+   "",
+   "SCRIPT:19:25: script error: Expected end of line, etc. but found “script”. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:19:25: script error: Expected end of line, etc. but found “script”. (-2741)\n",
+   1
+  ]
+ },
+ "end_script_after_set_script": {
+  "h": [
+   "",
+   "SCRIPT:20:26: script error: Expected end of line, etc. but found “script”. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:20:26: script error: Expected end of line, etc. but found “script”. (-2741)\n",
+   1
+  ]
+ },
+ "end_script_after_statement": {
+  "h": [
+   "",
+   "SCRIPT:15:21: script error: Expected end of line, etc. but found “script”. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:15:21: script error: Expected end of line, etc. but found “script”. (-2741)\n",
+   1
+  ]
+ },
+ "end_script_top": {
+  "h": [
+   "",
+   "SCRIPT:0:10: script error: A “script” can’t go after this “end”. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:10: script error: A “script” can’t go after this “end”. (-2740)\n",
+   1
+  ]
+ },
+ "end_tell_top": {
+  "h": [
+   "",
+   "SCRIPT:0:8: script error: A “end tell” can’t go here. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:8: script error: A “end tell” can’t go here. (-2740)\n",
+   1
+  ]
+ },
+ "property_after_statement": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "script_class_value": {
+  "h": [
+   "",
+   "SCRIPT:7:7: script error: Expected end of line but found end of script. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:7:7: script error: Expected end of line but found end of script. (-2741)\n",
+   1
+  ]
+ },
+ "set_to_script_word": {
+  "h": [
+   "script\n",
+   "",
+   0
+  ],
+  "s": [
+   "script\n",
+   "",
+   0
+  ]
+ }
+}
