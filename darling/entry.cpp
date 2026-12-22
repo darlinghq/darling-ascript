@@ -24,8 +24,17 @@
 #include "darling_host.h"
 #include <OSAPrivateSelectors.h>
 
-using namespace as;
-using namespace as::osa;
+// The component's own declarations of the OSA types; the constants come from
+// CoreServices, which this file includes, like every other Darling component.
+using as::DarlingHost;
+using as::osa::AppleScriptComponent;
+using as::osa::OSAActiveProcPtr;
+using as::osa::OSACreateAppleEventProcPtr;
+using as::osa::OSAError;
+using as::osa::OSAID;
+using as::osa::OSASendProcPtr;
+using as::osa::kOSAErrorMessage;
+using as::osa::kOSANullScript;
 
 namespace {
 

@@ -1,13 +1,19 @@
 # Integrating the AppleScript component into Darling
 
-This is the plan for phase 2a's Darling side: OpenScripting's `OSA*` entry
+This describes phase 2a's Darling side: OpenScripting's `OSA*` entry
 points, the Component Manager dispatcher of the AppleScript component, and how
-the component is built and shipped. [PHASES.md](PHASES.md) has the layering
+the component is built and shipped. Sections 1 to 3 are implemented: Darling's
+`openscripting-osa-headers` branch has the headers, the OpenScripting calls and
+the `osascript`/`osacompile` tools, and this repository's `darling/` directory
+is the component (entry point `darling/entry.cpp`, host `darling/darling_host.cpp`,
+resource file written by `darling/component_rsrc.py`). Not done yet: the generic
+scripting component, `OSAExecuteEvent`/`OSADoEvent`, `OSACopyID`, script
+information, and dialects. [PHASES.md](PHASES.md) has the layering
 and the list of calls. The portable component it builds on is `src/osa/`.
 
 ## 1. Headers (prepared)
 
-A Darling branch, `openscripting-osa-headers` (not pushed yet), replaces
+A Darling branch, `openscripting-osa-headers`, replaces
 OpenScripting's placeholder prototypes with the documented API. It was written
 from two public sources:
 
