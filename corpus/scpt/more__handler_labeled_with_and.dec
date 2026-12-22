@@ -1,0 +1,5 @@
+on f given p:a, q:b
+	return {a, b}
+end f
+f with p and q
+

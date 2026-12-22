@@ -1,0 +1,4 @@
+ignoring diacriticals
+	"café" = "cafe"
+end ignoring
+

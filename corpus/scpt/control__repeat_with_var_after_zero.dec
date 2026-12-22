@@ -1,0 +1,5 @@
+set i to 99
+repeat with i from 1 to 0
+end repeat
+i
+

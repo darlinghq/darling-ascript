@@ -1,0 +1,4 @@
+set a to true
+set b to false
+a and not b
+

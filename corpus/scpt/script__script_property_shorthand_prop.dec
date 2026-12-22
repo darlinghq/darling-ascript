@@ -1,0 +1,5 @@
+script s
+	property x : 7
+end script
+x of s
+

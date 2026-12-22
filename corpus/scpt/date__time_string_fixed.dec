@@ -1,0 +1,4 @@
+set d to current date
+set time of d to 13 * hours + 5 * minutes + 9
+time string of d
+

@@ -1,0 +1,6 @@
+try
+	error "boom" from {1, 2}
+on error number n from f
+	f
+end try
+

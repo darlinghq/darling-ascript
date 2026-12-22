@@ -1,0 +1,3 @@
+set d to current date
+set month of d to "x"
+

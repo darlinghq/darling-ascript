@@ -1,0 +1,4 @@
+set a to current date
+copy a to b
+a = b
+

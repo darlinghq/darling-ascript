@@ -1,0 +1,7 @@
+property p : 10
+on f()
+	set p to 20
+end f
+f()
+p
+

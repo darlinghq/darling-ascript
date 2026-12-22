@@ -1,0 +1,9 @@
+set d to current date
+set day of d to 1
+set year of d to 2000
+set month of d to 5
+set day of d to 6
+set time of d to 0
+set d2 to date "10:30" of d
+{day of d2, hours of d2, minutes of d2}
+

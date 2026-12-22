@@ -1,0 +1,5 @@
+set x to 5
+if false then
+	set x to 1
+end if
+

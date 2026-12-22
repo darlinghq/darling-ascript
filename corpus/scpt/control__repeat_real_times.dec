@@ -1,0 +1,6 @@
+set i to 0
+repeat 2.6 times
+	set i to i + 1
+end repeat
+i
+

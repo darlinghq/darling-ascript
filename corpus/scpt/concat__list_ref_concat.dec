@@ -1,0 +1,4 @@
+set l to {1}
+set l2 to l & 2
+{l, l2}
+

@@ -1,0 +1,9 @@
+set i to 0
+repeat
+	try
+		set i to i + 1
+		if i = 3 then exit repeat
+	end try
+end repeat
+i
+

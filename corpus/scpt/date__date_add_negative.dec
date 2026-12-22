@@ -1,0 +1,8 @@
+set a to current date
+set day of a to 1
+set year of a to 2000
+set month of a to 3
+set day of a to 1
+set b to a - 1 * days
+{month of b, day of b}
+

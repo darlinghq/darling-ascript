@@ -1,0 +1,9 @@
+set x to 2
+if x = 1 then
+	"one"
+else if x = 2 then
+	"two"
+else
+	"other"
+end if
+

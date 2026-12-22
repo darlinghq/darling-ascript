@@ -1,0 +1,4 @@
+ignoring punctuation
+	"a.b,c!" = "abc"
+end ignoring
+

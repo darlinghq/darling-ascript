@@ -1,0 +1,6 @@
+try
+	error "boom"
+on error msg number n
+	n
+end try
+

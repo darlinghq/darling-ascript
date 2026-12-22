@@ -1,0 +1,8 @@
+set d to current date
+set day of d to 1
+set year of d to 2020
+set month of d to 2
+set day of d to 28
+set d2 to d + 1 * days
+{month of d2, day of d2}
+

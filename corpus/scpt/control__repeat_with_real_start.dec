@@ -1,0 +1,6 @@
+set s to {}
+repeat with i from 0.5 to 2
+	set end of s to i
+end repeat
+s
+

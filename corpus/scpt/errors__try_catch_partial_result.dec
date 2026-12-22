@@ -1,0 +1,6 @@
+try
+	error "boom" partial result {1, 2}
+on error partial result p
+	p
+end try
+

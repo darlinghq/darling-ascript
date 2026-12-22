@@ -1,0 +1,5 @@
+f()
+on f()
+	return "later"
+end f
+

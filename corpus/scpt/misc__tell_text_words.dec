@@ -1,0 +1,4 @@
+tell "a b"
+	words
+end tell
+

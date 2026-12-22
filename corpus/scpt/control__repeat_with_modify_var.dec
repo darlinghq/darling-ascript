@@ -1,0 +1,7 @@
+set s to {}
+repeat with i from 1 to 3
+	set end of s to i
+	set i to 10
+end repeat
+s
+

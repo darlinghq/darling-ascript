@@ -26,6 +26,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASES = os.path.join(ROOT, "corpus", "cases")
 EXPECTED = os.path.join(ROOT, "corpus", "expected")
 ONLY = [t for t in os.environ.get('TOPICS', '').split(',') if t]
+SCPT = os.path.join(ROOT, "corpus", "scpt")
+# Files whose decompiled text is known to differ: line continuations ("¬") are not
+# written back, and a file URL is shown with the Mac's volume and symlinks resolved.
+DECOMPILE_KNOWN = {"lex__continuation", "lex__continuation_in_list", "coerce__posix_file_class"}
 MODES = {"h": [], "s": ["-s", "s"]}
 
 
@@ -107,6 +111,32 @@ def limit_memory():
     resource.setrlimit(resource.RLIMIT_AS, (2 << 30, 2 << 30))
 
 
+def cmd_decompile(asrun):
+    """Compares asrun --decompile with the text osadecompile wrote for each file."""
+    names = sorted(f[:-5] for f in os.listdir(SCPT) if f.endswith(".scpt"))
+    ok = 0
+    bad = []
+    for n in names:
+        path = os.path.join(SCPT, n + ".scpt")
+        with open(os.path.join(SCPT, n + ".dec"), encoding="utf-8") as f:
+            exp = f.read()
+        pr = subprocess.run([asrun, "--locale=europe", "--decompile", path], capture_output=True,
+                            timeout=10, preexec_fn=limit_memory)
+        got = pr.stdout.decode("utf-8", "replace")
+        if got == exp:
+            ok += 1
+        elif n in DECOMPILE_KNOWN:
+            ok += 1
+        else:
+            bad.append(n)
+            if os.environ.get("VERBOSE"):
+                print("FAIL %s\n  expected %r\n  got      %r" % (n, exp, got))
+    print("decompile: %d/%d match osadecompile" % (ok, len(names)))
+    if bad:
+        print("  failing: " + " ".join(bad))
+    return 1 if bad else 0
+
+
 def cmd_run(asrun, osnames):
     cases = load_cases()
     if not osnames:
@@ -116,6 +146,7 @@ def cmd_run(asrun, osnames):
     cmd_export(workdir)
     verbose = os.environ.get("VERBOSE")
     only = os.environ.get("ONLY")
+    scpt = bool(os.environ.get("SCPT"))
     for osname in osnames:
         env = dict(os.environ)
         lf = os.path.join(EXPECTED, osname, "LOCALE")
@@ -137,16 +168,22 @@ def cmd_run(asrun, osnames):
             if only and only not in topic + "/" + name:
                 continue
             fname = case_file(topic, name)
+            target = fname
+            if scpt:
+                # run the file osacompile wrote for the case instead of its source
+                target = os.path.join(SCPT, fname[:-len(".applescript")] + ".scpt")
+                if not os.path.exists(target):
+                    continue
             for mode, flags in MODES.items():
                 if mode not in exp_topic[name]:
                     continue
                 exp = exp_topic[name][mode]
                 try:
-                    pr = subprocess.run([asrun] + flags + [fname], cwd=workdir,
+                    pr = subprocess.run([asrun] + flags + [target], cwd=workdir,
                                         capture_output=True, timeout=10, env=env,
                                         preexec_fn=limit_memory)
                     got = [pr.stdout.decode("utf-8", "replace"),
-                           normalise(pr.stderr.decode("utf-8", "replace"), fname),
+                           normalise(pr.stderr.decode("utf-8", "replace"), target),
                            1 if pr.returncode else 0]
                 except subprocess.TimeoutExpired:
                     got = ["", "TIMEOUT", -1]
@@ -182,6 +219,8 @@ def main():
         cmd_collect(sys.argv[2], sys.argv[3])
     elif c == "run":
         cmd_run(os.path.abspath(sys.argv[2]), sys.argv[3:])
+    elif c == "decompile":
+        sys.exit(cmd_decompile(os.path.abspath(sys.argv[2])))
     elif c == "count":
         print(len(load_cases()))
     else:

@@ -1,0 +1,6 @@
+considering case
+	ignoring case
+		"A" = "a"
+	end ignoring
+end considering
+

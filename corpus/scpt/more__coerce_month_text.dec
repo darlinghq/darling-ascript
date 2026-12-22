@@ -1,0 +1,2 @@
+((month of (current date)) as text) is in {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"}
+

@@ -1,0 +1,4 @@
+repeat with x in {1, 2}
+end repeat
+x
+

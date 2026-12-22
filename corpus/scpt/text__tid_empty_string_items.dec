@@ -1,0 +1,5 @@
+set AppleScript's text item delimiters to ","
+set r to text items of ""
+set AppleScript's text item delimiters to ""
+r
+

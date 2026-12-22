@@ -1,0 +1,5 @@
+script s
+	property v : 5
+end script
+v of item 1 of {s}
+

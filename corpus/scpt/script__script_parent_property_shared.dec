@@ -1,0 +1,9 @@
+script base
+	property v : 1
+end script
+script child
+	property parent : base
+end script
+set v of child to 9
+v of base
+

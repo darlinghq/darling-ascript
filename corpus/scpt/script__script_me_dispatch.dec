@@ -1,0 +1,16 @@
+script base
+	on name_()
+		return "base"
+	end name_
+	on describe()
+		return my name_()
+	end describe
+end script
+script child
+	property parent : base
+	on name_()
+		return "child"
+	end name_
+end script
+child's describe()
+

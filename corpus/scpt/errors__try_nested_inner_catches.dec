@@ -1,0 +1,11 @@
+try
+	try
+		error "a"
+	on error
+		set r to "inner"
+	end try
+on error
+	set r to "outer"
+end try
+r
+

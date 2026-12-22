@@ -1,0 +1,6 @@
+try
+	error "x"
+on error from f
+	f
+end try
+

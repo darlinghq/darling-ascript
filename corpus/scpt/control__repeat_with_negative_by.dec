@@ -1,0 +1,6 @@
+set s to {}
+repeat with i from 5 to 1 by -2
+	set end of s to i
+end repeat
+s
+

@@ -1,0 +1,7 @@
+on f(l)
+	set end of l to 3
+end f
+set a to {1, 2}
+f(a)
+a
+

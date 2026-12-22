@@ -1,0 +1,6 @@
+on f()
+	return "called"
+end f
+set g to f
+g()
+

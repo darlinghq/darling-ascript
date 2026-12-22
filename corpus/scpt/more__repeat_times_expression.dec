@@ -1,0 +1,6 @@
+set c to 0
+repeat (2 + 1) times
+	set c to c + 1
+end repeat
+c
+

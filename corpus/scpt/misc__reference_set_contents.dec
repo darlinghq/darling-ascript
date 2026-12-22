@@ -1,0 +1,5 @@
+set x to 3
+set r to a reference to x
+set contents of r to 8
+x
+

@@ -1,0 +1,7 @@
+set AppleScript's text item delimiters to "B"
+considering case
+	set r to text items of "abcABC"
+end considering
+set AppleScript's text item delimiters to ""
+r
+

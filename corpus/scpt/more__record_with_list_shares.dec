@@ -1,0 +1,5 @@
+set l to {1}
+set r to {k:l}
+set end of l to 2
+r
+

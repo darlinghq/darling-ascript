@@ -1,0 +1,5 @@
+set AppleScript's text item delimiters to ":"
+set r to count text items of "a:b:c"
+set AppleScript's text item delimiters to ""
+r
+

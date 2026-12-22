@@ -1,0 +1,7 @@
+set i to 0
+repeat until i > 10
+	set i to i + 1
+	if i = 3 then exit repeat
+end repeat
+i
+

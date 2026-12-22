@@ -1,0 +1,6 @@
+script s
+	property a : {1, 2}
+end script
+set end of a of s to 3
+a of s
+

@@ -1,0 +1,7 @@
+script s
+	on hi()
+		return "hi"
+	end hi
+end script
+s's hi()
+

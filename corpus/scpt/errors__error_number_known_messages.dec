@@ -1,0 +1,10 @@
+set out to {}
+repeat with n in {-1700, -1728, -2753, -10006, -1708, -2701, -128, -50, -43, -1719}
+	try
+		error number n
+	on error e
+		set end of out to e
+	end try
+end repeat
+out
+

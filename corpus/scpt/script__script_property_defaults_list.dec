@@ -1,0 +1,10 @@
+script s
+	property l : {}
+	on add(x)
+		set end of l to x
+	end add
+end script
+s's add(1)
+s's add(2)
+l of s
+

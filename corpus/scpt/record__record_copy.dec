@@ -1,0 +1,5 @@
+set a to {x:1}
+copy a to b
+set x of b to 2
+a
+

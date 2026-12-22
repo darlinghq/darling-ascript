@@ -1,0 +1,5 @@
+set a to current date
+copy a to b
+set year of b to 1999
+(year of a) = 1999
+

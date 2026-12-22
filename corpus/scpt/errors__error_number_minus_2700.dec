@@ -1,0 +1,6 @@
+try
+	error "x"
+on error number n
+	n
+end try
+

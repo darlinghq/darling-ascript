@@ -1,0 +1,4 @@
+set l to {10}
+set r to a reference to item 1 of l
+r + 1
+

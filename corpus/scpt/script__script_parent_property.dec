@@ -1,0 +1,8 @@
+script base
+	property v : 1
+end script
+script child
+	property parent : base
+end script
+v of child
+

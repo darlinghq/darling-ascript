@@ -1,0 +1,4 @@
+set l to {1, 2}
+tell l to set item 1 to 5
+l
+

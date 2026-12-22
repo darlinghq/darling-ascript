@@ -1,0 +1,4 @@
+set d to current date
+set year of d to 2001
+year of d
+

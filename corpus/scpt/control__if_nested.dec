@@ -1,0 +1,10 @@
+set r to ""
+if true then
+	if false then
+		set r to "a"
+	else
+		set r to "b"
+	end if
+end if
+r
+

@@ -1,0 +1,4 @@
+property a : 1
+property b : 2
+a + b
+

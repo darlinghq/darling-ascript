@@ -1,0 +1,4 @@
+tell {1}
+	count
+end tell
+

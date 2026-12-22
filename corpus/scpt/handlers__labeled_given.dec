@@ -1,0 +1,5 @@
+on greet given name:n, greeting:g
+	return g & ", " & n
+end greet
+greet given greeting:"Hi", name:"Bob"
+

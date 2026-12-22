@@ -1,0 +1,9 @@
+set c to 0
+repeat 3 times
+	repeat
+		set c to c + 1
+		exit repeat
+	end repeat
+end repeat
+c
+

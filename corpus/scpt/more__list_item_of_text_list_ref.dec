@@ -1,0 +1,3 @@
+set l to {"ab", "cd"}
+character 2 of item 2 of l
+

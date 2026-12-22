@@ -1,0 +1,7 @@
+set d to current date
+set day of d to 1
+set year of d to 1800
+set month of d to 3
+set day of d to 1
+{year of d, weekday of d}
+

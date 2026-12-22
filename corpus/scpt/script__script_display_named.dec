@@ -1,0 +1,5 @@
+script foo
+	property a : 1
+end script
+foo
+

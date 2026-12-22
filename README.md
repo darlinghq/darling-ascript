@@ -24,6 +24,9 @@ The core is built only from these sources:
   Mac OS X 10.14.4), recorded in the corpus.
 - The public Unicode mapping table for Mac OS Roman, used by
   `ASCII character`.
+- For compiled script files: files that `osacompile` wrote for our own scripts,
+  compared with each other, read back with `osadecompile` and run with
+  `osascript` ([docs/SCPT.md](docs/SCPT.md)).
 
 No Apple binaries were disassembled. No other AppleScript implementation was
 consulted. Comments paraphrase the documentation and link to it rather than
@@ -44,11 +47,13 @@ src/core/            portable language core (C++17, standard library only)
   ops.cpp            coercions, operators, element/property access
   dates.cpp          calendar arithmetic, date formatting/parsing per locale
   builtins.cpp       count/run/log + Standard Additions computation commands
+  scpt.*             reader for compiled script files (.scpt) and decompiler
   host.h             interface to the OS (time, shell, log, paths, random seed)
 src/host/posix_host.* Host implementation for Linux/POSIX
 src/asrun/main.cpp   osascript-like driver
 corpus/cases/*.txt   black-box test scripts, one topic per file
 corpus/expected/<os>/ recorded osascript results per macOS version (+ LOCALE)
+corpus/scpt/         the corpus compiled by osacompile (.scpt) and osadecompile text (.dec)
 tools/               corpus runner and Mac batch scripts
 ```
 
@@ -101,13 +106,19 @@ build/asrun -s s script.applescript
 - `-s h|s`;
 - `--locale=us|europe`, or the `AS_LOCALE` variable: `europe` selects decimal
   comma and "Sunday 2 January 2000 at 0:00:00" dates;
-- `AS_BOOT_VOLUME`: the volume name used for HFS paths.
+- `AS_BOOT_VOLUME`: the volume name used for HFS paths;
+- `--decompile`: print the text of a compiled script, as `osadecompile` does.
+
+A compiled script (`.scpt`) given as the file runs like its source text; see
+[docs/SCPT.md](docs/SCPT.md).
 
 ## Test
 
 ```
 python3 tools/corpus.py run build/asrun            # all recorded macOS versions
 TOPICS=text,list VERBOSE=1 python3 tools/corpus.py run build/asrun
+python3 tools/corpus.py decompile build/asrun      # .scpt text vs osadecompile
+SCPT=1 python3 tools/corpus.py run build/asrun     # run the compiled corpus
 ```
 
 Every case runs in both result modes: `h` is plain osascript, `s` is

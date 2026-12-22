@@ -1,0 +1,6 @@
+property base : 100
+on f(x)
+	return (my base) + x
+end f
+f(1)
+

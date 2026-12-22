@@ -1,0 +1,3 @@
+set a to current date
+class of (a - 60)
+

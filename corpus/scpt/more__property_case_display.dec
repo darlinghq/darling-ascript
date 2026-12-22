@@ -1,0 +1,4 @@
+property MyProp : 1
+set MyProp to 2
+MyProp
+

@@ -1,0 +1,6 @@
+try
+	error "x"
+on error
+	"caught"
+end try
+

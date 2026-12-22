@@ -1,0 +1,4 @@
+considering numeric strings
+	"1.10" > "1.9"
+end considering
+

@@ -1,0 +1,4 @@
+set x to 3
+set r to a reference to x
+r
+

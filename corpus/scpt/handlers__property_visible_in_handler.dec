@@ -1,0 +1,6 @@
+property p : 10
+on f()
+	return p + 1
+end f
+f()
+

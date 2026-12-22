@@ -1,0 +1,5 @@
+on f()
+	return zz
+end f
+f()
+

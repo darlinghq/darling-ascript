@@ -1,0 +1,5 @@
+on f of a on b
+	return a & b
+end f
+f of "x" on "y"
+

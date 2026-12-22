@@ -1,0 +1,5 @@
+set AppleScript's text item delimiters to linefeed
+set r to text items of ("a" & linefeed & "b")
+set AppleScript's text item delimiters to ""
+r
+

@@ -6,6 +6,7 @@
 // follow black-box observation of osascript (see corpus/).
 
 #include "runtime.h"
+#include "scpt.h"
 #include "parser.h"
 #include "text.h"
 
@@ -158,6 +159,12 @@ std::string posixToHFS(const std::string& posix)
 }
 
 // ---- running a script ----
+
+std::string Interpreter::decompile(const std::string& compiled)
+{
+	g_current = this;
+	return decompileScript(compiled);
+}
 
 std::optional<Value> Interpreter::run(const std::string& source)
 {

@@ -1,0 +1,6 @@
+set c to 0
+repeat with i from -3 to -1
+	set c to c + i
+end repeat
+c
+

@@ -1,0 +1,2 @@
+count paragraphs of ("a" & linefeed & linefeed & "b")
+

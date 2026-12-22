@@ -1,0 +1,5 @@
+on f at a by b thru c
+	return a + b + c
+end f
+f at 1 by 2 thru 3
+

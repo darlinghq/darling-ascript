@@ -1,0 +1,7 @@
+script s
+	property n : 0
+end script
+copy s to t
+set n of t to 4
+n of s
+

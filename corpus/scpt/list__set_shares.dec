@@ -1,0 +1,5 @@
+set a to {1, 2}
+set b to a
+set item 1 of b to 9
+a
+

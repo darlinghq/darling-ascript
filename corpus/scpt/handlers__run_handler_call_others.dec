@@ -1,0 +1,7 @@
+on run
+	return helper()
+end run
+on helper()
+	return "helped"
+end helper
+

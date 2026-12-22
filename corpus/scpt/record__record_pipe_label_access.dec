@@ -1,0 +1,3 @@
+set r to {|my key|:3}
+|my key| of r
+

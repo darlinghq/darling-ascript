@@ -1,0 +1,7 @@
+on f()
+	return "f"
+end f
+set hs to {f}
+set h to item 1 of hs
+h()
+

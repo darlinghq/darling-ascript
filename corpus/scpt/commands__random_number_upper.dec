@@ -1,0 +1,3 @@
+set r to random number 10
+r ≥ 0 and r ≤ 10
+

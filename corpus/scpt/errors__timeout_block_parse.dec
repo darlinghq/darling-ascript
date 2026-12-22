@@ -1,0 +1,4 @@
+with timeout of 5 seconds
+	1 + 1
+end timeout
+

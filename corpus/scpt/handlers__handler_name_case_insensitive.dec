@@ -1,0 +1,5 @@
+on MyHandler()
+	return 1
+end MyHandler
+MyHandler()
+

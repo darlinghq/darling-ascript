@@ -1,0 +1,6 @@
+set l to {}
+repeat 1000 times
+	set end of l to 1
+end repeat
+count l
+

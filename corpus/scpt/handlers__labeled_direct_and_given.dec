@@ -1,0 +1,5 @@
+on fmt of x given suffix:s
+	return (x as text) & s
+end fmt
+fmt of 5 given suffix:"!"
+

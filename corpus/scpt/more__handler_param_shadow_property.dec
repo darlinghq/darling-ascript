@@ -1,0 +1,6 @@
+property p : 1
+on f(p)
+	return p
+end f
+{f(5), p}
+

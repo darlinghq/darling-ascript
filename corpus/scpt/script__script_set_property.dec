@@ -1,0 +1,6 @@
+script s
+	property x : 5
+end script
+set x of s to 9
+x of s
+

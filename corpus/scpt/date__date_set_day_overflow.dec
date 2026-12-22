@@ -1,0 +1,7 @@
+set d to current date
+set day of d to 1
+set year of d to 2001
+set month of d to 1
+set day of d to 32
+{month of d, day of d}
+

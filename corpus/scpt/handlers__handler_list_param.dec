@@ -1,0 +1,5 @@
+on first_of(l)
+	return item 1 of l
+end first_of
+first_of({9, 8})
+

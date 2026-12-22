@@ -1,0 +1,8 @@
+set n to 3
+set c to 0
+repeat with i from 1 to n
+	set n to 10
+	set c to c + 1
+end repeat
+c
+

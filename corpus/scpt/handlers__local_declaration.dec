@@ -1,0 +1,7 @@
+on f()
+	local a
+	set a to 3
+	return a
+end f
+f()
+

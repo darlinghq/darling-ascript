@@ -1,0 +1,7 @@
+script s
+	on f given x:a
+		return a
+	end f
+end script
+tell s to f given x:3
+

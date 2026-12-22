@@ -1,0 +1,4 @@
+set x to 1
+set y to 2
+error "on line three"
+

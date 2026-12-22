@@ -1,0 +1,9 @@
+on f()
+	try
+		return "from try"
+	on error
+		return "error"
+	end try
+end f
+f()
+

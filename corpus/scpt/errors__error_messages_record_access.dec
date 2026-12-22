@@ -1,0 +1,6 @@
+try
+	{a:1}'s b
+on error e number n
+	{e, n}
+end try
+

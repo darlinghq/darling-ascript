@@ -1,0 +1,5 @@
+set a to current date
+set b to a
+set year of b to 1999
+year of a
+
