@@ -1,0 +1,4 @@
+set l to {1}
+copy 2 to end of l
+l
+

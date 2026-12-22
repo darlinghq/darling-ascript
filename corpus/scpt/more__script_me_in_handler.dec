@@ -1,0 +1,7 @@
+script s
+	on who()
+		return me
+	end who
+end script
+s's who()
+

@@ -1,0 +1,5 @@
+set inner to {1}
+set l to {inner} & {2}
+set end of inner to 5
+l
+

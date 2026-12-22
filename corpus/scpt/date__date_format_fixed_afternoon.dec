@@ -1,0 +1,8 @@
+set d to current date
+set day of d to 1
+set year of d to 2015
+set month of d to 7
+set day of d to 4
+set time of d to 13 * hours + 5 * minutes + 9
+d
+

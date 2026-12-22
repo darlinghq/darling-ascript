@@ -1,0 +1,9 @@
+set s to {}
+repeat with i from 1 to 2
+	repeat with j from 1 to 3
+		if j = 2 then exit repeat
+		set end of s to {i, j}
+	end repeat
+end repeat
+s
+

@@ -1,0 +1,4 @@
+set a to random number from 1 to 1000 with seed 42
+set b to random number from 1 to 1000 with seed 42
+a = b
+

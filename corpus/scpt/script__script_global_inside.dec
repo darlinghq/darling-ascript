@@ -1,0 +1,9 @@
+script s
+	on f()
+		global gq
+		set gq to 2
+	end f
+end script
+s's f()
+gq
+

@@ -1,0 +1,4 @@
+set l to {1, 2}
+set end of l to 3
+l
+

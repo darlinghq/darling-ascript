@@ -1,0 +1,3 @@
+set r to {x:1}
+r's x
+

@@ -1,0 +1,6 @@
+try
+	error "boom" to integer
+on error to t
+	t
+end try
+

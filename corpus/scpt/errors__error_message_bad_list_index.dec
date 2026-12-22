@@ -1,0 +1,6 @@
+try
+	item 0 of {1}
+on error e number n
+	{e, n}
+end try
+

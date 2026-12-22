@@ -1,0 +1,9 @@
+set x to 9
+set r to "none"
+if x = 1 then
+	set r to "one"
+else if x = 2 then
+	set r to "two"
+end if
+r
+

@@ -1,0 +1,5 @@
+set d to current date
+set day of d to 1
+set month of d to July
+(month of d) as integer
+

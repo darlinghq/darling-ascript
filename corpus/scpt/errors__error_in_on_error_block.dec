@@ -1,0 +1,6 @@
+try
+	error "a"
+on error
+	error "b" number 2
+end try
+

@@ -1,0 +1,7 @@
+global v
+set v to 1
+on f(v)
+	return v
+end f
+f(5)
+

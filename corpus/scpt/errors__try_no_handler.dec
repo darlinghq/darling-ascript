@@ -1,0 +1,5 @@
+try
+	error "boom"
+end try
+"after"
+

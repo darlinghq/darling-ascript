@@ -1,0 +1,4 @@
+tell {1, 2, 3}
+	item 2
+end tell
+

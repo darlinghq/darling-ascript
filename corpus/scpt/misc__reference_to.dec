@@ -1,0 +1,5 @@
+set l to {1, 2}
+set r to a reference to item 1 of l
+set item 1 of l to 5
+contents of r
+

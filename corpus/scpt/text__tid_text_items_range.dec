@@ -1,0 +1,5 @@
+set AppleScript's text item delimiters to ","
+set r to text items 2 thru 3 of "a,b,c,d"
+set AppleScript's text item delimiters to ""
+r
+

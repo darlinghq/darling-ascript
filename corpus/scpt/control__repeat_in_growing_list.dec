@@ -1,0 +1,8 @@
+set l to {1, 2}
+set c to 0
+repeat with x in l
+	set c to c + 1
+	if c < 5 then set end of l to 0
+end repeat
+c
+

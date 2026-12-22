@@ -1,0 +1,4 @@
+considering case but ignoring white space
+	{"a b" = "ab", "A" = "a"}
+end considering
+

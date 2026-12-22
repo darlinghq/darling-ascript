@@ -1,0 +1,6 @@
+on f()
+	local a
+	return a
+end f
+f()
+

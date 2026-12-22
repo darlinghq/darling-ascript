@@ -1,0 +1,10 @@
+script base
+	on who()
+		return "base"
+	end who
+end script
+script child
+	property parent : base
+end script
+child's who()
+

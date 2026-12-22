@@ -1,0 +1,7 @@
+on f()
+	global gg
+	set gg to 5
+end f
+f()
+gg
+

@@ -1,0 +1,4 @@
+set d to current date
+set time of d to 0
+hours of (d + 2 * hours + 30 * minutes)
+

@@ -1,0 +1,8 @@
+global x
+set x to 1
+on f()
+	set x to 2
+end f
+f()
+x
+

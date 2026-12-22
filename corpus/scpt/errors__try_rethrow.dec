@@ -1,0 +1,10 @@
+try
+	try
+		error "inner" number 7
+	on error e number n
+		error e & "!" number n + 1
+	end try
+on error e2 number n2
+	{e2, n2}
+end try
+

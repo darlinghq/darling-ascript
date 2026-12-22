@@ -1,0 +1,5 @@
+script s
+	property parent : {1, 2}
+end script
+count s
+

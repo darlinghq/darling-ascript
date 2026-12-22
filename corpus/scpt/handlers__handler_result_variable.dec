@@ -1,0 +1,6 @@
+on f()
+	3
+end f
+f()
+result
+

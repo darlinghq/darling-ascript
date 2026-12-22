@@ -1,0 +1,5 @@
+script s
+	property |č| : 1
+end script
+|č| of s
+

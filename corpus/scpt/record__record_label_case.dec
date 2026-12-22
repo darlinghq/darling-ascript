@@ -1,0 +1,3 @@
+set r to {ABC:1}
+ABC of r
+

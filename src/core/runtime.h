@@ -104,6 +104,9 @@ public:
 	[[noreturn]] void cantMake(const Value& v, const std::string& typeName);
 
 	static Interpreter* current();
+	// Source text of a compiled script (.scpt data), with dates written in this
+	// interpreter's locale.  Throws ScptError.
+	std::string decompile(const std::string& compiled);
 
 private:
 	friend struct Builtins;

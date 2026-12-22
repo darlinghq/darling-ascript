@@ -1,0 +1,9 @@
+global g
+set g to {}
+on add(x)
+	set end of g to x
+end add
+add(1)
+add(2)
+g
+

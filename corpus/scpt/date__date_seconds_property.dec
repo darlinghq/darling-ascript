@@ -1,0 +1,4 @@
+set d to current date
+set time of d to 59
+seconds of d
+

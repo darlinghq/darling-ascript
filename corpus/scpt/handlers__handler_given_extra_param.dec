@@ -1,0 +1,5 @@
+on f given a:x
+	return x
+end f
+f given a:1, b:2
+

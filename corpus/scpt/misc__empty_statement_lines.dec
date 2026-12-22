@@ -1,0 +1,6 @@
+set a to 1
+
+set b to 2
+
+a + b
+

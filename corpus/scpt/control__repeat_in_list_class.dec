@@ -1,0 +1,6 @@
+set r to missing value
+repeat with x in {1}
+	set r to class of x
+end repeat
+r
+

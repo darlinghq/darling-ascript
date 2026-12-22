@@ -11,6 +11,7 @@
 
 #include "../core/lexer.h"
 #include "../core/runtime.h"
+#include "../core/scpt.h"
 #include "../core/text.h"
 #include "../host/posix_host.h"
 
@@ -32,6 +33,7 @@ struct Job {
 	std::string source;
 	std::string label;    // file name prefix for diagnostics ("" for -e)
 	bool sourceForm = false;
+	bool decompileOnly = false; // --decompile: print a compiled script's source
 	LocaleSettings locale;
 	int status = 0;
 };
@@ -47,6 +49,23 @@ void* runJob(void* arg)
 	PosixHost host;
 	Interpreter interp(&host, job->locale);
 	std::string prefix = job->label.empty() ? "" : job->label + ":";
+	if (isCompiledScript(job->source)) {
+		try {
+			job->source = interp.decompile(job->source);
+		} catch (ScptError& e) {
+			fprintf(stderr, "%s %s\n", prefix.c_str(), e.message.c_str());
+			job->status = 1;
+			return nullptr;
+		}
+		if (job->decompileOnly) {
+			// as osadecompile, which writes return characters as line feeds
+			std::string out = job->source;
+			for (auto& c : out) if (c == '\r') c = '\n';
+			fwrite(out.data(), 1, out.size(), stdout);
+			job->status = 0;
+			return nullptr;
+		}
+	}
 	try {
 		std::optional<Value> r = interp.run(job->source);
 		if (r) {
@@ -78,7 +97,7 @@ void* runJob(void* arg)
 
 void usage()
 {
-	fprintf(stderr, "usage: asrun [-s h|s] [-e statement]... [file|-] [--locale=us|europe|europe-10.14]\n");
+	fprintf(stderr, "usage: asrun [-s h|s] [-e statement]... [file|-] [--locale=us|europe|europe-10.14] [--decompile]\n");
 	exit(2);
 }
 
@@ -101,6 +120,8 @@ int main(int argc, char** argv)
 			job.sourceForm = strchr(argv[i], 's') != nullptr;
 		} else if (a.compare(0, 2, "-s") == 0 && a.size() > 2) {
 			job.sourceForm = a.find('s', 2) != std::string::npos;
+		} else if (a == "--decompile") {
+			job.decompileOnly = true;
 		} else if (a.compare(0, 9, "--locale=") == 0) {
 			localeName = a.substr(9);
 		} else if (file.empty() && statements.empty()) {

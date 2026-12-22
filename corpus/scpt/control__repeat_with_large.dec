@@ -1,0 +1,6 @@
+set c to 0
+repeat with i from 1 to 10000
+	set c to c + i
+end repeat
+c
+

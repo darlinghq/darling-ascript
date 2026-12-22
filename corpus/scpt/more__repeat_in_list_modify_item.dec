@@ -1,0 +1,6 @@
+set l to {1, 2, 3}
+repeat with x in l
+	if contents of x = 2 then set contents of x to 20
+end repeat
+l
+

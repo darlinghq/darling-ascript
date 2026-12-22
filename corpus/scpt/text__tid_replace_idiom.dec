@@ -1,0 +1,8 @@
+set s to "one two three"
+set AppleScript's text item delimiters to " "
+set parts to text items of s
+set AppleScript's text item delimiters to "_"
+set r to parts as text
+set AppleScript's text item delimiters to ""
+r
+

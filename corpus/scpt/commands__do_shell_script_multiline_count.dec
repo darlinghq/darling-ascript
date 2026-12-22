@@ -1,0 +1,2 @@
+count paragraphs of (do shell script "printf 'a\\nb\\nc'")
+

@@ -1,0 +1,4 @@
+set r to {Abc:1}
+set Abc of r to 2
+r
+

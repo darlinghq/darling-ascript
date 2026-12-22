@@ -1,0 +1,11 @@
+on twice(x)
+	return x * 2
+end twice
+on apply(h, v)
+	script s
+		property fn : h
+	end script
+	return s's fn(v)
+end apply
+apply(twice, 4)
+

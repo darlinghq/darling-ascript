@@ -1,0 +1,7 @@
+on f()
+	return "x"
+end f
+tell {1, 2}
+	my f()
+end tell
+

@@ -1,0 +1,8 @@
+set d to current date
+set day of d to 1
+set year of d to 2010
+set month of d to 3
+set day of d to 15
+set time of d to 3661
+{year of d, month of d, day of d, hours of d, minutes of d, seconds of d, weekday of d, time of d}
+

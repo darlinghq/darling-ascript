@@ -1,0 +1,6 @@
+try
+	error 42
+on error e
+	class of e
+end try
+

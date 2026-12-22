@@ -1,0 +1,2 @@
+{integer, real, text, list, record, boolean, date, string, number}
+

@@ -1,0 +1,5 @@
+on f given flag:b
+	return b
+end f
+f with flag
+

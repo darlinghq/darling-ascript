@@ -1,0 +1,2 @@
+error "a very long message that goes on and on to see whether osascript wraps or truncates anything in its error output at all"
+

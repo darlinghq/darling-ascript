@@ -1,0 +1,4 @@
+set l to {1, 2, 3}
+set item 5 of l to 9
+l
+

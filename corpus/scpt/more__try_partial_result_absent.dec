@@ -1,0 +1,6 @@
+try
+	error "x"
+on error partial result p
+	class of p
+end try
+

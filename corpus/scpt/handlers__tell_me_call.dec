@@ -1,0 +1,5 @@
+on f()
+	return 7
+end f
+tell me to f()
+

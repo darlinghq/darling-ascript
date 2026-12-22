@@ -1,0 +1,6 @@
+set {a, b} to {0, 10}
+repeat until a > b or a = 5
+	set a to a + 1
+end repeat
+a
+

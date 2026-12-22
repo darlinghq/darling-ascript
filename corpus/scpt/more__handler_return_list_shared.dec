@@ -1,0 +1,8 @@
+property store : {1}
+on getStore()
+	return store
+end getStore
+set l to getStore()
+set end of l to 2
+store
+

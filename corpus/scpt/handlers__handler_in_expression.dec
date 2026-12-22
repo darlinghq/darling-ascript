@@ -1,0 +1,5 @@
+on sq(x)
+	return x * x
+end sq
+sq(3) + sq(4)
+

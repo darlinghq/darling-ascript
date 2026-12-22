@@ -1,0 +1,10 @@
+script s
+	property depth : 0
+	on dive(n)
+		set depth to depth + 1
+		if n > 0 then dive(n - 1)
+		return depth
+	end dive
+end script
+s's dive(3)
+

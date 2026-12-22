@@ -1,0 +1,9 @@
+set c to 0
+repeat with i from 1 to 5
+	try
+		if i mod 2 = 0 then error "even"
+		set c to c + 1
+	end try
+end repeat
+c
+

@@ -1,0 +1,4 @@
+ignoring hyphens
+	"a-b" = "ab"
+end ignoring
+

@@ -1,0 +1,7 @@
+on mk()
+	script
+		property z : 1
+	end script
+end mk
+z of mk()
+

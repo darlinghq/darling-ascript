@@ -1,0 +1,6 @@
+try
+	"x" as integer
+on error number n from f to t
+	{f, t}
+end try
+

@@ -1,0 +1,3 @@
+set my_var_1 to 2
+my_var_1 * 3
+

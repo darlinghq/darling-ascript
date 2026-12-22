@@ -1,0 +1,3 @@
+repeat with x in {a:1}
+end repeat
+

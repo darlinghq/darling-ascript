@@ -1,0 +1,5 @@
+on f(r)
+	return name of r
+end f
+f({name:"z"})
+

@@ -1,0 +1,3 @@
+set r to random number from 1 to 10
+r ≥ 1 and r ≤ 10 and class of r = integer
+

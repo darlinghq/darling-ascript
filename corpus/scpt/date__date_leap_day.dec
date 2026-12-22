@@ -1,0 +1,7 @@
+set d to current date
+set day of d to 1
+set year of d to 2021
+set month of d to 2
+set day of d to 29
+{month of d, day of d}
+

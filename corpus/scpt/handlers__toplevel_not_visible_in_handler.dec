@@ -1,0 +1,6 @@
+set y to 1
+on f()
+	return y
+end f
+f()
+

@@ -1,0 +1,9 @@
+on f()
+	error "deep" number 3
+end f
+try
+	f()
+on error e number n
+	{e, n}
+end try
+

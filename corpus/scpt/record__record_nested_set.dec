@@ -1,0 +1,4 @@
+set r to {a:{b:1}}
+set b of a of r to 2
+r
+

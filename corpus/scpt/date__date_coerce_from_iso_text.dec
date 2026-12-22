@@ -1,0 +1,3 @@
+set d to date "Wednesday 9 September 2009 at 0:00:00"
+{year of d, month of d as integer, day of d, hours of d, minutes of d, seconds of d}
+

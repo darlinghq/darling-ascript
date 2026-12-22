@@ -20,6 +20,7 @@ add_library(ascore STATIC
 	src/core/ops.cpp
 	src/core/dates.cpp
 	src/core/builtins.cpp
+	src/core/scpt.cpp
 )
 target_include_directories(ascore PUBLIC src)
 target_compile_options(ascore PRIVATE -Wall -Wextra -Wno-unused-parameter)
@@ -31,3 +32,6 @@ target_compile_options(asrun PRIVATE -Wall -Wextra -Wno-unused-parameter)
 
 enable_testing()
 add_test(NAME corpus COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/corpus.py run $<TARGET_FILE:asrun>)
+add_test(NAME scpt-decompile COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/corpus.py decompile $<TARGET_FILE:asrun>)
+add_test(NAME scpt-run COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/corpus.py run $<TARGET_FILE:asrun>)
+set_tests_properties(scpt-run PROPERTIES ENVIRONMENT SCPT=1)

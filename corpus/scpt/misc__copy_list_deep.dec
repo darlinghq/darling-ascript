@@ -1,0 +1,5 @@
+set a to {{1}}
+copy a to b
+set item 1 of item 1 of b to 9
+a
+

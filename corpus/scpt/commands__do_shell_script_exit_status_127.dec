@@ -1,0 +1,6 @@
+try
+	do shell script "nonexistentcommand_xyz 2>/dev/null"
+on error number n
+	n
+end try
+

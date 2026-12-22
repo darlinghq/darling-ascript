@@ -1,0 +1,6 @@
+set s to {}
+repeat with x in {1, 2}
+	set end of s to contents of x
+end repeat
+s
+

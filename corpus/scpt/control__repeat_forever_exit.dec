@@ -1,0 +1,7 @@
+set i to 0
+repeat
+	set i to i + 1
+	if i = 5 then exit repeat
+end repeat
+i
+

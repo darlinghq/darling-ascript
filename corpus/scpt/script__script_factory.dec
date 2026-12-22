@@ -1,0 +1,15 @@
+on make_counter(start)
+	script c
+		property n : start
+		on next_()
+			set n to n + 1
+			return n
+		end next_
+	end script
+	return c
+end make_counter
+set a to make_counter(10)
+set b to make_counter(20)
+a's next_()
+{a's next_(), b's next_()}
+

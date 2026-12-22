@@ -1,0 +1,6 @@
+try
+	error "boom" number 99
+on error msg number n
+	{msg, n}
+end try
+

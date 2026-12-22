@@ -1,0 +1,4 @@
+tell {1, 2}
+	its length
+end tell
+

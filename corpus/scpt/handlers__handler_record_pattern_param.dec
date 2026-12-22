@@ -1,0 +1,5 @@
+on f({x:a, y:b})
+	return a - b
+end f
+f({y:1, x:5})
+

@@ -1,0 +1,5 @@
+on add(a, b)
+	return a + b
+end add
+add(2, 3)
+

@@ -1,0 +1,7 @@
+on f(x)
+	set x to 99
+end f
+set a to 1
+f(a)
+a
+

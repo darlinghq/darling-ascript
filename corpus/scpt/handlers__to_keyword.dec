@@ -1,0 +1,5 @@
+to g()
+	return "g"
+end g
+g()
+

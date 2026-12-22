@@ -1,0 +1,4 @@
+set s to "abc"
+set character 1 of s to "x"
+s
+

@@ -1,0 +1,5 @@
+on count_things(l)
+	return count l
+end count_things
+count_things({1, 2})
+

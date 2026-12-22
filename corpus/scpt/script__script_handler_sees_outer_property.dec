@@ -1,0 +1,8 @@
+property top : "top"
+script s
+	on f()
+		return top
+	end f
+end script
+s's f()
+

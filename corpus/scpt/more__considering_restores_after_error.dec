@@ -1,0 +1,7 @@
+try
+	considering case
+		error "x"
+	end considering
+end try
+"A" = "a"
+

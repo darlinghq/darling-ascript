@@ -1,0 +1,6 @@
+global g
+set g to 0
+repeat with g from 1 to 3
+end repeat
+g
+

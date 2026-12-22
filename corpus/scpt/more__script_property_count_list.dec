@@ -1,0 +1,5 @@
+script s
+	property items_ : {1, 2, 3}
+end script
+count items_ of s
+

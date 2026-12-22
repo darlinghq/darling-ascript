@@ -1,0 +1,6 @@
+on f()
+	error "inner"
+end f
+set z to 1
+f()
+

@@ -1,0 +1,6 @@
+try
+	character 10 of "abc"
+on error e number n
+	{e, n}
+end try
+

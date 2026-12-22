@@ -1,0 +1,5 @@
+on f()
+	return {1, {a:2}}
+end f
+f()
+

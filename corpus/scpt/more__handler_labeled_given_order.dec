@@ -1,0 +1,5 @@
+on f given b:y, a:x
+	return x & y
+end f
+f given a:"A", b:"B"
+

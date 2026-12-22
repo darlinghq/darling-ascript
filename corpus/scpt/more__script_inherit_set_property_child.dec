@@ -1,0 +1,13 @@
+script base
+	property v : 1
+	on bump()
+		set v to v + 1
+		return v
+	end bump
+end script
+script child
+	property parent : base
+end script
+child's bump()
+v of base
+

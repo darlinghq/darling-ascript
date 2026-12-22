@@ -1,0 +1,6 @@
+try
+	error "inner" number 7
+on error e number n
+	error e number n
+end try
+

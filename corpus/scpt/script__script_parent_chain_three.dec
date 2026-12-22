@@ -1,0 +1,13 @@
+script a
+	on f()
+		return "a"
+	end f
+end script
+script b
+	property parent : a
+end script
+script c
+	property parent : b
+end script
+c's f()
+

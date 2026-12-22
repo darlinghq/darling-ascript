@@ -1,0 +1,5 @@
+set AppleScript's text item delimiters to "ab"
+set r to text items of "xabyabz"
+set AppleScript's text item delimiters to ""
+r
+

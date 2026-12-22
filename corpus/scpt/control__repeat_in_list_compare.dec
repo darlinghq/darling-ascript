@@ -1,0 +1,6 @@
+set c to 0
+repeat with x in {1, 2, 3}
+	if x = 2 then set c to c + 1
+end repeat
+c
+

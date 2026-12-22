@@ -1,0 +1,2 @@
+do shell script "printf %s " & quoted form of "it's ok"
+

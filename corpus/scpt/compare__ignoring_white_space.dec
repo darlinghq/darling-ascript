@@ -1,0 +1,4 @@
+ignoring white space
+	"a b c" = "abc"
+end ignoring
+

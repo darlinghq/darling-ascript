@@ -1,0 +1,5 @@
+on f from a to b
+	return a - b
+end f
+f to 1 from 10
+

@@ -1,0 +1,7 @@
+script outer
+	script inner
+		property v : "in"
+	end script
+end script
+v of inner of outer
+

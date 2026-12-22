@@ -1,0 +1,7 @@
+script s
+	property x : 3
+end script
+tell s
+	x
+end tell
+

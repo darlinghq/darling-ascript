@@ -1,0 +1,5 @@
+property p : 1
+set r to a reference to p
+set contents of r to 7
+p
+

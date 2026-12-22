@@ -1,0 +1,2 @@
+do shell script "echo out; echo err >&2"
+

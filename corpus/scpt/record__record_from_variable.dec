@@ -1,0 +1,3 @@
+set k to 5
+{val:k, dbl:k * 2}
+

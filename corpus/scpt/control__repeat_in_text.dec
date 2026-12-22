@@ -1,0 +1,6 @@
+set s to {}
+repeat with c in "abc"
+	set end of s to contents of c
+end repeat
+s
+

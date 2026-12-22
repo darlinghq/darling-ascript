@@ -1,0 +1,9 @@
+set d to current date
+set day of d to 1
+set out to {}
+repeat with m from 1 to 12
+	set month of d to m
+	set end of out to month of d
+end repeat
+out
+

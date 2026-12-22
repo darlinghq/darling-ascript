@@ -1,0 +1,6 @@
+set total to 0
+repeat with n in {1, 2, 3, 4}
+	set total to total + n
+end repeat
+total
+

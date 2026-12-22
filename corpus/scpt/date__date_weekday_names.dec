@@ -1,0 +1,11 @@
+set d to current date
+set day of d to 1
+set year of d to 2024
+set month of d to 1
+set out to {}
+repeat with i from 1 to 7
+	set day of d to i
+	set end of out to weekday of d
+end repeat
+out
+

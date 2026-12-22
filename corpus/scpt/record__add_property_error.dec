@@ -1,0 +1,4 @@
+set r to {x:1}
+set y of r to 2
+r
+

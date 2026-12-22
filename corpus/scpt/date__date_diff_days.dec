@@ -1,0 +1,4 @@
+set a to current date
+set b to a + 10 * days
+(b - a) div days
+

@@ -1,0 +1,10 @@
+script counter
+	property n : 0
+	on inc()
+		set n to n + 1
+		return n
+	end inc
+end script
+counter's inc()
+counter's inc()
+

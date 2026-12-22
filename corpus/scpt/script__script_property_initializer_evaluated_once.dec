@@ -1,0 +1,4 @@
+property counter : 0
+set counter to counter + 1
+counter
+
