@@ -41,7 +41,11 @@ struct LocaleSettings {
 	enum DateStyle {
 		US,      // "Sunday, January 2, 2000 at 12:00:00 AM", numeric dates m/d/y
 		Europe,  // "Sunday 2 January 2000 at 0:00:00", numeric dates d/m/y
+		EuropeComma, // "Sunday, 2 January 2000 at 00:00:00" (older CLDR data, macOS 10.14)
 	} dateStyle = US;
+	// British spellings in messages ("User cancelled."), as English with a European
+	// region showed on macOS 10.14.
+	bool britishSpelling = false;
 };
 
 } // namespace as

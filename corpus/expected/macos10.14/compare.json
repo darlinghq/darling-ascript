@@ -1,0 +1,878 @@
+{
+ "begins_with": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "compare_date": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "compare_record_lt_error": {
+  "h": [
+   "",
+   "SCRIPT:8:13: execution error: Can’t make {a:1} into type number, date or text. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:8:13: execution error: Can’t make {a:1} into type number, date or text. (-1700)\n",
+   1
+  ]
+ },
+ "compare_text_list_error": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "considering_case_but_ignoring": {
+  "h": [
+   "true, false\n",
+   "",
+   0
+  ],
+  "s": [
+   "{true, false}\n",
+   "",
+   0
+  ]
+ },
+ "considering_case_contains": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "considering_nested_ignoring": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "considering_numeric_strings": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "contains_list_item": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "contains_list_sublist": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "contains_list_sublist_noncontig": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "contains_record": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "contains_text": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "contains_text_case": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "default_diacriticals": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "default_numeric_strings": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "does_not_contain": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "does_not_start_with": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "doesnt_contain": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "ends_with": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_boolean": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_class": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_different_types": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "eq_int": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_int_bool": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "eq_int_real": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_int_text": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "eq_list": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_list_nested": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_list_order": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "eq_missing": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_number_class": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "eq_real_precision": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "eq_record": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_record_diff": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "eq_synonym_equals": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_synonym_is": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_synonym_is_equal_to": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_text_case": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "eq_text_considering_case": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "eq_text_list_single": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "ge_synonyms": {
+  "h": [
+   "true, true, true, true, true\n",
+   "",
+   0
+  ],
+  "s": [
+   "{true, true, true, true, true}\n",
+   "",
+   0
+  ]
+ },
+ "gt_synonyms": {
+  "h": [
+   "true, true, true, true\n",
+   "",
+   0
+  ],
+  "s": [
+   "{true, true, true, true}\n",
+   "",
+   0
+  ]
+ },
+ "ignoring_application_responses_parse": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "ignoring_case_default": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "ignoring_diacriticals": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "ignoring_hyphens": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "ignoring_punctuation": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "ignoring_white_space": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "is_contained_by": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "is_in": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "is_not_contained_by": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "is_not_in": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "le_synonyms": {
+  "h": [
+   "true, true, true, true, true\n",
+   "",
+   0
+  ],
+  "s": [
+   "{true, true, true, true, true}\n",
+   "",
+   0
+  ]
+ },
+ "list_contains_text_number": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "list_ends_with": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "list_starts_with": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "list_starts_with_list": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "lt_boolean": {
+  "h": [
+   "",
+   "SCRIPT:8:12: execution error: Can’t make false into type number, date or text. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:8:12: execution error: Can’t make false into type number, date or text. (-1700)\n",
+   1
+  ]
+ },
+ "lt_int_text": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "lt_list": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "lt_missing_error": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "lt_synonyms": {
+  "h": [
+   "true, true, true, true\n",
+   "",
+   0
+  ],
+  "s": [
+   "{true, true, true, true}\n",
+   "",
+   0
+  ]
+ },
+ "lt_text_case": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "lt_text_considering_case": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "lt_text_int": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "lt_text_text": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "ne_ascii": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "ne_synonyms": {
+  "h": [
+   "true, true, true, true, true, true\n",
+   "",
+   0
+  ],
+  "s": [
+   "{true, true, true, true, true, true}\n",
+   "",
+   0
+  ]
+ },
+ "starts_with": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "text_compare_lengths": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "text_compare_unicode": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "text_contains_number": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ }
+}

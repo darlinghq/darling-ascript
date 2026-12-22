@@ -917,7 +917,7 @@ Value Interpreter::getProperty(const Value& contIn, const RecordKey& key, const 
 					if (code == fcc("dstr")) return Value::text(full.substr(0, at));
 					if (code == fcc("tstr")) return Value::text(at == std::string::npos ? "" : full.substr(at + 4));
 					char buf[32];
-					if (locale_.dateStyle == LocaleSettings::Europe)
+					if (locale_.dateStyle != LocaleSettings::US)
 						snprintf(buf, sizeof buf, "%02d.%02d.%02d", p.day, p.month, p.year % 100);
 					else
 						snprintf(buf, sizeof buf, "%d/%d/%02d", p.month, p.day, p.year % 100);

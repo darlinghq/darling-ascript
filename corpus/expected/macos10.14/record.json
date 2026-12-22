@@ -1,0 +1,362 @@
+{
+ "add_property_error": {
+  "h": [
+   "",
+   "SCRIPT:15:30: execution error: Can’t set y of {x:1} to 2. (-10006)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:15:30: execution error: Can’t set y of {x:1} to 2. (-10006)\n",
+   1
+  ]
+ },
+ "count_record": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "get_missing_property": {
+  "h": [
+   "",
+   "SCRIPT:15:16: execution error: Can’t get y of {x:1}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:15:16: execution error: Can’t get y of {x:1}. (-1728)\n",
+   1
+  ]
+ },
+ "get_property": {
+  "h": [
+   "Bob\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"Bob\"\n",
+   "",
+   0
+  ]
+ },
+ "get_property_its": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "length_record": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "record_as_list_values": {
+  "h": [
+   "1, two\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, \"two\"}\n",
+   "",
+   0
+  ]
+ },
+ "record_class_property": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "record_concat_override": {
+  "h": [
+   "a:1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{a:1}\n",
+   "",
+   0
+  ]
+ },
+ "record_contents": {
+  "h": [
+   "a:1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{a:1}\n",
+   "",
+   0
+  ]
+ },
+ "record_copy": {
+  "h": [
+   "x:1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{x:1}\n",
+   "",
+   0
+  ]
+ },
+ "record_duplicate_label": {
+  "h": [
+   "a:1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{a:1}\n",
+   "",
+   0
+  ]
+ },
+ "record_equality_with_extra": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "record_from_variable": {
+  "h": [
+   "val:5, dbl:10\n",
+   "",
+   0
+  ],
+  "s": [
+   "{val:5, dbl:10}\n",
+   "",
+   0
+  ]
+ },
+ "record_items_class": {
+  "h": [
+   "list\n",
+   "",
+   0
+  ],
+  "s": [
+   "list\n",
+   "",
+   0
+  ]
+ },
+ "record_items_error": {
+  "h": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get item 1 of {a:1}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get item 1 of {a:1}. (-1728)\n",
+   1
+  ]
+ },
+ "record_label_case": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "record_list_value": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "record_name_label": {
+  "h": [
+   "x\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"x\"\n",
+   "",
+   0
+  ]
+ },
+ "record_nested_access": {
+  "h": [
+   "deep\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"deep\"\n",
+   "",
+   0
+  ]
+ },
+ "record_nested_set": {
+  "h": [
+   "a:b:2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{a:{b:2}}\n",
+   "",
+   0
+  ]
+ },
+ "record_number_label_error": {
+  "h": [
+   "",
+   "SCRIPT:2:3: script error: Expected “,” or “}” but found “:”. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:2:3: script error: Expected “,” or “}” but found “:”. (-2741)\n",
+   1
+  ]
+ },
+ "record_pipe_label_access": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "record_properties_count": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "record_reserved_keyword_labels": {
+  "h": [
+   "id:1, length:2, contents:3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{id:1, length:2, contents:3}\n",
+   "",
+   0
+  ]
+ },
+ "record_shares": {
+  "h": [
+   "x:2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{x:2}\n",
+   "",
+   0
+  ]
+ },
+ "record_text_coercion_error": {
+  "h": [
+   "",
+   "SCRIPT:9:13: execution error: Can’t make {a:1} into type text. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:9:13: execution error: Can’t make {a:1} into type text. (-1700)\n",
+   1
+  ]
+ },
+ "record_unicode_label": {
+  "h": [
+   "č:1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{|č|:1}\n",
+   "",
+   0
+  ]
+ },
+ "record_with_handler_value": {
+  "h": [
+   "record\n",
+   "",
+   0
+  ],
+  "s": [
+   "record\n",
+   "",
+   0
+  ]
+ },
+ "set_property": {
+  "h": [
+   "x:5\n",
+   "",
+   0
+  ],
+  "s": [
+   "{x:5}\n",
+   "",
+   0
+  ]
+ }
+}

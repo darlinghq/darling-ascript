@@ -84,9 +84,12 @@ std::string formatDate(double secs)
 {
 	DateParts p = splitDate(secs);
 	Interpreter* in = Interpreter::current();
-	bool europe = in && in->locale().dateStyle == LocaleSettings::Europe;
+	LocaleSettings::DateStyle style = in ? in->locale().dateStyle : LocaleSettings::US;
 	char buf[128];
-	if (europe) {
+	if (style == LocaleSettings::EuropeComma) {
+		snprintf(buf, sizeof buf, "%s, %d %s %d at %02d:%02d:%02d", kWeekdays[p.weekday - 1], p.day, kMonths[p.month - 1],
+			p.year, p.hours, p.minutes, p.seconds);
+	} else if (style == LocaleSettings::Europe) {
 		snprintf(buf, sizeof buf, "%s %d %s %d at %d:%02d:%02d", kWeekdays[p.weekday - 1], p.day, kMonths[p.month - 1],
 			p.year, p.hours, p.minutes, p.seconds);
 	} else {
@@ -158,7 +161,7 @@ double Interpreter::parseDate(const std::string& s, double base, bool* ok)
 			if (t.word == "pm") pm = true;
 		}
 	}
-	bool europe = locale_.dateStyle == LocaleSettings::Europe;
+	bool europe = locale_.dateStyle != LocaleSettings::US;
 	if (haveMonthName) {
 		for (long long v : dateNums) {
 			if (v > 31) year = v;

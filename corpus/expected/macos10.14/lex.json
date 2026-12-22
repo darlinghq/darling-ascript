@@ -1,0 +1,578 @@
+{
+ "apostrophe_s": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "blank_lines": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "chevron_constant": {
+  "h": [
+   "class\n",
+   "",
+   0
+  ],
+  "s": [
+   "class\n",
+   "",
+   0
+  ]
+ },
+ "comment_block": {
+  "h": [
+   "",
+   "SCRIPT:17:21: script error: A number can’t go after this “*)”. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:17:21: script error: A number can’t go after this “*)”. (-2740)\n",
+   1
+  ]
+ },
+ "comment_block_inline": {
+  "h": [
+   "",
+   "SCRIPT:19:23: script error: A “+” can’t go after this “*)”. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:19:23: script error: A “+” can’t go after this “*)”. (-2740)\n",
+   1
+  ]
+ },
+ "comment_block_nested": {
+  "h": [
+   "",
+   "SCRIPT:33:37: script error: A number can’t go after this “*)”. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:33:37: script error: A number can’t go after this “*)”. (-2740)\n",
+   1
+  ]
+ },
+ "comment_dash": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "comment_hash": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "continuation": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "continuation_in_list": {
+  "h": [
+   "1, 2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "empty_script": {
+  "h": [
+   "",
+   "",
+   0
+  ],
+  "s": [
+   "",
+   "",
+   0
+  ]
+ },
+ "identifier_case_insensitive": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "keyword_case_insensitive": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "number_exponent": {
+  "h": [
+   "1500.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "1500.0\n",
+   "",
+   0
+  ]
+ },
+ "number_exponent_lower": {
+  "h": [
+   "2000.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "2000.0\n",
+   "",
+   0
+  ]
+ },
+ "number_large_integer": {
+  "h": [
+   "1.23456789012E+11\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.23456789012E+11\n",
+   "",
+   0
+  ]
+ },
+ "number_leading_dot": {
+  "h": [
+   "0.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "0.5\n",
+   "",
+   0
+  ]
+ },
+ "number_neg": {
+  "h": [
+   "-3\n",
+   "",
+   0
+  ],
+  "s": [
+   "-3\n",
+   "",
+   0
+  ]
+ },
+ "number_neg_real": {
+  "h": [
+   "-3.25\n",
+   "",
+   0
+  ],
+  "s": [
+   "-3.25\n",
+   "",
+   0
+  ]
+ },
+ "number_negative_exponent": {
+  "h": [
+   "0.0015\n",
+   "",
+   0
+  ],
+  "s": [
+   "0.0015\n",
+   "",
+   0
+  ]
+ },
+ "number_small_real": {
+  "h": [
+   "1.0E-4\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0E-4\n",
+   "",
+   0
+  ]
+ },
+ "number_tiny_real": {
+  "h": [
+   "1.0E-5\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0E-5\n",
+   "",
+   0
+  ]
+ },
+ "number_trailing_dot": {
+  "h": [
+   "5.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "5.0\n",
+   "",
+   0
+  ]
+ },
+ "only_comment": {
+  "h": [
+   "",
+   "",
+   0
+  ],
+  "s": [
+   "",
+   "",
+   0
+  ]
+ },
+ "pipe_identifier": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "pipe_identifier_keyword": {
+  "h": [
+   "7\n",
+   "",
+   0
+  ],
+  "s": [
+   "7\n",
+   "",
+   0
+  ]
+ },
+ "result_variable": {
+  "h": [
+   "20\n",
+   "",
+   0
+  ],
+  "s": [
+   "20\n",
+   "",
+   0
+  ]
+ },
+ "semicolon_not_separator": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "string_escape_newline_count": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "string_escape_newline_id": {
+  "h": [
+   "10\n",
+   "",
+   0
+  ],
+  "s": [
+   "10\n",
+   "",
+   0
+  ]
+ },
+ "string_escape_return_id": {
+  "h": [
+   "13\n",
+   "",
+   0
+  ],
+  "s": [
+   "13\n",
+   "",
+   0
+  ]
+ },
+ "string_escape_tab": {
+  "h": [
+   "a\tb\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a\tb\"\n",
+   "",
+   0
+  ]
+ },
+ "string_escapes": {
+  "h": [
+   "a\"b\\c\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a\\\"b\\\\c\"\n",
+   "",
+   0
+  ]
+ },
+ "string_literal_newline": {
+  "h": [
+   "line1\nline2\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"line1\nline2\"\n",
+   "",
+   0
+  ]
+ },
+ "string_unicode": {
+  "h": [
+   "čřž€\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"čřž€\"\n",
+   "",
+   0
+  ]
+ },
+ "string_unicode_length": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "syntax_error_dangling_op": {
+  "h": [
+   "",
+   "SCRIPT:3:4: script error: Expected expression but found end of line. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:3:4: script error: Expected expression but found end of line. (-2741)\n",
+   1
+  ]
+ },
+ "syntax_error_missing_end": {
+  "h": [
+   "",
+   "SCRIPT:15:15: script error: Expected “else”, etc. but found end of script. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:15:15: script error: Expected “else”, etc. but found end of script. (-2741)\n",
+   1
+  ]
+ },
+ "syntax_error_unbalanced_paren": {
+  "h": [
+   "",
+   "SCRIPT:6:7: script error: Expected “,” but found end of line. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:6:7: script error: Expected “,” but found end of line. (-2741)\n",
+   1
+  ]
+ },
+ "syntax_error_unexpected_end": {
+  "h": [
+   "",
+   "SCRIPT:0:6: script error: A “if” can’t go after this “end”. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:6: script error: A “if” can’t go after this “end”. (-2740)\n",
+   1
+  ]
+ },
+ "syntax_error_unterminated_comment": {
+  "h": [
+   "",
+   "SCRIPT:19:19: script error: Expected “*)” but found end of script. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:19:19: script error: Expected “*)” but found end of script. (-2741)\n",
+   1
+  ]
+ },
+ "syntax_error_unterminated_string": {
+  "h": [
+   "",
+   "SCRIPT:5:5: script error: Expected “\"” but found end of script. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:5:5: script error: Expected “\"” but found end of script. (-2741)\n",
+   1
+  ]
+ },
+ "the_ignored": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "underscore_identifier": {
+  "h": [
+   "6\n",
+   "",
+   0
+  ],
+  "s": [
+   "6\n",
+   "",
+   0
+  ]
+ },
+ "unicode_escape_not_supported": {
+  "h": [
+   "A\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"A\"\n",
+   "",
+   0
+  ]
+ },
+ "unicode_ge": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "unicode_le": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "unicode_neq": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ }
+}

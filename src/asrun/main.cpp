@@ -78,7 +78,7 @@ void* runJob(void* arg)
 
 void usage()
 {
-	fprintf(stderr, "usage: asrun [-s h|s] [-e statement]... [file|-] [--locale=us|europe]\n");
+	fprintf(stderr, "usage: asrun [-s h|s] [-e statement]... [file|-] [--locale=us|europe|europe-10.14]\n");
 	exit(2);
 }
 
@@ -113,6 +113,10 @@ int main(int argc, char** argv)
 	if (localeName == "europe" || localeName == "cz") {
 		job.locale.decimal = ',';
 		job.locale.dateStyle = LocaleSettings::Europe;
+	} else if (localeName == "europe-10.14") {
+		job.locale.decimal = ',';
+		job.locale.dateStyle = LocaleSettings::EuropeComma;
+		job.locale.britishSpelling = true;
 	}
 	if (!statements.empty()) {
 		for (size_t k = 0; k < statements.size(); k++) {

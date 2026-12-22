@@ -1,0 +1,938 @@
+{
+ "alias_text_as_file_spec": {
+  "h": [
+   "«class furl»\n",
+   "",
+   0
+  ],
+  "s": [
+   "«class furl»\n",
+   "",
+   0
+  ]
+ },
+ "as_list_of_list": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{{1}}\n",
+   "",
+   0
+  ]
+ },
+ "big_real_as_text": {
+  "h": [
+   "1,0E+20\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"1,0E+20\"\n",
+   "",
+   0
+  ]
+ },
+ "bool_as_integer": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "bool_as_text": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"true\"\n",
+   "",
+   0
+  ]
+ },
+ "class_as_text": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"integer\"\n",
+   "",
+   0
+  ]
+ },
+ "coerce_paren": {
+  "h": [
+   "12\n",
+   "",
+   0
+  ],
+  "s": [
+   "12\n",
+   "",
+   0
+  ]
+ },
+ "coerce_precedence": {
+  "h": [
+   "12\n",
+   "",
+   0
+  ],
+  "s": [
+   "12\n",
+   "",
+   0
+  ]
+ },
+ "coerce_record_text_error": {
+  "h": [
+   "",
+   "SCRIPT:9:13: execution error: Can’t make {a:1} into type text. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:9:13: execution error: Can’t make {a:1} into type text. (-1700)\n",
+   1
+  ]
+ },
+ "coerce_to_unknown": {
+  "h": [
+   "",
+   "SCRIPT:5:11: execution error: Can’t make 1 into type record. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:5:11: execution error: Can’t make 1 into type record. (-1700)\n",
+   1
+  ]
+ },
+ "date_as_real_error": {
+  "h": [
+   "",
+   "SCRIPT:127:131: execution error: Can’t make date \"Sunday, 4 March 2001 at 01:02:03\" into type real. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:127:131: execution error: Can’t make date \"Sunday, 4 March 2001 at 01:02:03\" into type real. (-1700)\n",
+   1
+  ]
+ },
+ "date_as_text_class": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "empty_list_as_text": {
+  "h": [
+   "\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"\"\n",
+   "",
+   0
+  ]
+ },
+ "file_spec_string": {
+  "h": [
+   "",
+   "SCRIPT:0:25: execution error: Can’t get file \"Macintosh HD:tmp:x\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:25: execution error: Can’t get file \"Macintosh HD:tmp:x\". (-1728)\n",
+   1
+  ]
+ },
+ "hex_text_as_number": {
+  "h": [
+   "",
+   "SCRIPT:10:16: execution error: Can’t make \"0x10\" into type number. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:10:16: execution error: Can’t make \"0x10\" into type number. (-1700)\n",
+   1
+  ]
+ },
+ "hfs_path_to_posix": {
+  "h": [
+   "/Macintosh HD/Users/x\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"/Macintosh HD/Users/x\"\n",
+   "",
+   0
+  ]
+ },
+ "int0_as_boolean": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "int_as_boolean": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "int_as_list": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{3}\n",
+   "",
+   0
+  ]
+ },
+ "int_as_number": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "int_as_real": {
+  "h": [
+   "3.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "3.0\n",
+   "",
+   0
+  ]
+ },
+ "int_as_string": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"5\"\n",
+   "",
+   0
+  ]
+ },
+ "int_as_text": {
+  "h": [
+   "42\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"42\"\n",
+   "",
+   0
+  ]
+ },
+ "int_as_unicode_text": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"5\"\n",
+   "",
+   0
+  ]
+ },
+ "integer_as_real_class": {
+  "h": [
+   "real\n",
+   "",
+   0
+  ],
+  "s": [
+   "real\n",
+   "",
+   0
+  ]
+ },
+ "list_as_list": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1}\n",
+   "",
+   0
+  ]
+ },
+ "list_as_record": {
+  "h": [
+   "",
+   "SCRIPT:10:16: execution error: Can’t make {1, 2} into type record. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:10:16: execution error: Can’t make {1, 2} into type record. (-1700)\n",
+   1
+  ]
+ },
+ "list_as_text": {
+  "h": [
+   "123\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"123\"\n",
+   "",
+   0
+  ]
+ },
+ "list_as_text_tid": {
+  "h": [
+   "1, 2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"1, 2, 3\"\n",
+   "",
+   0
+  ]
+ },
+ "list_coerce_items": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"1\", \"2\"}\n",
+   "",
+   0
+  ]
+ },
+ "list_multi_as_integer": {
+  "h": [
+   "",
+   "SCRIPT:10:17: execution error: Can’t make {5, 6} into type integer. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:10:17: execution error: Can’t make {5, 6} into type integer. (-1700)\n",
+   1
+  ]
+ },
+ "list_nested_as_text": {
+  "h": [
+   "123a\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"123a\"\n",
+   "",
+   0
+  ]
+ },
+ "list_of_reals_as_text": {
+  "h": [
+   "1,52,0\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"1,52,0\"\n",
+   "",
+   0
+  ]
+ },
+ "list_single_as_integer": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "missing_as_list": {
+  "h": [
+   "missing value\n",
+   "",
+   0
+  ],
+  "s": [
+   "{missing value}\n",
+   "",
+   0
+  ]
+ },
+ "missing_as_text": {
+  "h": [
+   "missing value\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"missing value\"\n",
+   "",
+   0
+  ]
+ },
+ "negative_text_as_integer": {
+  "h": [
+   "-12\n",
+   "",
+   0
+  ],
+  "s": [
+   "-12\n",
+   "",
+   0
+  ]
+ },
+ "number_as_class": {
+  "h": [
+   "",
+   "SCRIPT:5:10: execution error: Can’t make 5 into type class. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:5:10: execution error: Can’t make 5 into type class. (-1700)\n",
+   1
+  ]
+ },
+ "number_with_comma_as_real": {
+  "h": [
+   "1.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0\n",
+   "",
+   0
+  ]
+ },
+ "plus_text_as_integer": {
+  "h": [
+   "12\n",
+   "",
+   0
+  ],
+  "s": [
+   "12\n",
+   "",
+   0
+  ]
+ },
+ "posix_file_as_text": {
+  "h": [
+   "System:private:tmp:x.txt\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"System:private:tmp:x.txt\"\n",
+   "",
+   0
+  ]
+ },
+ "posix_file_class": {
+  "h": [
+   "«class furl»\n",
+   "",
+   0
+  ],
+  "s": [
+   "«class furl»\n",
+   "",
+   0
+  ]
+ },
+ "posix_file_display": {
+  "h": [
+   "file System:private:tmp:x.txt\n",
+   "",
+   0
+  ],
+  "s": [
+   "file \"System:private:tmp:x.txt\"\n",
+   "",
+   0
+  ]
+ },
+ "posix_path_of_file": {
+  "h": [
+   "/tmp/x.txt\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"/tmp/x.txt\"\n",
+   "",
+   0
+  ]
+ },
+ "real_as_integer_half": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "real_as_integer_half_odd": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "real_as_integer_neg": {
+  "h": [
+   "-2\n",
+   "",
+   0
+  ],
+  "s": [
+   "-2\n",
+   "",
+   0
+  ]
+ },
+ "real_as_integer_round": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "real_as_number": {
+  "h": [
+   "real\n",
+   "",
+   0
+  ],
+  "s": [
+   "real\n",
+   "",
+   0
+  ]
+ },
+ "real_as_text": {
+  "h": [
+   "3,5\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"3,5\"\n",
+   "",
+   0
+  ]
+ },
+ "real_as_text_neg": {
+  "h": [
+   "-0,5\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"-0,5\"\n",
+   "",
+   0
+  ]
+ },
+ "real_as_text_twelve_digits": {
+  "h": [
+   "1,23456789012E+11\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"1,23456789012E+11\"\n",
+   "",
+   0
+  ]
+ },
+ "real_big_as_integer": {
+  "h": [
+   "",
+   "SCRIPT:11:18: execution error: Can’t make 1.0E+10 into type integer. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:11:18: execution error: Can’t make 1.0E+10 into type integer. (-1700)\n",
+   1
+  ]
+ },
+ "real_inf_as_integer": {
+  "h": [
+   "",
+   "SCRIPT:12:19: execution error: Can’t make 1.0E+300 into type integer. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:12:19: execution error: Can’t make 1.0E+300 into type integer. (-1700)\n",
+   1
+  ]
+ },
+ "real_text_formatting": {
+  "h": [
+   "",
+   "SCRIPT:12:16: execution error: Can’t make \"1.0E+3\" into type real. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:12:16: execution error: Can’t make \"1.0E+3\" into type real. (-1700)\n",
+   1
+  ]
+ },
+ "real_whole_as_text": {
+  "h": [
+   "3,0\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"3,0\"\n",
+   "",
+   0
+  ]
+ },
+ "record_as_list": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "record_as_record": {
+  "h": [
+   "a:1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{a:1}\n",
+   "",
+   0
+  ]
+ },
+ "small_real_as_text": {
+  "h": [
+   "1,0E-5\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"1,0E-5\"\n",
+   "",
+   0
+  ]
+ },
+ "spaces_text_as_number": {
+  "h": [
+   "12\n",
+   "",
+   0
+  ],
+  "s": [
+   "12\n",
+   "",
+   0
+  ]
+ },
+ "string_as_reference": {
+  "h": [
+   "",
+   "SCRIPT:7:16: execution error: Can’t make \"a\" into type reference. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:7:16: execution error: Can’t make \"a\" into type reference. (-1700)\n",
+   1
+  ]
+ },
+ "text_as_constant": {
+  "h": [
+   "",
+   "SCRIPT:7:15: execution error: Can’t make \"x\" into type constant. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:7:15: execution error: Can’t make \"x\" into type constant. (-1700)\n",
+   1
+  ]
+ },
+ "text_as_date_class": {
+  "h": [
+   "date\n",
+   "",
+   0
+  ],
+  "s": [
+   "date\n",
+   "",
+   0
+  ]
+ },
+ "text_as_integer": {
+  "h": [
+   "42\n",
+   "",
+   0
+  ],
+  "s": [
+   "42\n",
+   "",
+   0
+  ]
+ },
+ "text_as_list": {
+  "h": [
+   "abc\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"abc\"}\n",
+   "",
+   0
+  ]
+ },
+ "text_as_list_class": {
+  "h": [
+   "list\n",
+   "",
+   0
+  ],
+  "s": [
+   "list\n",
+   "",
+   0
+  ]
+ },
+ "text_as_number": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "text_as_number_class": {
+  "h": [
+   "",
+   "SCRIPT:19:25: execution error: Can’t make \"3.5\" into type number. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:19:25: execution error: Can’t make \"3.5\" into type number. (-1700)\n",
+   1
+  ]
+ },
+ "text_as_real": {
+  "h": [
+   "",
+   "SCRIPT:10:14: execution error: Can’t make \"3.25\" into type real. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:10:14: execution error: Can’t make \"3.25\" into type real. (-1700)\n",
+   1
+  ]
+ },
+ "text_as_string": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "text_as_text": {
+  "h": [
+   "x\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"x\"\n",
+   "",
+   0
+  ]
+ },
+ "text_bad_as_integer": {
+  "h": [
+   "",
+   "SCRIPT:9:16: execution error: Can’t make \"abc\" into type integer. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:9:16: execution error: Can’t make \"abc\" into type integer. (-1700)\n",
+   1
+  ]
+ },
+ "text_empty_as_integer": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ },
+ "text_exponent_as_number": {
+  "h": [
+   "",
+   "SCRIPT:11:17: execution error: Can’t make \"1.5e3\" into type number. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:11:17: execution error: Can’t make \"1.5e3\" into type number. (-1700)\n",
+   1
+  ]
+ },
+ "text_false_as_boolean": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "text_real_as_integer": {
+  "h": [
+   "",
+   "SCRIPT:9:16: execution error: Can’t make \"3.7\" into type integer. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:9:16: execution error: Can’t make \"3.7\" into type integer. (-1700)\n",
+   1
+  ]
+ },
+ "text_true_as_boolean": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "text_yes_as_boolean": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ }
+}

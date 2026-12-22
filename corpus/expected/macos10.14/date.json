@@ -1,0 +1,482 @@
+{
+ "date_add_dates_error": {
+  "h": [
+   "",
+   "SCRIPT:126:127: execution error: Can’t make date \"Sunday, 4 March 2001 at 01:02:03\" into type number. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:126:127: execution error: Can’t make date \"Sunday, 4 March 2001 at 01:02:03\" into type number. (-1700)\n",
+   1
+  ]
+ },
+ "date_add_days": {
+  "h": [
+   "February, 29\n",
+   "",
+   0
+  ],
+  "s": [
+   "{February, 29}\n",
+   "",
+   0
+  ]
+ },
+ "date_add_negative": {
+  "h": [
+   "February, 29\n",
+   "",
+   0
+  ],
+  "s": [
+   "{February, 29}\n",
+   "",
+   0
+  ]
+ },
+ "date_as_list": {
+  "h": [
+   "list\n",
+   "",
+   0
+  ],
+  "s": [
+   "list\n",
+   "",
+   0
+  ]
+ },
+ "date_as_text_fixed": {
+  "h": [
+   "Sunday, 2 January 2000 at 00:00:00\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"Sunday, 2 January 2000 at 00:00:00\"\n",
+   "",
+   0
+  ]
+ },
+ "date_build_year": {
+  "h": [
+   "2001\n",
+   "",
+   0
+  ],
+  "s": [
+   "2001\n",
+   "",
+   0
+  ]
+ },
+ "date_class_month_constant": {
+  "h": [
+   "class\n",
+   "",
+   0
+  ],
+  "s": [
+   "class\n",
+   "",
+   0
+  ]
+ },
+ "date_coerce_from_iso_text": {
+  "h": [
+   "",
+   "SCRIPT:9:35: script error: Invalid date and time date 2019-03-04T05:06:07. (-30720)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:9:35: script error: Invalid date and time date 2019-03-04T05:06:07. (-30720)\n",
+   1
+  ]
+ },
+ "date_compare": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "date_components": {
+  "h": [
+   "2010, March, 15, 1, 1, 1, Monday, 3661\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2010, March, 15, 1, 1, 1, Monday, 3661}\n",
+   "",
+   0
+  ]
+ },
+ "date_constant_values": {
+  "h": [
+   "60, 3600, 86400, 604800\n",
+   "",
+   0
+  ],
+  "s": [
+   "{60, 3600, 86400, 604800}\n",
+   "",
+   0
+  ]
+ },
+ "date_copy_independent": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "date_date_string_class": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "date_diff_days": {
+  "h": [
+   "10\n",
+   "",
+   0
+  ],
+  "s": [
+   "10\n",
+   "",
+   0
+  ]
+ },
+ "date_equal": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "date_format_fixed": {
+  "h": [
+   "date Sunday, 2 January 2000 at 00:00:00\n",
+   "",
+   0
+  ],
+  "s": [
+   "date \"Sunday, 2 January 2000 at 00:00:00\"\n",
+   "",
+   0
+  ]
+ },
+ "date_format_fixed_afternoon": {
+  "h": [
+   "date Saturday, 4 July 2015 at 13:05:09\n",
+   "",
+   0
+  ],
+  "s": [
+   "date \"Saturday, 4 July 2015 at 13:05:09\"\n",
+   "",
+   0
+  ]
+ },
+ "date_leap_day": {
+  "h": [
+   "March, 1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{March, 1}\n",
+   "",
+   0
+  ]
+ },
+ "date_literal_iso": {
+  "h": [
+   "",
+   "SCRIPT:9:26: script error: Invalid date and time date 2000-01-02. (-30720)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:9:26: script error: Invalid date and time date 2000-01-02. (-30720)\n",
+   1
+  ]
+ },
+ "date_literal_parse_relative": {
+  "h": [
+   "6, 10, 30\n",
+   "",
+   0
+  ],
+  "s": [
+   "{6, 10, 30}\n",
+   "",
+   0
+  ]
+ },
+ "date_minus_number": {
+  "h": [
+   "date\n",
+   "",
+   0
+  ],
+  "s": [
+   "date\n",
+   "",
+   0
+  ]
+ },
+ "date_month_arith": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "date_month_as_integer": {
+  "h": [
+   "7\n",
+   "",
+   0
+  ],
+  "s": [
+   "7\n",
+   "",
+   0
+  ]
+ },
+ "date_month_as_text": {
+  "h": [
+   "January\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"January\"\n",
+   "",
+   0
+  ]
+ },
+ "date_month_class": {
+  "h": [
+   "class\n",
+   "",
+   0
+  ],
+  "s": [
+   "class\n",
+   "",
+   0
+  ]
+ },
+ "date_month_names": {
+  "h": [
+   "January, February, March, April, May, June, July, August, September, October, November, December\n",
+   "",
+   0
+  ],
+  "s": [
+   "{January, February, March, April, May, June, July, August, September, October, November, December}\n",
+   "",
+   0
+  ]
+ },
+ "date_property_year_of_text_error": {
+  "h": [
+   "",
+   "SCRIPT:0:4: execution error: Can’t get year of \"2000\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:4: execution error: Can’t get year of \"2000\". (-1728)\n",
+   1
+  ]
+ },
+ "date_seconds_property": {
+  "h": [
+   "59\n",
+   "",
+   0
+  ],
+  "s": [
+   "59\n",
+   "",
+   0
+  ]
+ },
+ "date_set_day_overflow": {
+  "h": [
+   "February, 1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{February, 1}\n",
+   "",
+   0
+  ]
+ },
+ "date_set_shares": {
+  "h": [
+   "1999\n",
+   "",
+   0
+  ],
+  "s": [
+   "1999\n",
+   "",
+   0
+  ]
+ },
+ "date_short_date_string_class": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "date_string_fixed": {
+  "h": [
+   "Sunday, 2 January 2000\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"Sunday, 2 January 2000\"\n",
+   "",
+   0
+  ]
+ },
+ "date_subtract_class": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "date_subtract_dates": {
+  "h": [
+   "3600\n",
+   "",
+   0
+  ],
+  "s": [
+   "3600\n",
+   "",
+   0
+  ]
+ },
+ "date_time_string_class": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "date_weekday_as_integer": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "date_weekday_names": {
+  "h": [
+   "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday\n",
+   "",
+   0
+  ],
+  "s": [
+   "{Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday}\n",
+   "",
+   0
+  ]
+ },
+ "date_weekday_text": {
+  "h": [
+   "Tuesday\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"Tuesday\"\n",
+   "",
+   0
+  ]
+ },
+ "date_year_class": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "time_string_fixed": {
+  "h": [
+   "13:05:09\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"13:05:09\"\n",
+   "",
+   0
+  ]
+ }
+}

@@ -1,0 +1,1178 @@
+{
+ "ascii_character": {
+  "h": [
+   "A\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"A\"\n",
+   "",
+   0
+  ]
+ },
+ "ascii_number": {
+  "h": [
+   "97\n",
+   "",
+   0
+  ],
+  "s": [
+   "97\n",
+   "",
+   0
+  ]
+ },
+ "ascii_number_empty_string": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ },
+ "character_id": {
+  "h": [
+   "A\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"A\"\n",
+   "",
+   0
+  ]
+ },
+ "character_id_list": {
+  "h": [
+   "Hi\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"Hi\"\n",
+   "",
+   0
+  ]
+ },
+ "character_n": {
+  "h": [
+   "e\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"e\"\n",
+   "",
+   0
+  ]
+ },
+ "character_negative": {
+  "h": [
+   "o\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"o\"\n",
+   "",
+   0
+  ]
+ },
+ "character_of_number": {
+  "h": [
+   "",
+   "SCRIPT:0:11: execution error: Can’t get character 1 of 123. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:11: execution error: Can’t get character 1 of 123. (-1728)\n",
+   1
+  ]
+ },
+ "character_out_of_range": {
+  "h": [
+   "",
+   "SCRIPT:0:12: execution error: Can’t get character 10 of \"hello\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:12: execution error: Can’t get character 10 of \"hello\". (-1728)\n",
+   1
+  ]
+ },
+ "character_zero": {
+  "h": [
+   "",
+   "SCRIPT:0:11: execution error: Can’t get character 0 of \"hello\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:11: execution error: Can’t get character 0 of \"hello\". (-1728)\n",
+   1
+  ]
+ },
+ "characters_class": {
+  "h": [
+   "list\n",
+   "",
+   0
+  ],
+  "s": [
+   "list\n",
+   "",
+   0
+  ]
+ },
+ "characters_of": {
+  "h": [
+   "a, b, c\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\", \"c\"}\n",
+   "",
+   0
+  ]
+ },
+ "characters_range": {
+  "h": [
+   "b, c, d\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"b\", \"c\", \"d\"}\n",
+   "",
+   0
+  ]
+ },
+ "characters_range_through": {
+  "h": [
+   "b, c\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"b\", \"c\"}\n",
+   "",
+   0
+  ]
+ },
+ "count_characters": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "count_emoji_flag": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "count_of_text": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "count_paragraphs_empty_lines": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "count_text": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "count_unicode_combining": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "count_words": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "every_character": {
+  "h": [
+   "a, b, c\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\", \"c\"}\n",
+   "",
+   0
+  ]
+ },
+ "every_character_where_not_supported": {
+  "h": [
+   "ab\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"ab\"\n",
+   "",
+   0
+  ]
+ },
+ "every_text_item": {
+  "h": [
+   "a, b\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\"}\n",
+   "",
+   0
+  ]
+ },
+ "every_word_count": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "first_character": {
+  "h": [
+   "h\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"h\"\n",
+   "",
+   0
+  ]
+ },
+ "id_of_character": {
+  "h": [
+   "65\n",
+   "",
+   0
+  ],
+  "s": [
+   "65\n",
+   "",
+   0
+  ]
+ },
+ "id_of_text": {
+  "h": [
+   "65, 66\n",
+   "",
+   0
+  ],
+  "s": [
+   "{65, 66}\n",
+   "",
+   0
+  ]
+ },
+ "last_character": {
+  "h": [
+   "o\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"o\"\n",
+   "",
+   0
+  ]
+ },
+ "last_word": {
+  "h": [
+   "three\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"three\"\n",
+   "",
+   0
+  ]
+ },
+ "length_of_text": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "middle_character": {
+  "h": [
+   "l\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"l\"\n",
+   "",
+   0
+  ]
+ },
+ "number_of_characters_where": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "number_of_words": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "offset_case": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "offset_considering_case": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ },
+ "offset_empty": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ },
+ "offset_found": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "offset_not_found": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ },
+ "paragraph_last": {
+  "h": [
+   "b\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"b\"\n",
+   "",
+   0
+  ]
+ },
+ "paragraph_n": {
+  "h": [
+   "b\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"b\"\n",
+   "",
+   0
+  ]
+ },
+ "paragraphs_empty": {
+  "h": [
+   "\n",
+   "",
+   0
+  ],
+  "s": [
+   "{}\n",
+   "",
+   0
+  ]
+ },
+ "paragraphs_mixed_endings": {
+  "h": [
+   "a, b, c, d\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\", \"c\", \"d\"}\n",
+   "",
+   0
+  ]
+ },
+ "paragraphs_trailing_newline": {
+  "h": [
+   "a, \n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"\"}\n",
+   "",
+   0
+  ]
+ },
+ "quoted_form": {
+  "h": [
+   "'it'\\''s'\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"'it'\\\\''s'\"\n",
+   "",
+   0
+  ]
+ },
+ "quoted_form_plain": {
+  "h": [
+   "'abc'\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"'abc'\"\n",
+   "",
+   0
+  ]
+ },
+ "rest_of_text_error": {
+  "h": [
+   "",
+   "SCRIPT:0:4: execution error: Can’t get rest of \"abc\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:4: execution error: Can’t get rest of \"abc\". (-1728)\n",
+   1
+  ]
+ },
+ "reverse_text_error": {
+  "h": [
+   "",
+   "SCRIPT:0:7: execution error: Can’t get reverse of \"abc\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:7: execution error: Can’t get reverse of \"abc\". (-1728)\n",
+   1
+  ]
+ },
+ "second_character": {
+  "h": [
+   "e\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"e\"\n",
+   "",
+   0
+  ]
+ },
+ "set_character_error": {
+  "h": [
+   "",
+   "SCRIPT:15:42: execution error: Can’t set character 1 of \"abc\" to \"x\". (-10006)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:15:42: execution error: Can’t set character 1 of \"abc\" to \"x\". (-10006)\n",
+   1
+  ]
+ },
+ "some_character_class": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "string_comparison_identifier": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "string_id_emoji": {
+  "h": [
+   "128512\n",
+   "",
+   0
+  ],
+  "s": [
+   "128512\n",
+   "",
+   0
+  ]
+ },
+ "tenth_word": {
+  "h": [
+   "",
+   "SCRIPT:0:10: execution error: Can’t get word 10 of \"a b\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:10: execution error: Can’t get word 10 of \"a b\". (-1728)\n",
+   1
+  ]
+ },
+ "text_beginning_end": {
+  "h": [
+   "",
+   "SCRIPT:1:10: execution error: Can’t get beginning of \"abc\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:1:10: execution error: Can’t get beginning of \"abc\". (-1728)\n",
+   1
+  ]
+ },
+ "text_class_of_character": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "text_contents": {
+  "h": [
+   "abc\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"abc\"\n",
+   "",
+   0
+  ]
+ },
+ "text_from_to": {
+  "h": [
+   "bc\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"bc\"\n",
+   "",
+   0
+  ]
+ },
+ "text_index_real": {
+  "h": [
+   "b\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"b\"\n",
+   "",
+   0
+  ]
+ },
+ "text_index_string": {
+  "h": [
+   "b\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"b\"\n",
+   "",
+   0
+  ]
+ },
+ "text_item_count_tid": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "text_item_minus_one": {
+  "h": [
+   "c\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"c\"\n",
+   "",
+   0
+  ]
+ },
+ "text_item_n_tid": {
+  "h": [
+   "b\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"b\"\n",
+   "",
+   0
+  ]
+ },
+ "text_items_default": {
+  "h": [
+   "a, ,, b\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \",\", \"b\"}\n",
+   "",
+   0
+  ]
+ },
+ "text_items_range_no_tid": {
+  "h": [
+   "a,  \n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \" \"}\n",
+   "",
+   0
+  ]
+ },
+ "text_items_tid": {
+  "h": [
+   "a, b, , c\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\", \"\", \"c\"}\n",
+   "",
+   0
+  ]
+ },
+ "text_length_property": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "text_of_number": {
+  "h": [
+   "",
+   "SCRIPT:0:13: execution error: Can’t get text 1 thru 2 of 12345. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:13: execution error: Can’t get text 1 thru 2 of 12345. (-1728)\n",
+   1
+  ]
+ },
+ "text_range": {
+  "h": [
+   "bcd\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"bcd\"\n",
+   "",
+   0
+  ]
+ },
+ "text_range_negative": {
+  "h": [
+   "bcde\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"bcde\"\n",
+   "",
+   0
+  ]
+ },
+ "text_range_out_of_bounds": {
+  "h": [
+   "",
+   "SCRIPT:0:14: execution error: Can’t get text 2 thru 10 of \"abc\". (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:14: execution error: Can’t get text 2 thru 10 of \"abc\". (-1728)\n",
+   1
+  ]
+ },
+ "text_range_reversed": {
+  "h": [
+   "bcd\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"bcd\"\n",
+   "",
+   0
+  ]
+ },
+ "text_ref_concat": {
+  "h": [
+   "az\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"az\"\n",
+   "",
+   0
+  ]
+ },
+ "text_reverse_idiom": {
+  "h": [
+   "cba\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"cba\"\n",
+   "",
+   0
+  ]
+ },
+ "text_text_range_words": {
+  "h": [
+   "one, two\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"one, two\"\n",
+   "",
+   0
+  ]
+ },
+ "text_upper_not_builtin": {
+  "h": [
+   "",
+   "SCRIPT:9:18: script error: Expected class name but found identifier. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:9:18: script error: Expected class name but found identifier. (-2741)\n",
+   1
+  ]
+ },
+ "text_words_range": {
+  "h": [
+   "b c\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"b c\"\n",
+   "",
+   0
+  ]
+ },
+ "third_word": {
+  "h": [
+   "three\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"three\"\n",
+   "",
+   0
+  ]
+ },
+ "tid_case_sensitivity": {
+  "h": [
+   "a, cA, C\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"cA\", \"C\"}\n",
+   "",
+   0
+  ]
+ },
+ "tid_class": {
+  "h": [
+   "list\n",
+   "",
+   0
+  ],
+  "s": [
+   "list\n",
+   "",
+   0
+  ]
+ },
+ "tid_considering_case": {
+  "h": [
+   "abcA, C\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"abcA\", \"C\"}\n",
+   "",
+   0
+  ]
+ },
+ "tid_empty_string_items": {
+  "h": [
+   "\n",
+   "",
+   0
+  ],
+  "s": [
+   "{}\n",
+   "",
+   0
+  ]
+ },
+ "tid_get_default": {
+  "h": [
+   "\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"\"}\n",
+   "",
+   0
+  ]
+ },
+ "tid_join": {
+  "h": [
+   "a-b-c\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a-b-c\"\n",
+   "",
+   0
+  ]
+ },
+ "tid_list_coerce_nested": {
+  "h": [
+   "1+2+3\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"1+2+3\"\n",
+   "",
+   0
+  ]
+ },
+ "tid_multiple": {
+  "h": [
+   "a, b, c\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\", \"c\"}\n",
+   "",
+   0
+  ]
+ },
+ "tid_number_delimiter": {
+  "h": [
+   "a, b\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\"}\n",
+   "",
+   0
+  ]
+ },
+ "tid_replace_idiom": {
+  "h": [
+   "one_two_three\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"one_two_three\"\n",
+   "",
+   0
+  ]
+ },
+ "tid_text_items_range": {
+  "h": [
+   "b, c\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"b\", \"c\"}\n",
+   "",
+   0
+  ]
+ },
+ "tid_text_range_items": {
+  "h": [
+   "b,c\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"b,c\"\n",
+   "",
+   0
+  ]
+ },
+ "word_n": {
+  "h": [
+   "big\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"big\"\n",
+   "",
+   0
+  ]
+ },
+ "word_of_list_error": {
+  "h": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get word 1 of {1, 2}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get word 1 of {1, 2}. (-1728)\n",
+   1
+  ]
+ },
+ "word_range": {
+  "h": [
+   "b, c\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"b\", \"c\"}\n",
+   "",
+   0
+  ]
+ },
+ "word_with_apostrophe": {
+  "h": [
+   "don't\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"don't\"\n",
+   "",
+   0
+  ]
+ },
+ "words_numbers": {
+  "h": [
+   "1,000, and, 2.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"1,000\", \"and\", \"2.5\"}\n",
+   "",
+   0
+  ]
+ },
+ "words_of": {
+  "h": [
+   "Hello, big, world, It's, 3.5, o'clock\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"Hello\", \"big\", \"world\", \"It's\", \"3.5\", \"o'clock\"}\n",
+   "",
+   0
+  ]
+ },
+ "words_punctuation": {
+  "h": [
+   "a, b, c_d, e.f\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\", \"c_d\", \"e.f\"}\n",
+   "",
+   0
+  ]
+ },
+ "words_unicode": {
+  "h": [
+   "čau, světe\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"čau\", \"světe\"}\n",
+   "",
+   0
+  ]
+ }
+}

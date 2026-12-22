@@ -1,0 +1,710 @@
+{
+ "empty_handler_result": {
+  "h": [
+   "",
+   "",
+   0
+  ],
+  "s": [
+   "",
+   "",
+   0
+  ]
+ },
+ "end_without_name": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "global_declared_in_handler": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "global_scope": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "handler_as_value": {
+  "h": [
+   "called\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"called\"\n",
+   "",
+   0
+  ]
+ },
+ "handler_call_before_definition": {
+  "h": [
+   "later\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"later\"\n",
+   "",
+   0
+  ]
+ },
+ "handler_call_in_tell_block_needs_my": {
+  "h": [
+   "x\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"x\"\n",
+   "",
+   0
+  ]
+ },
+ "handler_deep_recursion": {
+  "h": [
+   "500\n",
+   "",
+   0
+  ],
+  "s": [
+   "500\n",
+   "",
+   0
+  ]
+ },
+ "handler_given_extra_param": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "handler_given_missing_param": {
+  "h": [
+   "",
+   "SCRIPT:36:47: execution error: The b parameter is missing for f. (-1701)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:36:47: execution error: The b parameter is missing for f. (-1701)\n",
+   1
+  ]
+ },
+ "handler_in_expression": {
+  "h": [
+   "25\n",
+   "",
+   0
+  ],
+  "s": [
+   "25\n",
+   "",
+   0
+  ]
+ },
+ "handler_inside_tell_me": {
+  "h": [
+   "x\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"x\"\n",
+   "",
+   0
+  ]
+ },
+ "handler_labeled_call_with_parens": {
+  "h": [
+   "",
+   "SCRIPT:9:10: script error: Expected “given”, “into”, “with”, “without” or other parameter name but found end of line. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:9:10: script error: Expected “given”, “into”, “with”, “without” or other parameter name but found end of line. (-2741)\n",
+   1
+  ]
+ },
+ "handler_list_param": {
+  "h": [
+   "9\n",
+   "",
+   0
+  ],
+  "s": [
+   "9\n",
+   "",
+   0
+  ]
+ },
+ "handler_modifies_list_arg": {
+  "h": [
+   "1, 2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "handler_name_case_insensitive": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "handler_named_like_command": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "handler_optional_param_default": {
+  "h": [
+   "",
+   "SCRIPT:10:11: script error: Expected “,” or “)” but found “:”. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:10:11: script error: Expected “,” or “)” but found “:”. (-2741)\n",
+   1
+  ]
+ },
+ "handler_param_names_overlap_global": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "handler_passed": {
+  "h": [
+   "8\n",
+   "",
+   0
+  ],
+  "s": [
+   "8\n",
+   "",
+   0
+  ]
+ },
+ "handler_pattern_param": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "handler_reassign_param": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "handler_record_param": {
+  "h": [
+   "z\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"z\"\n",
+   "",
+   0
+  ]
+ },
+ "handler_record_pattern_param": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "handler_redefinition_error": {
+  "h": [
+   "",
+   "SCRIPT:23:45: script error: The f handler is specified more than once. (-2752)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:23:45: script error: The f handler is specified more than once. (-2752)\n",
+   1
+  ]
+ },
+ "handler_result_variable": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "handler_return_in_loop": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "handler_returns_list": {
+  "h": [
+   "1, a:2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, {a:2}}\n",
+   "",
+   0
+  ]
+ },
+ "handler_shadows_variable": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "handler_varargs_error": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "handler_with_parameters_and_my": {
+  "h": [
+   "101\n",
+   "",
+   0
+  ],
+  "s": [
+   "101\n",
+   "",
+   0
+  ]
+ },
+ "implicit_return": {
+  "h": [
+   "9\n",
+   "",
+   0
+  ],
+  "s": [
+   "9\n",
+   "",
+   0
+  ]
+ },
+ "labeled_direct_and_given": {
+  "h": [
+   "5!\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"5!\"\n",
+   "",
+   0
+  ]
+ },
+ "labeled_given": {
+  "h": [
+   "Hi, Bob\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"Hi, Bob\"\n",
+   "",
+   0
+  ]
+ },
+ "labeled_given_with_boolean": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "labeled_in_on": {
+  "h": [
+   "xy\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"xy\"\n",
+   "",
+   0
+  ]
+ },
+ "labeled_multiple_prepositions": {
+  "h": [
+   "6\n",
+   "",
+   0
+  ],
+  "s": [
+   "6\n",
+   "",
+   0
+  ]
+ },
+ "labeled_of": {
+  "h": [
+   "",
+   "SCRIPT:12:13: script error: Expected “given”, “into”, “with”, “without” or other parameter name but found end of line. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:12:13: script error: Expected “given”, “into”, “with”, “without” or other parameter name but found end of line. (-2741)\n",
+   1
+  ]
+ },
+ "labeled_order_independent": {
+  "h": [
+   "9\n",
+   "",
+   0
+  ],
+  "s": [
+   "9\n",
+   "",
+   0
+  ]
+ },
+ "labeled_prepositions": {
+  "h": [
+   "",
+   "SCRIPT:8:12: script error: Expected “given”, “in”, “of”, expression, “with”, “without”, other parameter name, etc. but found “from”. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:8:12: script error: Expected “given”, “in”, “of”, expression, “with”, “without”, other parameter name, etc. but found “from”. (-2741)\n",
+   1
+  ]
+ },
+ "labeled_with_direct_param_no_of": {
+  "h": [
+   "",
+   "SCRIPT:10:11: script error: Expected “given”, “into”, “with”, “without” or other parameter name but found identifier. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:10:11: script error: Expected “given”, “into”, “with”, “without” or other parameter name but found identifier. (-2741)\n",
+   1
+  ]
+ },
+ "labeled_without": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "local_declaration": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "local_scope": {
+  "h": [
+   "2, 1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2, 1}\n",
+   "",
+   0
+  ]
+ },
+ "local_undefined_use": {
+  "h": [
+   "",
+   "SCRIPT:24:25: execution error: The variable a is not defined. (-2753)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:24:25: execution error: The variable a is not defined. (-2753)\n",
+   1
+  ]
+ },
+ "my_call": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "positional": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "positional_no_args": {
+  "h": [
+   "f\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"f\"\n",
+   "",
+   0
+  ]
+ },
+ "property_set_in_handler": {
+  "h": [
+   "20\n",
+   "",
+   0
+  ],
+  "s": [
+   "20\n",
+   "",
+   0
+  ]
+ },
+ "property_visible_in_handler": {
+  "h": [
+   "11\n",
+   "",
+   0
+  ],
+  "s": [
+   "11\n",
+   "",
+   0
+  ]
+ },
+ "recursion": {
+  "h": [
+   "3628800\n",
+   "",
+   0
+  ],
+  "s": [
+   "3628800\n",
+   "",
+   0
+  ]
+ },
+ "recursion_fib": {
+  "h": [
+   "610\n",
+   "",
+   0
+  ],
+  "s": [
+   "610\n",
+   "",
+   0
+  ]
+ },
+ "return_nothing": {
+  "h": [
+   "",
+   "",
+   0
+  ],
+  "s": [
+   "",
+   "",
+   0
+  ]
+ },
+ "run_handler_call_others": {
+  "h": [
+   "helped\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"helped\"\n",
+   "",
+   0
+  ]
+ },
+ "run_handler_explicit": {
+  "h": [
+   "running\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"running\"\n",
+   "",
+   0
+  ]
+ },
+ "run_handler_with_toplevel_error": {
+  "h": [
+   "",
+   "SCRIPT: script error: The run handler is specified more than once, or there were top-level commands in addition to the run handler. (-2752)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT: script error: The run handler is specified more than once, or there were top-level commands in addition to the run handler. (-2752)\n",
+   1
+  ]
+ },
+ "tell_me_call": {
+  "h": [
+   "7\n",
+   "",
+   0
+  ],
+  "s": [
+   "7\n",
+   "",
+   0
+  ]
+ },
+ "to_keyword": {
+  "h": [
+   "g\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"g\"\n",
+   "",
+   0
+  ]
+ },
+ "toplevel_not_visible_in_handler": {
+  "h": [
+   "",
+   "SCRIPT:26:27: execution error: The variable y is not defined. (-2753)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:26:27: execution error: The variable y is not defined. (-2753)\n",
+   1
+  ]
+ }
+}

@@ -1,0 +1,542 @@
+{
+ "script_anonymous_value": {
+  "h": [
+   "",
+   "SCRIPT:36:42: script error: Expected end of line, etc. but found “script”. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:36:42: script error: Expected end of line, etc. but found “script”. (-2741)\n",
+   1
+  ]
+ },
+ "script_class_of_me": {
+  "h": [
+   "script\n",
+   "",
+   0
+  ],
+  "s": [
+   "script\n",
+   "",
+   0
+  ]
+ },
+ "script_continue": {
+  "h": [
+   "child+base\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"child+base\"\n",
+   "",
+   0
+  ]
+ },
+ "script_continue_without_parent": {
+  "h": [
+   "",
+   "SCRIPT:5:21: execution error: Can’t continue f. (-1708)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:5:21: execution error: Can’t continue f. (-1708)\n",
+   1
+  ]
+ },
+ "script_copy_independent": {
+  "h": [
+   "0\n",
+   "",
+   0
+  ],
+  "s": [
+   "0\n",
+   "",
+   0
+  ]
+ },
+ "script_display": {
+  "h": [
+   "s\n",
+   "",
+   0
+  ],
+  "s": [
+   "«script s»\n",
+   "",
+   0
+  ]
+ },
+ "script_display_named": {
+  "h": [
+   "foo\n",
+   "",
+   0
+  ],
+  "s": [
+   "«script foo»\n",
+   "",
+   0
+  ]
+ },
+ "script_equality": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "script_factory": {
+  "h": [
+   "12, 21\n",
+   "",
+   0
+  ],
+  "s": [
+   "{12, 21}\n",
+   "",
+   0
+  ]
+ },
+ "script_global_inside": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "script_handler_call_its": {
+  "h": [
+   "hi\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"hi\"\n",
+   "",
+   0
+  ]
+ },
+ "script_handler_call_of": {
+  "h": [
+   "hi\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"hi\"\n",
+   "",
+   0
+  ]
+ },
+ "script_handler_call_tell": {
+  "h": [
+   "hi\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"hi\"\n",
+   "",
+   0
+  ]
+ },
+ "script_handler_given": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "script_handler_sees_outer_property": {
+  "h": [
+   "top\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"top\"\n",
+   "",
+   0
+  ]
+ },
+ "script_handler_uses_property": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "script_implicit_run": {
+  "h": [
+   "implicit\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"implicit\"\n",
+   "",
+   0
+  ]
+ },
+ "script_its_in_tell": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "script_me_dispatch": {
+  "h": [
+   "child\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"child\"\n",
+   "",
+   0
+  ]
+ },
+ "script_me_display": {
+  "h": [
+   "«script»\n",
+   "",
+   0
+  ],
+  "s": [
+   "«script»\n",
+   "",
+   0
+  ]
+ },
+ "script_missing_handler": {
+  "h": [
+   "",
+   "SCRIPT:24:30: execution error: «script s» doesn’t understand the “nope” message. (-1708)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:24:30: execution error: «script s» doesn’t understand the “nope” message. (-1708)\n",
+   1
+  ]
+ },
+ "script_missing_property": {
+  "h": [
+   "",
+   "SCRIPT:20:22: execution error: Can’t get zz. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:20:22: execution error: Can’t get zz. (-1728)\n",
+   1
+  ]
+ },
+ "script_name_property": {
+  "h": [
+   "foo\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"foo\"\n",
+   "",
+   0
+  ]
+ },
+ "script_nested": {
+  "h": [
+   "in\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"in\"\n",
+   "",
+   0
+  ]
+ },
+ "script_object_in_list": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "script_parent_chain_three": {
+  "h": [
+   "a\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a\"\n",
+   "",
+   0
+  ]
+ },
+ "script_parent_inherit_handler": {
+  "h": [
+   "base\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"base\"\n",
+   "",
+   0
+  ]
+ },
+ "script_parent_list": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "script_parent_of_script": {
+  "h": [
+   "script\n",
+   "",
+   0
+  ],
+  "s": [
+   "script\n",
+   "",
+   0
+  ]
+ },
+ "script_parent_of_toplevel": {
+  "h": [
+   "script\n",
+   "",
+   0
+  ],
+  "s": [
+   "script\n",
+   "",
+   0
+  ]
+ },
+ "script_parent_override": {
+  "h": [
+   "child\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"child\"\n",
+   "",
+   0
+  ]
+ },
+ "script_parent_property": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "script_parent_property_shared": {
+  "h": [
+   "9\n",
+   "",
+   0
+  ],
+  "s": [
+   "9\n",
+   "",
+   0
+  ]
+ },
+ "script_properties_list": {
+  "h": [
+   "1, 2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "script_property": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "script_property_defaults_list": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "script_property_initializer_evaluated_once": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "script_property_its": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "script_property_shorthand_prop": {
+  "h": [
+   "7\n",
+   "",
+   0
+  ],
+  "s": [
+   "7\n",
+   "",
+   0
+  ]
+ },
+ "script_property_unicode": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "script_run_handler": {
+  "h": [
+   "ran\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"ran\"\n",
+   "",
+   0
+  ]
+ },
+ "script_set_property": {
+  "h": [
+   "9\n",
+   "",
+   0
+  ],
+  "s": [
+   "9\n",
+   "",
+   0
+  ]
+ },
+ "script_set_shares": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "script_tell_get_property": {
+  "h": [
+   "",
+   "SCRIPT:41:46: execution error: The variable x is not defined. (-2753)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:41:46: execution error: The variable x is not defined. (-2753)\n",
+   1
+  ]
+ },
+ "script_tell_set": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ }
+}

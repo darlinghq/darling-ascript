@@ -1,0 +1,746 @@
+{
+ "apostrophe_s_text": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "applescript_class": {
+  "h": [
+   "script\n",
+   "",
+   0
+  ],
+  "s": [
+   "script\n",
+   "",
+   0
+  ]
+ },
+ "applescript_minutes": {
+  "h": [
+   "60\n",
+   "",
+   0
+  ],
+  "s": [
+   "60\n",
+   "",
+   0
+  ]
+ },
+ "applescript_name": {
+  "h": [
+   "AppleScript\n",
+   "",
+   0
+  ],
+  "s": [
+   "AppleScript\n",
+   "",
+   0
+  ]
+ },
+ "applescript_version_class": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "assignment_to_literal_error": {
+  "h": [
+   "",
+   "SCRIPT:0:10: script error: Can’t set 1 to 2. Access not allowed. (-10003)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:10: script error: Can’t set 1 to 2. Access not allowed. (-10003)\n",
+   1
+  ]
+ },
+ "class_of_reference_item": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "comment_in_middle_of_expression": {
+  "h": [
+   "",
+   "SCRIPT:4:6: script error: Expected expression but found “--”. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:4:6: script error: Expected expression but found “--”. (-2741)\n",
+   1
+  ]
+ },
+ "contents_of_value": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "copy_list_deep": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{{1}}\n",
+   "",
+   0
+  ]
+ },
+ "count_of_number": {
+  "h": [
+   "",
+   "SCRIPT:0:7: execution error: 5 doesn’t understand the “count” message. (-1708)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:7: execution error: 5 doesn’t understand the “count” message. (-1708)\n",
+   1
+  ]
+ },
+ "count_precedence": {
+  "h": [
+   "",
+   "SCRIPT:15:16: execution error: Can’t make {1, 2} into type number. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:15:16: execution error: Can’t make {1, 2} into type number. (-1700)\n",
+   1
+  ]
+ },
+ "count_text_items_list": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "count_with_each": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "deep_expression": {
+  "h": [
+   "1.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.0\n",
+   "",
+   0
+  ]
+ },
+ "empty_statement_lines": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "every_item_range_of_ref": {
+  "h": [
+   "2, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{2, 3}\n",
+   "",
+   0
+  ]
+ },
+ "get_property_of_value_error": {
+  "h": [
+   "",
+   "SCRIPT:0:3: execution error: Can’t get foo of 5. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:3: execution error: Can’t get foo of 5. (-1728)\n",
+   1
+  ]
+ },
+ "global_property_init_expr": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "in_synonym_of": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "is_equal_ignoring_case_text_list": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "its_chain": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "its_toplevel": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "keyword_as_variable_error": {
+  "h": [
+   "",
+   "SCRIPT:4:6: script error: Expected expression but found “if”. (-2741)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:4:6: script error: Expected expression but found “if”. (-2741)\n",
+   1
+  ]
+ },
+ "length_of_number_error": {
+  "h": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get length of 5. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:6: execution error: Can’t get length of 5. (-1728)\n",
+   1
+  ]
+ },
+ "length_precedence": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "list_set_via_tell": {
+  "h": [
+   "5, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{5, 2}\n",
+   "",
+   0
+  ]
+ },
+ "log_list": {
+  "h": [
+   "6\n",
+   "1, a\n",
+   0
+  ],
+  "s": [
+   "6\n",
+   "1, a\n",
+   0
+  ]
+ },
+ "log_returns": {
+  "h": [
+   "",
+   "x\n",
+   0
+  ],
+  "s": [
+   "",
+   "x\n",
+   0
+  ]
+ },
+ "log_statement": {
+  "h": [
+   "5\n",
+   "hello\n",
+   0
+  ],
+  "s": [
+   "5\n",
+   "hello\n",
+   0
+  ]
+ },
+ "multiple_properties": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "my_property_toplevel": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "number_of": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "numeric_ident_error": {
+  "h": [
+   "",
+   "SCRIPT:4:6: script error: A identifier can’t go after this number. (-2740)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:4:6: script error: A identifier can’t go after this number. (-2740)\n",
+   1
+  ]
+ },
+ "of_chain": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "parenthesized_command": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "property_after_use": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "property_class_of_list": {
+  "h": [
+   "list\n",
+   "",
+   0
+  ],
+  "s": [
+   "list\n",
+   "",
+   0
+  ]
+ },
+ "property_list_init": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, {2}}\n",
+   "",
+   0
+  ]
+ },
+ "property_record_init": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "reference_arith": {
+  "h": [
+   "11\n",
+   "",
+   0
+  ],
+  "s": [
+   "11\n",
+   "",
+   0
+  ]
+ },
+ "reference_display": {
+  "h": [
+   "item 1 of 1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "item 1 of {1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "reference_ref_to_short": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "reference_set_contents": {
+  "h": [
+   "8\n",
+   "",
+   0
+  ],
+  "s": [
+   "8\n",
+   "",
+   0
+  ]
+ },
+ "reference_to": {
+  "h": [
+   "5\n",
+   "",
+   0
+  ],
+  "s": [
+   "5\n",
+   "",
+   0
+  ]
+ },
+ "reference_to_class": {
+  "h": [
+   "list\n",
+   "",
+   0
+  ],
+  "s": [
+   "list\n",
+   "",
+   0
+  ]
+ },
+ "reference_to_property": {
+  "h": [
+   "7\n",
+   "",
+   0
+  ],
+  "s": [
+   "7\n",
+   "",
+   0
+  ]
+ },
+ "reference_to_variable_display": {
+  "h": [
+   "x of «script»\n",
+   "",
+   0
+  ],
+  "s": [
+   "x of «script»\n",
+   "",
+   0
+  ]
+ },
+ "result_of_get_constant": {
+  "h": [
+   "3.14159265359\n",
+   "",
+   0
+  ],
+  "s": [
+   "3.14159265359\n",
+   "",
+   0
+  ]
+ },
+ "set_list_reference_items": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "string_constant_quote": {
+  "h": [
+   "\"x\"\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"\\\"x\\\"\"\n",
+   "",
+   0
+  ]
+ },
+ "tell_end_tell_short": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "tell_its": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "tell_list_count": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "tell_list_item": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "tell_me_block": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "tell_nested": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "tell_record_property": {
+  "h": [
+   "",
+   "SCRIPT:18:19: execution error: The variable x is not defined. (-2753)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:18:19: execution error: The variable x is not defined. (-2753)\n",
+   1
+  ]
+ },
+ "tell_text_words": {
+  "h": [
+   "a, b\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\"}\n",
+   "",
+   0
+  ]
+ },
+ "tell_to_list": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "text_returned_by_count_class": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "using_terms_from_parse": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ }
+}

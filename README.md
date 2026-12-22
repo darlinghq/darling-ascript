@@ -153,3 +153,22 @@ These language features are parsed but not yet functional:
 - `with timeout` / `with transaction`, which run their bodies unchanged.
 
 Aliases and files are data only.
+
+## Differences between macOS versions
+
+The corpus was recorded on macOS 26.7.3 and on Mac OS X 10.14.4. Both Macs
+were set to English with a Czech region. 14 of the 1115 cases print different
+results on the two versions:
+
+- **Date format.** 10.14 prints "Sunday, 2 January 2000 at 00:00:00". 26
+  prints "Sunday 2 January 2000 at 0:00:00". The format comes from the
+  regional data, not from the language. It is selected with
+  `--locale=europe-10.14`.
+- **Spelling.** 10.14 spells the -128 message "User cancelled." (British).
+  26 spells it "User canceled.".
+- **ISO-8601 date literals** (`date "2000-01-02"`). 10.14 rejects them at
+  compile time with error -30720; 26 accepts them. The core follows the wider
+  behaviour and accepts them.
+- **One error message.** For `{a:1} & {2}`, 10.14 names the item ("Can’t make
+  2 into type record."). 26 names the whole list ("Can’t make {2} into type
+  record."). The core follows 26.

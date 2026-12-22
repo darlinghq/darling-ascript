@@ -54,7 +54,10 @@ std::string ScriptError::messageText() const
 		case -10006: return "Can’t set «script» to item.";
 		case -1708: return "«script» doesn’t understand the “item” message.";
 		case -2701: return "Can’t divide «script» by zero.";
-		case -128: return "User canceled.";
+		case -128: {
+			Interpreter* in = Interpreter::current();
+			return in && in->locale().britishSpelling ? "User cancelled." : "User canceled.";
+		}
 		case -50: return "Parameter error.";
 		case -43: return "File «script» wasn’t found.";
 		case -1719: return "Can’t get «script». Invalid index.";
