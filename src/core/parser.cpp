@@ -618,10 +618,6 @@ private:
 				break;
 		}
 		std::string tsrc = src_.substr(target->b, target->e - target->b);
-		std::string vsrc;
-		(void) stmt;
-		size_t save = lastEnd_;
-		(void) save;
 		throw SyntaxError{"Can’t set " + tsrc + " to " + "%VALUE%" + ". Access not allowed.", stmt->b, 0, -10003};
 	}
 
@@ -938,11 +934,8 @@ private:
 		size_t b = cur().begin;
 		NodeP l = parseRelational();
 		for (;;) {
-			size_t save = p_, saveEnd = lastEnd_;
 			std::string o = matchComparison(true);
 			if (o.empty()) break;
-			// "is" followed by a relational phrase belongs to the relational level
-			(void) save; (void) saveEnd;
 			NodeP r = parseRelational();
 			l = binary(o, l, r, b);
 		}

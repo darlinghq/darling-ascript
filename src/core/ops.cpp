@@ -646,36 +646,6 @@ std::string Interpreter::describeSpec(const NodeP& n, const Value& k1, const Val
 	}
 }
 
-static std::vector<std::string> splitText(Interpreter* in, const std::string& s)
-{
-	std::vector<std::string> delims = in->tidList();
-	bool allEmpty = true;
-	for (auto& d : delims) if (!d.empty()) allEmpty = false;
-	std::vector<std::string> out;
-	if (allEmpty) {
-		for (auto& sp : characterSpans(s)) out.push_back(s.substr(sp.begin, sp.end - sp.begin));
-		return out;
-	}
-	if (s.empty()) return out;
-	size_t pos = 0;
-	for (;;) {
-		size_t best = std::string::npos, bestEnd = 0;
-		for (auto& d : delims) {
-			if (d.empty()) continue;
-			size_t me;
-			size_t f = findText(s, d, in->flags(), pos, &me);
-			if (f != std::string::npos && (best == std::string::npos || f < best)) { best = f; bestEnd = me; }
-		}
-		if (best == std::string::npos) {
-			out.push_back(s.substr(pos));
-			break;
-		}
-		out.push_back(s.substr(pos, best - pos));
-		pos = bestEnd;
-	}
-	return out;
-}
-
 static std::vector<Span> textSpans(Interpreter* in, const std::string& s, FourCC code)
 {
 	switch (code) {
@@ -764,11 +734,7 @@ Value Interpreter::getElement(const Value& contIn, const NodeP& n, const Value& 
 	};
 	auto index = [&](const Value& k) -> long long {
 		Value kk = deref(k);
-		if (kk.type == VT::Text) {
-			double d; bool isInt;
-			(void) isInt;
-			return (long long) std::nearbyint(toNumber(kk)) + 0 * (long long) d;
-		}
+		if (kk.type == VT::Text) return (long long) std::nearbyint(toNumber(kk));
 		return toInteger(kk);
 	};
 	switch (n->form) {
@@ -840,6 +806,7 @@ Value Interpreter::getElement(const Value& contIn, const NodeP& n, const Value& 
 			break;
 	}
 	cantGet(describeSpec(n, k1, k2));
+	__builtin_unreachable();
 }
 
 long long Interpreter::count(const Value& vin, FourCC cls, const Node* n)
@@ -1002,6 +969,7 @@ Value Interpreter::getProperty(const Value& contIn, const RecordKey& key, const 
 			break;
 	}
 	cantGet();
+	__builtin_unreachable();
 }
 
 void Interpreter::setProperty(const Value& contIn, const RecordKey& key, const std::string& lname, const Value& v, const Node* n)

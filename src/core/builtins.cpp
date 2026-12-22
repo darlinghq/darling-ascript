@@ -30,12 +30,6 @@ const char16_t kMacRoman[128] = {
 	0xF8FF, 0x00D2, 0x00DA, 0x00DB, 0x00D9, 0x0131, 0x02C6, 0x02DC, 0x00AF, 0x02D8, 0x02D9, 0x02DA, 0x00B8, 0x02DD, 0x02DB, 0x02C7,
 };
 
-const std::string* labelOf(const NodeP& n, const char* name)
-{
-	(void) n; (void) name;
-	return nullptr;
-}
-
 } // namespace
 
 std::optional<Value> Interpreter::evalCommand(const NodeP& n)
@@ -50,7 +44,6 @@ std::optional<Value> Interpreter::evalCommand(const NodeP& n)
 		setCur(n.get());
 		return v;
 	};
-	(void) labelOf;
 
 	if (name == "count") {
 		Value target = n->kids[0] ? eval(n->kids[0]) : implicitTarget();
@@ -110,13 +103,8 @@ std::optional<Value> Interpreter::evalCommand(const NodeP& n)
 		if (c < 128) return fin(Value::integer(c));
 		for (int k = 0; k < 128; k++)
 			if (kMacRoman[k] == c) return fin(Value::integer(128 + k));
-		// not representable: the base letter if the character has one
+		// not representable in Mac OS Roman: the base letter if the character has one
 		std::string base = utf8Encode(c);
-		std::u32string folded;
-		for (char32_t x : utf8Decode(base)) folded += x;
-		static const char* const decomp = "cCsSzZrReEnNdDtTuUyYiIoOaAlL";
-		(void) decomp;
-		// strip diacritics by comparing ignoring diacriticals against ASCII letters
 		for (char32_t a = 'A'; a <= 'z'; a++) {
 			if (!((a >= 'A' && a <= 'Z') || (a >= 'a' && a <= 'z'))) continue;
 			if (textEquals(utf8Encode(a), base, kConsiderCase) ) return fin(Value::integer(a));
@@ -185,12 +173,6 @@ std::optional<Value> Interpreter::evalCommand(const NodeP& n)
 		size_t pos = findText(hay, needle, flags_, 0, nullptr);
 		if (pos == std::string::npos) return fin(Value::integer(0));
 		return fin(Value::integer((long long) characterSpans(hay.substr(0, pos)).size() + 1));
-	}
-	if (name.compare(0, 7, "«event ") == 0) {
-		Value me;
-		me.type = VT::Script;
-		me.script = frame_->me;
-		failAt(n.get(), -1708, "«script» doesn’t understand the “" + name + "” message.");
 	}
 	failAt(n.get(), -1708, "«script» doesn’t understand the “" + name + "” message.");
 }
