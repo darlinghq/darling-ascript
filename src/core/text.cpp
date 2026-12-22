@@ -193,9 +193,7 @@ std::vector<Span> characterSpans(const std::string& s)
 		char32_t c = decodeAt(s, i, &len);
 		size_t start = i;
 		i += len;
-		if (c == '\r' && i < s.size() && s[i] == '\n') {
-			i++;
-		} else {
+		{
 			bool ri = isRegionalIndicator(c);
 			while (i < s.size()) {
 				char32_t n = decodeAt(s, i, &len);

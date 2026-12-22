@@ -484,7 +484,12 @@ void Interpreter::exec(const NodeP& s)
 			Value v;
 			v.type = VT::Script;
 			v.script = child;
-			assignVar(s->name, v);
+			if (s->name.empty()) {
+				f->result = v;
+				f->resultVar = v;
+			} else {
+				assignVar(s->name, v);
+			}
 			return;
 		}
 		case NK::Nop:
@@ -577,9 +582,13 @@ void Interpreter::execTry(const NodeP& s)
 			std::optional<Value> v;
 			if (what == "message") v = e.message ? *e.message : Value::text(e.messageText());
 			else if (what == "number") v = Value::integer(e.number);
-			else if (what == "from") v = e.from;
-			else if (what == "partial") v = e.partial;
-			else if (what == "to") v = e.to;
+			// absent parts read as the current script, an empty list and "item" (observed)
+			else if (what == "from") {
+				if (e.from) v = e.from;
+				else { Value me; me.type = VT::Script; me.script = frame_->me; v = me; }
+			}
+			else if (what == "partial") v = e.partial ? *e.partial : Value::newList();
+			else if (what == "to") v = e.to ? *e.to : Value::cls(fcc("cobj"));
 			assignVar(var, v);
 		}
 		frame_->result.reset();
@@ -923,6 +932,7 @@ std::optional<Value> Interpreter::evalCall(const NodeP& n)
 	me.type = VT::Script;
 	me.script = frame_->me;
 	notUnderstood(me);
+	__builtin_unreachable();
 }
 
 // ---- expressions ----

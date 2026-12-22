@@ -488,7 +488,7 @@ private:
 			if (w("script")) {
 				size_t b = cur().begin;
 				advance();
-				std::string name = parseIdentifier("script name");
+				std::string name = atEOL() ? "" : parseIdentifier("script name");
 				auto child = std::make_shared<ScriptDef>();
 				child->name = name;
 				parseScriptBody(child, false);

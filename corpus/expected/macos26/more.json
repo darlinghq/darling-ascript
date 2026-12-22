@@ -1,0 +1,1190 @@
+{
+ "as_text_concat": {
+  "h": [
+   "12\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"12\"\n",
+   "",
+   0
+  ]
+ },
+ "character_id_zero_list": {
+  "h": [
+   "",
+   "",
+   139
+  ],
+  "s": [
+   "",
+   "",
+   139
+  ]
+ },
+ "characters_crlf": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "class_of_text_item": {
+  "h": [
+   "text\n",
+   "",
+   0
+  ],
+  "s": [
+   "text\n",
+   "",
+   0
+  ]
+ },
+ "coerce_boolean_list": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "coerce_constant_text": {
+  "h": [
+   "yes\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"yes\"\n",
+   "",
+   0
+  ]
+ },
+ "coerce_integer_class_as_text": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"integer\"\n",
+   "",
+   0
+  ]
+ },
+ "coerce_list_to_list_of_text": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "coerce_month_text": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "coerce_number_to_text_neg": {
+  "h": [
+   "-42\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"-42\"\n",
+   "",
+   0
+  ]
+ },
+ "coerce_real_text_dot": {
+  "h": [
+   "",
+   "SCRIPT:9:15: execution error: Can’t make \"1.5\" into type number. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:9:15: execution error: Can’t make \"1.5\" into type number. (-1700)\n",
+   1
+  ]
+ },
+ "coerce_record_values_nested": {
+  "h": [
+   "b:1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{{b:1}}\n",
+   "",
+   0
+  ]
+ },
+ "coerce_text_with_plus_exp": {
+  "h": [
+   "200\n",
+   "",
+   0
+  ],
+  "s": [
+   "200\n",
+   "",
+   0
+  ]
+ },
+ "concat_number_list_text": {
+  "h": [
+   "1, 2, a, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2, \"a\", 3}\n",
+   "",
+   0
+  ]
+ },
+ "considering_case_list_equal": {
+  "h": [
+   "false\n",
+   "",
+   0
+  ],
+  "s": [
+   "false\n",
+   "",
+   0
+  ]
+ },
+ "considering_case_order": {
+  "h": [
+   "true, true, false\n",
+   "",
+   0
+  ],
+  "s": [
+   "{true, true, false}\n",
+   "",
+   0
+  ]
+ },
+ "considering_restores_after_error": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "contains_considering_punct": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "count_equals_precedence": {
+  "h": [
+   "",
+   "SCRIPT:0:16: execution error: false doesn’t understand the “count” message. (-1708)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:16: execution error: false doesn’t understand the “count” message. (-1708)\n",
+   1
+  ]
+ },
+ "date_month_set_text_error": {
+  "h": [
+   "",
+   "SCRIPT:22:43: execution error: Can’t make \"x\" into type integer. (-1700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:22:43: execution error: Can’t make \"x\" into type integer. (-1700)\n",
+   1
+  ]
+ },
+ "date_old_year": {
+  "h": [
+   "1800, Saturday\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1800, Saturday}\n",
+   "",
+   0
+  ]
+ },
+ "date_time_arith_hours": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "date_weekday_of_known": {
+  "h": [
+   "Thursday\n",
+   "",
+   0
+  ],
+  "s": [
+   "Thursday\n",
+   "",
+   0
+  ]
+ },
+ "equal_real_int_list": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "error_message_real": {
+  "h": [
+   "",
+   "SCRIPT:6:9: execution error: 1.5 (-2700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:6:9: execution error: 1.5 (-2700)\n",
+   1
+  ]
+ },
+ "error_message_record": {
+  "h": [
+   "",
+   "SCRIPT:6:11: execution error: a:1 (-2700)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:6:11: execution error: a:1 (-2700)\n",
+   1
+  ]
+ },
+ "error_number_large": {
+  "h": [
+   "",
+   "SCRIPT:6:9: execution error: x (70000)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:6:9: execution error: x (70000)\n",
+   1
+  ]
+ },
+ "error_number_negative_large": {
+  "h": [
+   "",
+   "SCRIPT:6:9: execution error: x (-70000)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:6:9: execution error: x (-70000)\n",
+   1
+  ]
+ },
+ "handler_call_handler_value_in_list": {
+  "h": [
+   "f\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"f\"\n",
+   "",
+   0
+  ]
+ },
+ "handler_global_list_mutation": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "handler_labeled_given_order": {
+  "h": [
+   "AB\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"AB\"\n",
+   "",
+   0
+  ]
+ },
+ "handler_labeled_with_and": {
+  "h": [
+   "true, true\n",
+   "",
+   0
+  ],
+  "s": [
+   "{true, true}\n",
+   "",
+   0
+  ]
+ },
+ "handler_param_shadow_property": {
+  "h": [
+   "5, 1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{5, 1}\n",
+   "",
+   0
+  ]
+ },
+ "handler_result_of_if": {
+  "h": [
+   "yes, no\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"yes\", \"no\"}\n",
+   "",
+   0
+  ]
+ },
+ "handler_return_list_shared": {
+  "h": [
+   "1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2}\n",
+   "",
+   0
+  ]
+ },
+ "id_of_empty_text": {
+  "h": [
+   "\n",
+   "",
+   0
+  ],
+  "s": [
+   "{}\n",
+   "",
+   0
+  ]
+ },
+ "int_add_big": {
+  "h": [
+   "2.147484E+9\n",
+   "",
+   0
+  ],
+  "s": [
+   "2.147484E+9\n",
+   "",
+   0
+  ]
+ },
+ "int_sub_overflow": {
+  "h": [
+   "-2.147483657E+9\n",
+   "",
+   0
+  ],
+  "s": [
+   "-2.147483657E+9\n",
+   "",
+   0
+  ]
+ },
+ "integer_division_negative_real": {
+  "h": [
+   "-3\n",
+   "",
+   0
+  ],
+  "s": [
+   "-3\n",
+   "",
+   0
+  ]
+ },
+ "items_negative_range": {
+  "h": [
+   "3, 4\n",
+   "",
+   0
+  ],
+  "s": [
+   "{3, 4}\n",
+   "",
+   0
+  ]
+ },
+ "large_int_mult_class": {
+  "h": [
+   "real\n",
+   "",
+   0
+  ],
+  "s": [
+   "real\n",
+   "",
+   0
+  ]
+ },
+ "length_equals": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "list_concat_nested_shares": {
+  "h": [
+   "1, 5, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{{1, 5}, 2}\n",
+   "",
+   0
+  ]
+ },
+ "list_count_reals": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "list_every_number_mixed": {
+  "h": [
+   "1, 3.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 3.5}\n",
+   "",
+   0
+  ]
+ },
+ "list_item_of_text_list_ref": {
+  "h": [
+   "d\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"d\"\n",
+   "",
+   0
+  ]
+ },
+ "list_middle_empty": {
+  "h": [
+   "",
+   "SCRIPT:0:11: execution error: Can’t get middle item of {}. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:11: execution error: Can’t get middle item of {}. (-1728)\n",
+   1
+  ]
+ },
+ "list_reverse_text": {
+  "h": [
+   "b, a\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"b\", \"a\"}\n",
+   "",
+   0
+  ]
+ },
+ "list_set_item_negative": {
+  "h": [
+   "1, 2, 9\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 2, 9}\n",
+   "",
+   0
+  ]
+ },
+ "list_strings_count": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "log_nested_list": {
+  "h": [
+   "",
+   "1, 2, x\n",
+   0
+  ],
+  "s": [
+   "",
+   "1, 2, x\n",
+   0
+  ]
+ },
+ "log_number": {
+  "h": [
+   "",
+   "5\n",
+   0
+  ],
+  "s": [
+   "",
+   "5\n",
+   0
+  ]
+ },
+ "log_record": {
+  "h": [
+   "",
+   "a:1, b:x\n",
+   0
+  ],
+  "s": [
+   "",
+   "a:1, b:x\n",
+   0
+  ]
+ },
+ "mod_real_negative_right": {
+  "h": [
+   "1.5\n",
+   "",
+   0
+  ],
+  "s": [
+   "1.5\n",
+   "",
+   0
+  ]
+ },
+ "not_equal_precedence": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "offset_unicode": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "paragraphs_crlf": {
+  "h": [
+   "a, b\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\"}\n",
+   "",
+   0
+  ]
+ },
+ "power_int_int": {
+  "h": [
+   "9.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "9.0\n",
+   "",
+   0
+  ]
+ },
+ "property_case_display": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "quoted_form_of_number": {
+  "h": [
+   "",
+   "SCRIPT:0:11: execution error: Can’t get quoted form of 5. (-1728)\n",
+   1
+  ],
+  "s": [
+   "",
+   "SCRIPT:0:11: execution error: Can’t get quoted form of 5. (-1728)\n",
+   1
+  ]
+ },
+ "random_from_only": {
+  "h": [
+   "integer\n",
+   "",
+   0
+  ],
+  "s": [
+   "integer\n",
+   "",
+   0
+  ]
+ },
+ "real_add_int_whole": {
+  "h": [
+   "3.0\n",
+   "",
+   0
+  ],
+  "s": [
+   "3.0\n",
+   "",
+   0
+  ]
+ },
+ "record_equal_order_values": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "record_keys_case_display": {
+  "h": [
+   "Abc:1\n",
+   "",
+   0
+  ],
+  "s": [
+   "{Abc:1}\n",
+   "",
+   0
+  ]
+ },
+ "record_set_case_insensitive": {
+  "h": [
+   "Abc:2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{Abc:2}\n",
+   "",
+   0
+  ]
+ },
+ "record_with_list_shares": {
+  "h": [
+   "k:1, 2\n",
+   "",
+   0
+  ],
+  "s": [
+   "{k:{1, 2}}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_in_list_modify_item": {
+  "h": [
+   "1, 20, 3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{1, 20, 3}\n",
+   "",
+   0
+  ]
+ },
+ "repeat_times_expression": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "repeat_until_with_exit": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "repeat_with_negative_range_by_one": {
+  "h": [
+   "-6\n",
+   "",
+   0
+  ],
+  "s": [
+   "-6\n",
+   "",
+   0
+  ]
+ },
+ "rest_of_rest": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "{3}\n",
+   "",
+   0
+  ]
+ },
+ "result_after_global": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "result_after_log_then_value": {
+  "h": [
+   "",
+   "x\n",
+   0
+  ],
+  "s": [
+   "",
+   "x\n",
+   0
+  ]
+ },
+ "result_after_try_error": {
+  "h": [
+   "caught\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"caught\"\n",
+   "",
+   0
+  ]
+ },
+ "round_half_even_large": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "round_negative_up": {
+  "h": [
+   "-2\n",
+   "",
+   0
+  ],
+  "s": [
+   "-2\n",
+   "",
+   0
+  ]
+ },
+ "script_handler_recursion_property": {
+  "h": [
+   "4\n",
+   "",
+   0
+  ],
+  "s": [
+   "4\n",
+   "",
+   0
+  ]
+ },
+ "script_inherit_set_property_child": {
+  "h": [
+   "2\n",
+   "",
+   0
+  ],
+  "s": [
+   "2\n",
+   "",
+   0
+  ]
+ },
+ "script_me_in_handler": {
+  "h": [
+   "s\n",
+   "",
+   0
+  ],
+  "s": [
+   "«script s»\n",
+   "",
+   0
+  ]
+ },
+ "script_name_anon_in_handler": {
+  "h": [
+   "1\n",
+   "",
+   0
+  ],
+  "s": [
+   "1\n",
+   "",
+   0
+  ]
+ },
+ "script_property_count_list": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "starts_with_ignoring_case": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "string_compare_digits_letters": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "string_compare_punct": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "string_compare_space": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "string_compare_upper_lower_equal": {
+  "h": [
+   "true\n",
+   "",
+   0
+  ],
+  "s": [
+   "true\n",
+   "",
+   0
+  ]
+ },
+ "tell_count_words": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "3\n",
+   "",
+   0
+  ]
+ },
+ "tell_text_item_tid": {
+  "h": [
+   "a, b\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\"}\n",
+   "",
+   0
+  ]
+ },
+ "text_items_join_list_tid": {
+  "h": [
+   "a-b\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"a-b\"\n",
+   "",
+   0
+  ]
+ },
+ "text_items_newline_tid": {
+  "h": [
+   "a, b\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"a\", \"b\"}\n",
+   "",
+   0
+  ]
+ },
+ "tid_multi_char": {
+  "h": [
+   "x, y, z\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"x\", \"y\", \"z\"}\n",
+   "",
+   0
+  ]
+ },
+ "tid_restored_value": {
+  "h": [
+   ",\n",
+   "",
+   0
+  ],
+  "s": [
+   "\",\"\n",
+   "",
+   0
+  ]
+ },
+ "try_error_number_var_only": {
+  "h": [
+   "-2701\n",
+   "",
+   0
+  ],
+  "s": [
+   "-2701\n",
+   "",
+   0
+  ]
+ },
+ "try_from_absent": {
+  "h": [
+   "«script»\n",
+   "",
+   0
+  ],
+  "s": [
+   "«script»\n",
+   "",
+   0
+  ]
+ },
+ "try_partial_result_absent": {
+  "h": [
+   "list\n",
+   "",
+   0
+  ],
+  "s": [
+   "list\n",
+   "",
+   0
+  ]
+ },
+ "unary_minus_list": {
+  "h": [
+   "-2\n",
+   "",
+   0
+  ],
+  "s": [
+   "-2\n",
+   "",
+   0
+  ]
+ },
+ "unary_minus_text": {
+  "h": [
+   "3\n",
+   "",
+   0
+  ],
+  "s": [
+   "\"3\"\n",
+   "",
+   0
+  ]
+ },
+ "words_email_like": {
+  "h": [
+   "foo, bar.com, is\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"foo\", \"bar.com\", \"is\"}\n",
+   "",
+   0
+  ]
+ },
+ "words_hyphen_numbers": {
+  "h": [
+   "3, 4, x\n",
+   "",
+   0
+  ],
+  "s": [
+   "{\"3\", \"4\", \"x\"}\n",
+   "",
+   0
+  ]
+ }
+}
