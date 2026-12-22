@@ -86,7 +86,7 @@ Still to do:
 - `OSAExecuteEvent`/`OSADoEvent`;
 - `OSASetResumeDispatchProc`;
 - the Component Manager dispatcher and OpenScripting's `OSA*` entry points (the
-  Darling side; the prototypes come from the documented `OSA.h`/`OSAComp.h`).
+  Darling side, planned in [DARLING.md](DARLING.md)).
 
 Object specifiers, script objects and handlers have no descriptor form yet, so
 `OSACoerceToDesc` returns `errOSACantCoerce` for them.
