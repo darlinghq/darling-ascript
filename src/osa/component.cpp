@@ -759,7 +759,7 @@ OSErr AppleScriptComponent::defaultCreateProc(AEEventClass eventClass, AEEventID
 OSAError AppleScriptComponent::setActiveProc(OSAActiveProcPtr activeProc, SRefCon refCon)
 {
 	activeProc_ = activeProc ? activeProc : defaultActiveProc;
-	activeRefCon_ = activeProc ? refCon : nullptr;
+	activeRefCon_ = activeProc ? refCon : SRefCon();
 	return noErr;
 }
 
@@ -773,7 +773,7 @@ OSAError AppleScriptComponent::getActiveProc(OSAActiveProcPtr* activeProc, SRefC
 OSAError AppleScriptComponent::setSendProc(OSASendProcPtr sendProc, SRefCon refCon)
 {
 	sendProc_ = sendProc ? sendProc : defaultSendProc;
-	sendRefCon_ = sendProc ? refCon : nullptr;
+	sendRefCon_ = sendProc ? refCon : SRefCon();
 	return noErr;
 }
 
@@ -787,7 +787,7 @@ OSAError AppleScriptComponent::getSendProc(OSASendProcPtr* sendProc, SRefCon* re
 OSAError AppleScriptComponent::setCreateProc(OSACreateAppleEventProcPtr createProc, SRefCon refCon)
 {
 	createProc_ = createProc ? createProc : defaultCreateProc;
-	createRefCon_ = createProc ? refCon : nullptr;
+	createRefCon_ = createProc ? refCon : SRefCon();
 	return noErr;
 }
 

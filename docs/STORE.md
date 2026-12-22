@@ -21,7 +21,7 @@ many bytes of UTF-8.
 | flags | `u16`. Bit 0 means the script was stored with `kOSAModePreventGetSource`; `OSAGetSource` then refuses the loaded script with `errOSASourceNotAvailable`. The source is still present, because it is the only code form we have, so this flag does not hide the source from anyone who reads the bytes. |
 | sources | `u32` count, then that many strings. The first is the script. The others were compiled into it with `kOSAModeAugmentContext`, in order. |
 | state | see below |
-| trailer | `ascr` `00 01` `00 0c` `fa de de ad`. This is the 12-byte trailer that ends the generic storage data `osacompile` writes (component subtype, version, trailer length, marker; see SCPT.md). It identifies the AppleScript component as the owner of the data. |
+| trailer | `ascr` `00 01` `00 0c` `fa de de ad`. This is the 12-byte trailer that ends the generic storage data `osacompile` writes (component subtype, version, trailer length, marker; see SCPT.md). It identifies the AppleScript component as the owner of the data. When the data before it has an odd length, a zero byte is added first and the length field is `00 0d`, as `OSAAddStorageType` does on macOS (the storage type calls recognise a trailer only in data of even length). |
 
 **State**: a `u32` entry count, then the entries. Each entry is:
 

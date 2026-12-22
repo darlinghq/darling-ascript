@@ -590,6 +590,28 @@ static void testStore(AppleScriptComponent& c)
 	OSAID useCtx2 = compileOK(c, "sum()");
 	CHECK_EQ(run(c, useCtx2, ctx2), std::string("42"));
 	for (OSAID id : {s, loaded, again, hidden, ctx, useCtx, ctx2, useCtx2}) c.dispose(id);
+
+	// Stored data has an even length: data of odd length before the trailer gets a
+	// padding byte and the trailer length 13 (OSAAddStorageType on macOS 26.7.3).
+	// Sources of both lengths give both cases.
+	for (const char* src : {"return 1", "return 12"}) {
+		OSAID id = compileOK(c, src);
+		AEDesc stored;
+		CHECK_EQ(c.store(id, typeOSAGenericStorage, kOSAModeNull, &stored), noErr);
+		std::string bytes(size_t(AEGetDescDataSize(&stored)), '\0');
+		AEGetDescData(&stored, &bytes[0], Size(bytes.size()));
+		CHECK_EQ(bytes.size() % 2, size_t(0));
+		size_t length = uint8_t(bytes[bytes.size() - 5]);
+		CHECK(length == 12 || length == 13);
+		CHECK_EQ(bytes.compare(bytes.size() - 12, 4, "ascr"), 0);
+		if (length == 13) CHECK_EQ(bytes[bytes.size() - 13], '\0');
+		OSAID back;
+		CHECK_EQ(c.load(&stored, kOSAModeNull, &back), noErr);
+		CHECK_EQ(run(c, back), std::string(src + 7));
+		AEDisposeDesc(&stored);
+		c.dispose(back);
+		c.dispose(id);
+	}
 }
 
 // ---- hook procedures ----

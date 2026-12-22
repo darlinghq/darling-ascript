@@ -97,11 +97,11 @@ private:
 	OSAID nextID_ = 1;
 	std::unique_ptr<ErrorInfo> error_;
 	OSAActiveProcPtr activeProc_ = defaultActiveProc;
-	SRefCon activeRefCon_ = nullptr;
+	SRefCon activeRefCon_ = SRefCon();
 	OSASendProcPtr sendProc_ = defaultSendProc;
-	SRefCon sendRefCon_ = nullptr;
+	SRefCon sendRefCon_ = SRefCon();
 	OSACreateAppleEventProcPtr createProc_ = defaultCreateProc;
-	SRefCon createRefCon_ = nullptr;
+	SRefCon createRefCon_ = SRefCon();
 
 	OSAID add(std::shared_ptr<Entry> e);
 	std::shared_ptr<Entry> find(OSAID id) const;
