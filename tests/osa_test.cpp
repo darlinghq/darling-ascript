@@ -15,6 +15,7 @@
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <vector>
 
 using namespace as;
 using namespace as::osa;
@@ -325,6 +326,328 @@ static void testLoad(AppleScriptComponent& c, const std::string& scptPath)
 	AEDisposeDesc(&junk);
 }
 
+// ---- contexts, properties, handlers ----
+
+static OSAID compileOK(AppleScriptComponent& c, const std::string& src, SInt32 mode = kOSAModeNull, OSAID id = kOSANullScript)
+{
+	AEDesc d = text(src);
+	CHECK_EQ(c.compile(&d, mode, &id), noErr);
+	AEDisposeDesc(&d);
+	return id;
+}
+
+static std::string run(AppleScriptComponent& c, OSAID script, OSAID context = kOSANullScript)
+{
+	OSAID r = kOSANullScript;
+	OSAError err = c.execute(script, context, kOSAModeNull, &r);
+	if (err) {
+		AEDesc m;
+		c.scriptError(kOSAErrorMessage, typeUnicodeText, &m);
+		std::string s = "error: " + textOfDesc(m);
+		AEDisposeDesc(&m);
+		return s;
+	}
+	if (r == kOSANullScript) return "";
+	AEDesc shown;
+	c.display(r, typeUnicodeText, kOSAModeNull, &shown);
+	std::string s = textOfDesc(shown);
+	AEDisposeDesc(&shown);
+	c.dispose(r);
+	return s;
+}
+
+static std::vector<std::string> names(const AEDescList& l)
+{
+	std::vector<std::string> out;
+	long n = 0;
+	AECountItems(&l, &n);
+	for (long k = 1; k <= n; k++) {
+		AEDesc d;
+		AEKeyword key;
+		AEGetNthDesc(&l, k, typeWildCard, &key, &d);
+		out.push_back(textOfDesc(d));
+		AEDisposeDesc(&d);
+	}
+	return out;
+}
+
+static void testContexts(AppleScriptComponent& c)
+{
+	// a context made by OSAMakeContext holds the globals of scripts run in it
+	AEDesc name = text("ctx");
+	OSAID ctx;
+	CHECK_EQ(c.makeContext(&name, kOSANullScript, &ctx), noErr);
+	AEDisposeDesc(&name);
+	OSAID setter = compileOK(c, "global g\nset g to 41");
+	OSAID getter = compileOK(c, "global g\ng + 1");
+	CHECK_EQ(run(c, setter, ctx), std::string("41"));
+	CHECK_EQ(run(c, getter, ctx), std::string("42"));
+	// without the context the global is not defined
+	CHECK_EQ(run(c, getter), std::string("error: The variable g is not defined."));
+
+	// properties and handlers of a context are visible to scripts run in it
+	OSAID lib = compileOK(c, "property base : 10\non twice(x)\n\treturn x * 2\nend twice", kOSAModeCompileIntoContext);
+	OSAID user = compileOK(c, "twice(base) + 1");
+	CHECK_EQ(run(c, user, lib), std::string("21"));
+	CHECK_EQ(run(c, user), std::string("error: The variable base is not defined."));
+
+	// augmenting keeps the current property values and adds new definitions
+	OSAID bump = compileOK(c, "set base to base + 5");
+	CHECK_EQ(run(c, bump, lib), std::string("15"));
+	OSAID same = compileOK(c, "property base : 0\nproperty extra : 3\non thrice(x)\n\treturn x * 3\nend thrice",
+		kOSAModeCompileIntoContext | kOSAModeAugmentContext, lib);
+	CHECK_EQ(same, lib);
+	OSAID user2 = compileOK(c, "{base, extra, twice(1), thrice(1)}");
+	CHECK_EQ(run(c, user2, lib), std::string("{15, 3, 2, 3}"));
+
+	AEDescList l;
+	CHECK_EQ(c.getPropertyNames(lib, kOSAModeNull, &l), noErr);
+	CHECK(names(l) == std::vector<std::string>({"base", "extra"}));
+	AEDisposeDesc(&l);
+	CHECK_EQ(c.getHandlerNames(lib, kOSAModeNull, &l), noErr);
+	CHECK(names(l) == std::vector<std::string>({"thrice", "twice"}));
+	AEDisposeDesc(&l);
+
+	CHECK_EQ(c.execute(user, 9999, kOSAModeNull, nullptr), errOSAInvalidID);
+	for (OSAID id : {ctx, setter, getter, lib, user, bump, user2}) c.dispose(id);
+}
+
+static void testProperties(AppleScriptComponent& c)
+{
+	OSAID s = compileOK(c, "property Count_Me : 1\nproperty label : \"a\"\nset Count_Me to Count_Me + 1\nreturn {Count_Me, label}");
+	AEDesc n = text("count_me");
+	OSAID v;
+	CHECK_EQ(c.getProperty(s, kOSAModeNull, &n, &v), noErr);
+	AEDesc shown;
+	c.display(v, typeUnicodeText, kOSAModeNull, &shown);
+	CHECK_EQ(textOfDesc(shown), std::string("1"));
+	AEDisposeDesc(&shown);
+	c.dispose(v);
+
+	// set from a value made from a descriptor
+	AEDesc d = text("b");
+	OSAID b;
+	c.coerceFromDesc(&d, kOSAModeNull, &b);
+	AEDisposeDesc(&d);
+	AEDesc label = text("label");
+	CHECK_EQ(c.setProperty(s, kOSAModeNull, &label, b), noErr);
+	CHECK_EQ(run(c, s), std::string("{2, \"b\"}"));
+
+	// undefined names: kOSAModeDontDefine refuses, otherwise a property is made
+	AEDesc fresh = text("Fresh");
+	CHECK_EQ(c.setProperty(s, kOSAModeDontDefine, &fresh, b), errOSAScriptError);
+	AEDesc num;
+	c.scriptError(kOSAErrorNumber, typeSInt32, &num);
+	CHECK_EQ(int32Of(num), -2753);
+	AEDisposeDesc(&num);
+	CHECK_EQ(c.getProperty(s, kOSAModeNull, &fresh, &v), errOSAScriptError);
+	CHECK_EQ(c.setProperty(s, kOSAModeNull, &fresh, b), noErr);
+	CHECK_EQ(c.getProperty(s, kOSAModeNull, &fresh, &v), noErr);
+	c.dispose(v);
+	AEDescList l;
+	c.getPropertyNames(s, kOSAModeNull, &l);
+	CHECK(names(l) == std::vector<std::string>({"Count_Me", "label", "Fresh"}));
+	AEDisposeDesc(&l);
+
+	// text item delimiters, a property of AppleScript, by its code
+	FourCharCode tidl = code("txdl");
+	AEDesc key;
+	AECreateDesc(typeProperty, &tidl, 4, &key);
+	AEDesc comma = text(",");
+	OSAID cv;
+	c.coerceFromDesc(&comma, kOSAModeNull, &cv);
+	AEDisposeDesc(&comma);
+	CHECK_EQ(c.setProperty(s, kOSAModeNull, &key, cv), noErr);
+	OSAID joined = compileOK(c, "{1, 2} as text");
+	CHECK_EQ(run(c, joined), std::string("\"1,2\""));
+	CHECK_EQ(c.getProperty(s, kOSAModeNull, &key, &v), noErr);
+	c.display(v, typeUnicodeText, kOSAModeNull, &shown);
+	CHECK_EQ(textOfDesc(shown), std::string("\",\""));
+	AEDisposeDesc(&shown);
+	AEDisposeDesc(&key);
+
+	AEDisposeDesc(&n);
+	AEDisposeDesc(&label);
+	AEDisposeDesc(&fresh);
+	for (OSAID id : {s, b, cv, joined, v}) c.dispose(id);
+	// reset the delimiters for the other tests
+	OSAID reset = compileOK(c, "set AppleScript's text item delimiters to \"\"");
+	run(c, reset);
+	c.dispose(reset);
+}
+
+static void testHandlers(AppleScriptComponent& c)
+{
+	OSAID lib = compileOK(c, "property factor : 3\non scale(x)\n\treturn x * factor\nend scale");
+	OSAID target = compileOK(c, "property factor : 5\nscale(2)");
+	CHECK_EQ(run(c, target), std::string("error: «script» doesn’t understand the “scale” message."));
+	AEDesc n = text("Scale");
+	OSAID h;
+	CHECK_EQ(c.getHandler(lib, kOSAModeNull, &n, &h), noErr);
+	AEDesc shown;
+	CHECK_EQ(c.display(h, typeUnicodeText, kOSAModeNull, &shown), noErr);
+	CHECK_EQ(textOfDesc(shown), std::string("«handler scale»"));
+	AEDisposeDesc(&shown);
+	// kOSAModeDontDefine refuses a handler the script does not have yet
+	CHECK_EQ(c.setHandler(target, kOSAModeDontDefine, &n, h), errOSAScriptError);
+	CHECK_EQ(c.setHandler(target, kOSAModeNull, &n, h), noErr);
+	// the handler now belongs to the target and sees its properties
+	CHECK_EQ(run(c, target), std::string("10"));
+	// a compiled script supplies its handler of the given name
+	OSAID other = compileOK(c, "on scale(x)\n\treturn -x\nend scale");
+	CHECK_EQ(c.setHandler(target, kOSAModeDontDefine, &n, other), noErr);
+	CHECK_EQ(run(c, target), std::string("-2"));
+	AEDesc missing = text("nothing");
+	CHECK_EQ(c.getHandler(lib, kOSAModeNull, &missing, &h), errOSAScriptError);
+	AEDisposeDesc(&missing);
+	AEDisposeDesc(&n);
+	for (OSAID id : {lib, target, h, other}) c.dispose(id);
+}
+
+static void testStore(AppleScriptComponent& c)
+{
+	OSAID s = compileOK(c, "property n : 0\nproperty names : {}\nproperty d : missing value\nglobal g\n"
+		"script counter\n\tproperty hits : 0\nend script\n"
+		"property alias_of_counter : missing value\n"
+		"on hello()\n\treturn \"hi\"\nend hello\n"
+		"property h : missing value\n"
+		"set n to n + 1\nset end of names to n\nset hits of counter to (hits of counter) + 10\n"
+		"set alias_of_counter to counter\nset h to hello\n"
+		"try\n\tset g to g + 1\non error\n\tset g to 100\nend try\n"
+		"if d is missing value then set d to date \"Saturday, February 3, 2001 at 1:02:03 AM\"\n"
+		"return {n, names, hits of counter, g, h(), hits of alias_of_counter, year of d}");
+	CHECK_EQ(run(c, s), std::string("{1, {1}, 10, 100, \"hi\", 10, 2001}"));
+	AEDesc data;
+	CHECK_EQ(c.store(s, typeOSAGenericStorage, kOSAModeNull, &data), noErr);
+	CHECK_EQ(data.descriptorType, typeOSAGenericStorage);
+	OSAID loaded;
+	CHECK_EQ(c.load(&data, kOSAModeNull, &loaded), noErr);
+	AEDisposeDesc(&data);
+	CHECK_EQ(run(c, loaded), std::string("{2, {1, 2}, 20, 101, \"hi\", 20, 2001}"));
+	// the loaded script stores again with its new values
+	CHECK_EQ(c.store(loaded, typeWildCard, kOSAModeNull, &data), noErr);
+	OSAID again;
+	CHECK_EQ(c.load(&data, kOSAModeNull, &again), noErr);
+	AEDisposeDesc(&data);
+	CHECK_EQ(run(c, again), std::string("{3, {1, 2, 3}, 30, 102, \"hi\", 30, 2001}"));
+	AEDesc src;
+	CHECK_EQ(c.getSource(again, typeUnicodeText, &src), noErr);
+	CHECK(textOfDesc(src).find("property n : 0") == 0);
+	AEDisposeDesc(&src);
+
+	// kOSAModePreventGetSource is kept in the stored form
+	CHECK_EQ(c.store(again, typeOSAGenericStorage, kOSAModePreventGetSource, &data), noErr);
+	OSAID hidden;
+	CHECK_EQ(c.load(&data, kOSAModeNull, &hidden), noErr);
+	CHECK_EQ(c.getSource(hidden, typeUnicodeText, &src), errOSASourceNotAvailable);
+	CHECK_EQ(run(c, hidden), std::string("{4, {1, 2, 3, 4}, 40, 103, \"hi\", 40, 2001}"));
+
+	// damaged data and other storage types
+	Size size = AEGetDescDataSize(&data);
+	std::string bytes(size_t(size), '\0');
+	AEGetDescData(&data, &bytes[0], size);
+	AEDisposeDesc(&data);
+	bytes[10] = char(0x7f); // a source length far past the end
+	AEDesc bad;
+	AECreateDesc(typeOSAGenericStorage, bytes.data(), Size(bytes.size()), &bad);
+	CHECK_EQ(c.load(&bad, kOSAModeNull, &hidden), errOSACorruptData);
+	AEDisposeDesc(&bad);
+	CHECK_EQ(c.store(s, code("abcd"), kOSAModeNull, &data), errOSABadStorageType);
+
+	// an augmented context stores all its sources
+	OSAID ctx = compileOK(c, "property a : 1", kOSAModeCompileIntoContext);
+	compileOK(c, "property b : 2\non sum()\n\treturn a + b\nend sum", kOSAModeCompileIntoContext | kOSAModeAugmentContext, ctx);
+	OSAID useCtx = compileOK(c, "set a to 40\nsum()");
+	CHECK_EQ(run(c, useCtx, ctx), std::string("42"));
+	CHECK_EQ(c.store(ctx, typeOSAGenericStorage, kOSAModeNull, &data), noErr);
+	OSAID ctx2;
+	CHECK_EQ(c.load(&data, kOSAModeNull, &ctx2), noErr);
+	AEDisposeDesc(&data);
+	OSAID useCtx2 = compileOK(c, "sum()");
+	CHECK_EQ(run(c, useCtx2, ctx2), std::string("42"));
+	for (OSAID id : {s, loaded, again, hidden, ctx, useCtx, ctx2, useCtx2}) c.dispose(id);
+}
+
+// ---- hook procedures ----
+
+static int activeCalls = 0;
+static OSErr countingActive(SRefCon refCon)
+{
+	activeCalls++;
+	return activeCalls >= *static_cast<int*>(refCon) ? OSErr(userCanceledErr) : OSErr(0);
+}
+
+extern "C" int aeMemorySendCount;
+
+static int sendCalls = 0;
+static OSErr countingSend(const AppleEvent*, AppleEvent* reply, AESendMode, AESendPriority, SInt32, AEIdleUPP, AEFilterUPP, SRefCon refCon)
+{
+	sendCalls++;
+	CHECK(refCon == &sendCalls);
+	if (reply) AEInitializeDesc(reply);
+	return 0;
+}
+
+static OSErr failingCreate(AEEventClass, AEEventID, const AEAddressDesc*, SInt16, SInt32, AppleEvent*, SRefCon)
+{
+	return -1723; // errAEAccessorNotFound, any error will do
+}
+
+static void testHooks(AppleScriptComponent& c)
+{
+	OSAActiveProcPtr active;
+	SRefCon ref;
+	c.getActiveProc(&active, &ref);
+	CHECK(active == AppleScriptComponent::defaultActiveProc);
+
+	// the active procedure is called while a script runs; an error from it stops
+	// the script
+	int limit = 5;
+	c.setActiveProc(countingActive, &limit);
+	c.getActiveProc(&active, &ref);
+	CHECK(active == countingActive && ref == &limit);
+	OSAID loop = compileOK(c, "set i to 0\nrepeat\n\tset i to i + 1\nend repeat");
+	OSAID r;
+	CHECK_EQ(c.execute(loop, kOSANullScript, kOSAModeNull, &r), errOSAScriptError);
+	AEDesc d;
+	c.scriptError(kOSAErrorNumber, typeSInt32, &d);
+	CHECK_EQ(int32Of(d), -128);
+	AEDisposeDesc(&d);
+	CHECK_EQ(activeCalls, 5);
+	c.setActiveProc(nullptr, nullptr);
+	c.getActiveProc(&active, &ref);
+	CHECK(active == AppleScriptComponent::defaultActiveProc && ref == nullptr);
+	c.dispose(loop);
+
+	// the send and create procedures default to AESend and AECreateAppleEvent
+	OSASendProcPtr send;
+	c.getSendProc(&send, &ref);
+	CHECK(send == AppleScriptComponent::defaultSendProc);
+	AppleEvent ev, reply;
+	CHECK_EQ(c.createAppleEvent(code("ascr"), code("gdut"), nullptr, -1, 0, &ev), 0);
+	AEDesc cls;
+	CHECK_EQ(AEGetAttributeDesc(&ev, code("evcl"), typeWildCard, &cls), 0);
+	AEDisposeDesc(&cls);
+	int before = aeMemorySendCount;
+	CHECK_EQ(c.sendAppleEvent(&ev, &reply, 3, 0, -1), 0);
+	CHECK_EQ(aeMemorySendCount, before + 1);
+	c.setSendProc(countingSend, &sendCalls);
+	CHECK_EQ(c.sendAppleEvent(&ev, &reply, 3, 0, -1), 0);
+	CHECK_EQ(sendCalls, 1);
+	CHECK_EQ(aeMemorySendCount, before + 1);
+	c.setSendProc(nullptr, nullptr);
+	c.getSendProc(&send, &ref);
+	CHECK(send == AppleScriptComponent::defaultSendProc);
+	AEDisposeDesc(&ev);
+
+	c.setCreateProc(failingCreate, nullptr);
+	CHECK_EQ(c.createAppleEvent(code("ascr"), code("gdut"), nullptr, -1, 0, &ev), -1723);
+	c.setCreateProc(nullptr, nullptr);
+	OSACreateAppleEventProcPtr create;
+	c.getCreateProc(&create, &ref);
+	CHECK(create == AppleScriptComponent::defaultCreateProc);
+}
+
 int main(int argc, char** argv)
 {
 	if (argc < 2) {
@@ -342,6 +665,11 @@ int main(int argc, char** argv)
 	testRuntimeError(c);
 	testCoerceFromDesc(c);
 	testLoad(c, dir + "/arith__add_int.scpt");
+	testContexts(c);
+	testProperties(c);
+	testHandlers(c);
+	testStore(c);
+	testHooks(c);
 	printf("osa_test: %d checks, %d failed\n", checks, failures);
 	return failures ? 1 : 0;
 }

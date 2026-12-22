@@ -52,7 +52,8 @@ src/core/            portable language core (C++17, standard library only)
 src/host/posix_host.* Host implementation for Linux/POSIX
 src/asrun/main.cpp   osascript-like driver
 src/osa/             the OSA scripting component (phase 2a): Value <-> AEDesc
-                     conversion and the OSA calls, on the Apple Event Manager API
+                     conversion, the OSA calls and the stored form (docs/STORE.md),
+                     on the Apple Event Manager API
 tests/osa_test.cpp   unit tests of the component, run against tests/ae_memory.cpp,
                      an in-memory stand-in for the Apple Event Manager
 corpus/cases/*.txt   black-box test scripts, one topic per file

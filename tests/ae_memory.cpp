@@ -176,4 +176,36 @@ OSErr AEGetParamDesc(const AERecord* rec, AEKeyword key, DescType desiredType, A
 	return kNotFound;
 }
 
+// Apple events are records whose attributes are kept as keyed items too.
+OSErr AECreateAppleEvent(AEEventClass eventClass, AEEventID eventID, const AEAddressDesc* target,
+	AEReturnID returnID, AETransactionID transactionID, AppleEvent* result)
+{
+	AECreateList(nullptr, 0, true, result);
+	result->descriptorType = 0x61657674; // 'aevt'
+	AEDesc d;
+	AECreateDesc(0x74797065, &eventClass, sizeof eventClass, &d); // 'type'
+	AEPutParamDesc(result, 0x6576636c, &d); // 'evcl'
+	AEDisposeDesc(&d);
+	AECreateDesc(0x74797065, &eventID, sizeof eventID, &d);
+	AEPutParamDesc(result, 0x65766964, &d); // 'evid'
+	AEDisposeDesc(&d);
+	if (target) AEPutParamDesc(result, 0x61646472, target); // 'addr'
+	return 0;
+}
+
+OSErr AEGetAttributeDesc(const AppleEvent* event, AEKeyword key, DescType desiredType, AEDesc* result)
+{
+	return AEGetParamDesc(event, key, desiredType, result);
+}
+
+// Sending is not modelled: the tests count the calls.
+int aeMemorySendCount = 0;
+
+OSErr AESend(const AppleEvent*, AppleEvent* reply, AESendMode, AESendPriority, SInt32, AEIdleUPP, AEFilterUPP)
+{
+	aeMemorySendCount++;
+	if (reply) AEInitializeDesc(reply);
+	return 0;
+}
+
 } // extern "C"

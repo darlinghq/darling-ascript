@@ -11,6 +11,7 @@
 #include "host.h"
 #include "value.h"
 
+#include <functional>
 #include <map>
 #include <optional>
 #include <set>
@@ -41,6 +42,9 @@ struct ScriptObject {
 	Value parent;                                 // inherited object (default: AppleScript)
 	std::shared_ptr<ScriptObject> lexical;        // enclosing script
 	std::set<std::string> globals;                // script-wide "global" declarations
+	// Global variables, when this script is the context a script runs in (its own
+	// top-level script by default, or an OSA context).
+	std::map<std::string, BoxP> globalVars;
 	bool isAppleScript = false;
 };
 typedef std::shared_ptr<ScriptObject> ScriptP;
@@ -61,6 +65,26 @@ struct Frame {
 };
 
 Value deepCopy(const Value& v);
+
+// The variable values of a script that persist between runs: its properties
+// (with the state of script objects it declares), and at the top level its global
+// variables.  Values without a stored form are left out.
+struct SavedState {
+	struct Entry {
+		enum Kind {
+			Plain,       // value
+			Script,      // a script object the script declares: its own state
+			HandlerRef,  // the handler named ref of the same script
+			ScriptRef,   // the same script object as the entry named ref
+		} kind = Plain;
+		std::string name;
+		bool global = false;
+		Value value;
+		std::shared_ptr<SavedState> script;
+		std::string ref;
+	};
+	std::vector<Entry> entries;
+};
 
 // Date helpers (dates.cpp).  Seconds count from 1904-01-01 00:00 local time.
 struct DateParts {
@@ -86,7 +110,20 @@ public:
 	// The two steps of run: compiling a script into a script object (throws
 	// SyntaxError) and running its run handler (throws ScriptError).
 	ScriptP compile(const std::string& source);
-	std::optional<Value> execute(const ScriptP& script);
+	// Runs the script's run handler.  Global variables live in the context, or in
+	// the script itself when there is none.
+	std::optional<Value> execute(const ScriptP& script, const ScriptP& context = nullptr);
+	// Called before the first statement and then periodically while a script runs;
+	// a non-zero result stops the script with that error number.
+	void setActiveHook(std::function<int()> hook) { activeHook_ = std::move(hook); }
+	// An empty script object (no properties or handlers) inheriting from parent, or
+	// from AppleScript when parent is null.
+	ScriptP makeEmptyScript(const std::string& name, const ScriptP& parent);
+	ScriptP appleScriptObject() const { return appleScript_; }
+	// The persistent variables of a script, and putting them back into a newly
+	// compiled instance of it.  Entries that do not match the script are ignored.
+	SavedState saveState(const ScriptP& s);
+	void restoreState(const ScriptP& s, const SavedState& st);
 	// Makes this interpreter the one that formats values on this thread.
 	void makeCurrent();
 
@@ -103,6 +140,7 @@ public:
 	Value deref(const Value& v);
 	unsigned flags() const { return flags_; }
 	Value textItemDelimiters() const { return tid_; }
+	void setTextItemDelimiters(const Value& v) { tid_ = v; }
 	std::vector<std::string> tidList();
 
 	[[noreturn]] void fail(int number, const std::string& msg);
@@ -125,6 +163,13 @@ private:
 	unsigned flags_;
 	Value tid_;
 	std::map<std::string, BoxP> globals_;
+	ScriptP globalContext_;
+	std::function<int()> activeHook_;
+	unsigned activeTick_ = 0;
+	void checkActive();
+	void saveInto(const ScriptP& s, SavedState& st, bool top);
+	void restoreInto(const ScriptP& s, const SavedState& st, bool top);
+	std::map<std::string, BoxP>& globalMap() { return globalContext_ ? globalContext_->globalVars : globals_; }
 	int depth_ = 0;
 	int maxDepth_ = 2000;
 	size_t curB_ = 0, curE_ = 0;
