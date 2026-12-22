@@ -182,13 +182,33 @@ ScriptP Interpreter::compile(const std::string& source)
 	return s;
 }
 
-std::optional<Value> Interpreter::execute(const ScriptP& script)
+std::optional<Value> Interpreter::execute(const ScriptP& script, const ScriptP& context)
 {
 	g_current = this;
+	ScriptP savedTop = top_, savedContext = globalContext_;
+	Value savedParent = script->parent;
+	// A script that inherits from AppleScript (it declares no parent of its own)
+	// inherits from the context while it runs, so it sees the context's properties
+	// and handlers.
+	bool reparent = context && context != script && script->parent.type == VT::Script && script->parent.script == appleScript_;
+	if (reparent) {
+		script->parent.type = VT::Script;
+		script->parent.script = context;
+	}
+	globalContext_ = context ? context : script;
 	top_ = script;
+	auto restore = [&]() {
+		if (reparent) script->parent = savedParent;
+		globalContext_ = savedContext;
+		top_ = savedTop;
+	};
 	try {
-		return runScript(top_);
+		checkActive();
+		std::optional<Value> r = runScript(top_);
+		restore();
+		return r;
 	} catch (ScriptError& e) {
+		restore();
 		// errors raised without a location point at the last evaluated part of the script
 		if (!e.hasRange && !e.noRange) {
 			e.hasRange = true;
@@ -196,6 +216,174 @@ std::optional<Value> Interpreter::execute(const ScriptP& script)
 			e.e = curE_;
 		}
 		throw;
+	} catch (...) {
+		restore();
+		throw;
+	}
+}
+
+void Interpreter::checkActive()
+{
+	if (!activeHook_) return;
+	int err = activeHook_();
+	if (err) {
+		ScriptError e;
+		e.number = err;
+		throw e;
+	}
+}
+
+ScriptP Interpreter::makeEmptyScript(const std::string& name, const ScriptP& parent)
+{
+	g_current = this;
+	ScriptP s = instantiate(parseScript(""), nullptr, nullptr);
+	s->name = name;
+	s->parent.type = VT::Script;
+	s->parent.script = parent ? parent : appleScript_;
+	return s;
+}
+
+// ---- persistent state ----
+
+namespace {
+
+bool storable(const Value& v)
+{
+	switch (v.type) {
+		case VT::Script: case VT::Handler: case VT::Reference: return false;
+		case VT::List:
+			for (auto& x : v.list->items) if (!storable(x)) return false;
+			return true;
+		case VT::Record:
+			for (auto& f : v.rec->fields) if (!storable(f.second)) return false;
+			return true;
+		default: return true;
+	}
+}
+
+} // namespace
+
+SavedState Interpreter::saveState(const ScriptP& s)
+{
+	SavedState st;
+	saveInto(s, st, true);
+	return st;
+}
+
+void Interpreter::saveInto(const ScriptP& s, SavedState& st, bool top)
+{
+	std::map<std::string, std::string> display;
+	std::map<std::string, ScriptDefP> declared;
+	if (s->def) {
+		for (auto& n : s->def->order) display[lower(n)] = n;
+		for (auto& sc : s->def->scripts) declared[lower(sc.first)] = sc.second;
+	}
+	auto nameOf = [&](const std::string& ln) {
+		auto it = display.find(ln);
+		return it == display.end() ? ln : it->second;
+	};
+	// script objects the script declares, by object
+	std::map<const ScriptObject*, std::string> children;
+	for (auto& ln : s->propOrder) {
+		auto d = declared.find(ln);
+		const BoxP& b = s->props[ln];
+		if (d != declared.end() && b->defined && b->v.type == VT::Script && b->v.script->def == d->second && b->v.script->lexical == s)
+			children[b->v.script.get()] = ln;
+	}
+	for (auto& ln : s->propOrder) {
+		const BoxP& b = s->props[ln];
+		if (!b->defined) continue;
+		SavedState::Entry e;
+		e.name = nameOf(ln);
+		const Value& v = b->v;
+		if (v.type == VT::Script) {
+			auto c = children.find(v.script.get());
+			if (c == children.end()) continue;
+			if (c->second == ln) {
+				e.kind = SavedState::Entry::Script;
+				e.script = std::make_shared<SavedState>();
+				saveInto(v.script, *e.script, false);
+			} else {
+				e.kind = SavedState::Entry::ScriptRef;
+				e.ref = nameOf(c->second);
+			}
+		} else if (v.type == VT::Handler) {
+			if (v.handler->owner != s) continue;
+			auto h = s->handlers.find(lower(v.handler->def->name));
+			if (h == s->handlers.end() || h->second != v.handler->def) continue;
+			e.kind = SavedState::Entry::HandlerRef;
+			e.ref = v.handler->def->name;
+		} else if (storable(v)) {
+			e.value = v;
+		} else {
+			continue;
+		}
+		st.entries.push_back(e);
+	}
+	if (top) {
+		for (auto& g : s->globalVars) {
+			if (!g.second->defined || !storable(g.second->v)) continue;
+			SavedState::Entry e;
+			e.name = g.first;
+			e.global = true;
+			e.value = g.second->v;
+			st.entries.push_back(e);
+		}
+	}
+}
+
+void Interpreter::restoreState(const ScriptP& s, const SavedState& st)
+{
+	restoreInto(s, st, true);
+}
+
+void Interpreter::restoreInto(const ScriptP& s, const SavedState& st, bool top)
+{
+	auto prop = [&](const std::string& name) -> BoxP {
+		auto it = s->props.find(lower(name));
+		return it == s->props.end() ? nullptr : it->second;
+	};
+	// script objects first, so that references to them can be resolved
+	for (auto& e : st.entries) {
+		if (e.kind != SavedState::Entry::Script || !e.script) continue;
+		BoxP b = prop(e.name);
+		if (b && b->defined && b->v.type == VT::Script && b->v.script->lexical == s)
+			restoreInto(b->v.script, *e.script, false);
+	}
+	for (auto& e : st.entries) {
+		Value v;
+		switch (e.kind) {
+			case SavedState::Entry::Script:
+				continue;
+			case SavedState::Entry::Plain:
+				v = e.value;
+				break;
+			case SavedState::Entry::HandlerRef: {
+				auto h = s->handlers.find(lower(e.ref));
+				if (h == s->handlers.end()) continue;
+				v.type = VT::Handler;
+				v.handler = std::make_shared<HandlerValue>();
+				v.handler->def = h->second;
+				v.handler->owner = s;
+				break;
+			}
+			case SavedState::Entry::ScriptRef: {
+				BoxP target = prop(e.ref);
+				if (!target || !target->defined || target->v.type != VT::Script) continue;
+				v = target->v;
+				break;
+			}
+		}
+		BoxP b = e.global ? nullptr : prop(e.name);
+		if (!b) {
+			// names that are not properties are global variables of the top-level script
+			if (!top) continue;
+			BoxP& g = s->globalVars[lower(e.name)];
+			if (!g) g = std::make_shared<Box>();
+			b = g;
+		}
+		b->v = v;
+		b->defined = true;
 	}
 }
 
@@ -347,7 +535,7 @@ BoxP Interpreter::lookupBox(const std::string& name, bool forWrite)
 		for (ScriptP s = f->owner; s; s = s->lexical)
 			if (s->globals.count(ln)) { isGlobal = true; break; }
 	if (isGlobal) {
-		BoxP& g = globals_[ln];
+		BoxP& g = globalMap()[ln];
 		if (!g) g = std::make_shared<Box>();
 		return g;
 	}
@@ -361,8 +549,9 @@ BoxP Interpreter::lookupBox(const std::string& name, bool forWrite)
 		return b;
 	}
 	// a global declared elsewhere (e.g. in a handler that already ran)
-	auto g = globals_.find(ln);
-	if (g != globals_.end() && g->second->defined) return g->second;
+	auto& globals = globalMap();
+	auto g = globals.find(ln);
+	if (g != globals.end() && g->second->defined) return g->second;
 	return nullptr;
 }
 
@@ -441,6 +630,7 @@ void Interpreter::execBlock(const NodeP& blk)
 
 void Interpreter::exec(const NodeP& s)
 {
+	if (activeHook_ && (++activeTick_ & 63) == 0) checkActive();
 	Frame* f = frame_;
 	switch (s->k) {
 		case NK::Block:

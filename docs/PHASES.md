@@ -49,22 +49,46 @@ Automation, AppleScriptObjC) and `OSASetActiveProc`-style hooks keep their
 interposition points.
 
 **Status.** `src/osa/` holds the component's portable part and builds on Linux.
-`AppleScriptComponent` implements `OSACompile` (including recompiling into an
-existing ID), `OSAExecute`, `OSACompileExecute`, `OSADispose`, `OSADisplay`,
-`OSAGetSource`, `OSAScriptError` (all selectors listed below plus
-`kOSAErrorPartialResult` and `kOSAErrorApp`; ranges are in UTF-16 units),
-`OSACoerceFromDesc`, `OSACoerceToDesc` and `OSALoad`. `OSALoad` takes source text
-or `.scpt` data, which is decompiled and recompiled. `src/osa/aedesc.*` is the
-converter. It is written against the Apple Event Manager functions only, so
-inside Darling it builds against CoreServices (`AS_DARLING`). On Linux,
-`tests/ae_memory.cpp` stands in for those functions, and `osa_test` (ctest `osa`)
-covers the calls and the conversions. Not done yet: contexts
-(`kOSAModeCompileIntoContext`, the `contextID` of `OSAExecute`), the property and
-handler calls, `OSAStore`, the hook procedures, and the Component Manager
-dispatcher plus OpenScripting's `OSA*` entry points. Darling's
-OpenScripting and ASRegistry headers are still stubs, so the dispatcher must
-first get the documented `OSA.h`/`OSAComp.h` prototypes and selectors.
-Object specifiers, script objects and handlers have no descriptor form yet:
+`AppleScriptComponent` implements:
+
+- compiling and running: `OSACompile` (recompiling into an existing ID,
+  `kOSAModeCompileIntoContext`, `kOSAModeAugmentContext`, `kOSAModePreventGetSource`),
+  `OSAExecute` with or without a context, `OSACompileExecute`, `OSADispose`,
+  `OSAMakeContext`;
+- results and errors: `OSADisplay`, `OSAGetSource`, and `OSAScriptError` with all
+  the selectors listed below plus `kOSAErrorPartialResult` and `kOSAErrorApp`;
+- descriptors: `OSACoerceFromDesc`, `OSACoerceToDesc`;
+- properties and handlers: `OSAGetProperty`, `OSASetProperty`,
+  `OSAGetPropertyNames`, `OSAGetHandler`, `OSASetHandler`, `OSAGetHandlerNames`.
+  Script names are text; `text item delimiters` and `name` can also be addressed
+  by code. `kOSAModeDontDefine` is honoured.
+- storage: `OSAStore` writes our stored form (source plus persistent variables,
+  [STORE.md](STORE.md)), and `OSALoad` reads it as well as `.scpt` data and
+  source text;
+- hooks: `OSASetActiveProc`/`OSAGetActiveProc` (the active procedure is called
+  periodically while a script runs, and an error from it stops the script),
+  `OSASetSendProc`/`OSAGetSendProc` and `OSASetCreateProc`/`OSAGetCreateProc`
+  (defaults `AESend` and `AECreateAppleEvent`; a null procedure restores the
+  default). The core does not send Apple events yet. When it does, every event
+  goes through `createAppleEvent`/`sendAppleEvent`.
+
+`src/osa/aedesc.*` is the converter. The component is written against the Apple
+Event Manager functions only, so inside Darling it builds against CoreServices
+(`AS_DARLING`). On Linux, `tests/ae_memory.cpp` stands in for those functions,
+and `osa_test` (ctest `osa`) covers the calls. STORE.md lists the choices made
+where the OSA documentation leaves room.
+
+Script objects refer to each other in cycles. When IDs are disposed, the
+component clears the links of script objects no remaining ID reaches.
+
+Still to do:
+
+- `OSAExecuteEvent`/`OSADoEvent`;
+- `OSASetResumeDispatchProc`;
+- the Component Manager dispatcher and OpenScripting's `OSA*` entry points (the
+  Darling side; the prototypes come from the documented `OSA.h`/`OSAComp.h`).
+
+Object specifiers, script objects and handlers have no descriptor form yet, so
 `OSACoerceToDesc` returns `errOSACantCoerce` for them.
 
 The component implements these calls:

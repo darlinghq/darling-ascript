@@ -35,6 +35,14 @@ constexpr SInt32 kOSAModeCanInteract = 0x00000020;
 constexpr SInt32 kOSAModeAlwaysInteract = 0x00000030;
 constexpr SInt32 kOSAModeDontReconnect = 0x00000080;
 constexpr SInt32 kOSAModeDontStoreParent = 0x00010000;
+constexpr SInt32 kOSAModeDontDefine = 0x00000001; // OSASetProperty, OSASetHandler
+
+// hook procedures
+typedef OSErr (*OSAActiveProcPtr)(SRefCon refCon);
+typedef OSErr (*OSASendProcPtr)(const AppleEvent* theAppleEvent, AppleEvent* reply, AESendMode sendMode,
+	AESendPriority sendPriority, SInt32 timeOutInTicks, AEIdleUPP idleProc, AEFilterUPP filterProc, SRefCon refCon);
+typedef OSErr (*OSACreateAppleEventProcPtr)(AEEventClass theAEEventClass, AEEventID theAEEventID,
+	const AEAddressDesc* target, SInt16 returnID, SInt32 transactionID, AppleEvent* result, SRefCon refCon);
 
 // OSAScriptError selectors
 constexpr OSType kOSAErrorNumber = code("errn");
@@ -61,6 +69,7 @@ constexpr OSAError errOSABadStorageType = -1752;
 constexpr OSAError errOSAScriptError = -1753;
 constexpr OSAError errOSABadSelector = -1754;
 constexpr OSAError errOSASourceNotAvailable = -1756;
+constexpr OSAError userCanceledErr = -128;
 constexpr OSAError errOSACantCoerce = errAECoercionFail;
 constexpr OSAError errOSACorruptData = errAECorruptData;
 
@@ -90,6 +99,9 @@ constexpr DescType typeScript = code("scpt");
 constexpr DescType typeOSAGenericStorage = code("scpt");
 constexpr DescType cMissingValue = code("msng");
 constexpr AEKeyword keyASUserRecordFields = code("usrf");
+constexpr DescType typeProperty = code("prop");
+constexpr DescType pTextItemDelimiters = code("txdl");
+constexpr DescType pName = code("pnam");
 
 } // namespace osa
 } // namespace as

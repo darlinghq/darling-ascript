@@ -32,7 +32,7 @@ target_compile_options(asrun PRIVATE -Wall -Wextra -Wno-unused-parameter)
 
 # The OSA scripting component.  Inside Darling it is built against CoreServices with
 # AS_DARLING defined; here its unit tests run against an in-memory Apple Event Manager.
-add_library(asosa STATIC src/osa/aedesc.cpp src/osa/component.cpp)
+add_library(asosa STATIC src/osa/aedesc.cpp src/osa/component.cpp src/osa/store.cpp)
 target_link_libraries(asosa ascore)
 target_compile_options(asosa PRIVATE -Wall -Wextra -Wno-unused-parameter)
 add_executable(osa_test tests/osa_test.cpp tests/ae_memory.cpp src/host/posix_host.cpp)
