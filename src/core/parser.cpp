@@ -173,6 +173,7 @@ private:
 		if (p_ + 1 < t_.size()) p_++;
 	}
 	bool atEOL() const { return cur().kind == Tok::Newline || cur().kind == Tok::End; }
+	bool atEOL(size_t k) const { return at(k).kind == Tok::Newline || at(k).kind == Tok::End; }
 
 	NodeP mk(NK k, size_t b)
 	{
@@ -195,7 +196,9 @@ private:
 				return "end of line";
 			case Tok::Integer: case Tok::Real: return "number";
 			case Tok::String: return "“\"”";
-			case Tok::Word: return isReservedWord(t.text) ? "“" + t.lower + "”" : "identifier";
+			case Tok::Word:
+				if (t.lower != "text" && elemSingularWord(t.lower)) return "class name";
+				return isReservedWord(t.text) ? "“" + t.lower + "”" : "identifier";
 			case Tok::Piped: return "identifier";
 			case Tok::Op: return "“" + t.text + "”";
 			case Tok::Chevron: return "«" + t.text + "»";
@@ -292,19 +295,27 @@ private:
 		auto body = std::make_shared<Node>();
 		body->k = NK::Block;
 		sd->runBody = body;
+		size_t firstStatement = SIZE_MAX;
 		for (;;) {
 			skipNewlines();
 			if (cur().kind == Tok::End) {
-				if (!topLevel) expected("“end”");
+				if (!topLevel) expected("end of line");
 				break;
 			}
+			if (firstStatement == SIZE_MAX) firstStatement = p_;
+			bool sawStatement = p_ != firstStatement;
 			if (!topLevel && w("end")) break;
-			if (w("end")) {
+			if (w("end") && !atEOL(1)) {
+				// A stray "end": on the first line the word after it is reported, later
+				// "end" is taken as an expression of its own (see below).
 				size_t idx = p_;
 				advance();
-				if (!atEOL()) cantGoAfter(idx);
-				p_ = idx;
-				expected("expression");
+				if (!sawStatement && w("tell")) {
+					// "end tell" is one term of its own
+					throw SyntaxError{"A “end tell” can’t go here.", t_[idx].begin, cur().end, -2740};
+				}
+				if (!sawStatement) cantGoAfter(idx);
+				expected("end of line, etc.");
 			}
 			if (w("on") || w("to")) {
 				size_t b = cur().begin;
@@ -332,7 +343,7 @@ private:
 			}
 			if (w("script")) {
 				advance();
-				std::string name = parseIdentifier("script name");
+				std::string name = atEOL() ? "" : parseIdentifier("script name");
 				auto child = std::make_shared<ScriptDef>();
 				child->name = name;
 				if (!atEOL()) expected("end of line");
@@ -1168,6 +1179,12 @@ private:
 		return false;
 	}
 
+	static bool elemSingularWord(const std::string& lower)
+	{
+		for (const ElemClass* e = kElems; e->singular; e++)
+			if (lower == e->singular) return true;
+		return false;
+	}
 	const ElemClass* elemSingular(size_t k = 0) const
 	{
 		const Token& t = at(k);
@@ -1595,6 +1612,15 @@ private:
 				n->lit = term->isClass ? Value::cls(term->code) : Value::constant(term->code);
 				return n;
 			}
+		}
+		if (l == "end" && atEOL(1)) {
+			// "end" alone is the end position of the implicit target
+			advance();
+			NodeP n = mk(NK::Property, b);
+			n->name = l;
+			n->key.code = fcc("end ");
+			finish(n);
+			return n;
 		}
 		if ((l == "end" || l == "beginning") && (w("of", 1) || w("in", 1))) {
 			advance();

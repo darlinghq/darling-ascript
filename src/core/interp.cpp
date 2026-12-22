@@ -1250,6 +1250,8 @@ Value Interpreter::evalProperty(const NodeP& n)
 	if (n->cont) cont = eval(n->cont);
 	else cont = implicitTarget();
 	std::string ln = n->key.code ? n->name : lower(n->key.label);
+	if (implicit && (n->key.code == fcc("end ") || n->key.code == fcc("bgng")) && deref(cont).type == VT::Script)
+		failAt(n.get(), -1728, "Can’t get " + n->name + ".");
 	if (implicit && !n->key.code) {
 		// a bare identifier used with "of" never reaches here; implicit user properties
 		// resolve as variables
