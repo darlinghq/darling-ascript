@@ -401,10 +401,10 @@ static void testContexts(AppleScriptComponent& c)
 	CHECK_EQ(run(c, user2, lib), std::string("{15, 3, 2, 3}"));
 
 	AEDescList l;
-	CHECK_EQ(c.getPropertyNames(lib, kOSAModeNull, &l), noErr);
+	CHECK_EQ(c.getPropertyNames(kOSAModeNull, lib, &l), noErr);
 	CHECK(names(l) == std::vector<std::string>({"base", "extra"}));
 	AEDisposeDesc(&l);
-	CHECK_EQ(c.getHandlerNames(lib, kOSAModeNull, &l), noErr);
+	CHECK_EQ(c.getHandlerNames(kOSAModeNull, lib, &l), noErr);
 	CHECK(names(l) == std::vector<std::string>({"thrice", "twice"}));
 	AEDisposeDesc(&l);
 
@@ -417,7 +417,7 @@ static void testProperties(AppleScriptComponent& c)
 	OSAID s = compileOK(c, "property Count_Me : 1\nproperty label : \"a\"\nset Count_Me to Count_Me + 1\nreturn {Count_Me, label}");
 	AEDesc n = text("count_me");
 	OSAID v;
-	CHECK_EQ(c.getProperty(s, kOSAModeNull, &n, &v), noErr);
+	CHECK_EQ(c.getProperty(kOSAModeNull, s, &n, &v), noErr);
 	AEDesc shown;
 	c.display(v, typeUnicodeText, kOSAModeNull, &shown);
 	CHECK_EQ(textOfDesc(shown), std::string("1"));
@@ -430,22 +430,22 @@ static void testProperties(AppleScriptComponent& c)
 	c.coerceFromDesc(&d, kOSAModeNull, &b);
 	AEDisposeDesc(&d);
 	AEDesc label = text("label");
-	CHECK_EQ(c.setProperty(s, kOSAModeNull, &label, b), noErr);
+	CHECK_EQ(c.setProperty(kOSAModeNull, s, &label, b), noErr);
 	CHECK_EQ(run(c, s), std::string("{2, \"b\"}"));
 
 	// undefined names: kOSAModeDontDefine refuses, otherwise a property is made
 	AEDesc fresh = text("Fresh");
-	CHECK_EQ(c.setProperty(s, kOSAModeDontDefine, &fresh, b), errOSAScriptError);
+	CHECK_EQ(c.setProperty(kOSAModeDontDefine, s, &fresh, b), errOSAScriptError);
 	AEDesc num;
 	c.scriptError(kOSAErrorNumber, typeSInt32, &num);
 	CHECK_EQ(int32Of(num), -2753);
 	AEDisposeDesc(&num);
-	CHECK_EQ(c.getProperty(s, kOSAModeNull, &fresh, &v), errOSAScriptError);
-	CHECK_EQ(c.setProperty(s, kOSAModeNull, &fresh, b), noErr);
-	CHECK_EQ(c.getProperty(s, kOSAModeNull, &fresh, &v), noErr);
+	CHECK_EQ(c.getProperty(kOSAModeNull, s, &fresh, &v), errOSAScriptError);
+	CHECK_EQ(c.setProperty(kOSAModeNull, s, &fresh, b), noErr);
+	CHECK_EQ(c.getProperty(kOSAModeNull, s, &fresh, &v), noErr);
 	c.dispose(v);
 	AEDescList l;
-	c.getPropertyNames(s, kOSAModeNull, &l);
+	c.getPropertyNames(kOSAModeNull, s, &l);
 	CHECK(names(l) == std::vector<std::string>({"Count_Me", "label", "Fresh"}));
 	AEDisposeDesc(&l);
 
@@ -457,10 +457,10 @@ static void testProperties(AppleScriptComponent& c)
 	OSAID cv;
 	c.coerceFromDesc(&comma, kOSAModeNull, &cv);
 	AEDisposeDesc(&comma);
-	CHECK_EQ(c.setProperty(s, kOSAModeNull, &key, cv), noErr);
+	CHECK_EQ(c.setProperty(kOSAModeNull, s, &key, cv), noErr);
 	OSAID joined = compileOK(c, "{1, 2} as text");
 	CHECK_EQ(run(c, joined), std::string("\"1,2\""));
-	CHECK_EQ(c.getProperty(s, kOSAModeNull, &key, &v), noErr);
+	CHECK_EQ(c.getProperty(kOSAModeNull, s, &key, &v), noErr);
 	c.display(v, typeUnicodeText, kOSAModeNull, &shown);
 	CHECK_EQ(textOfDesc(shown), std::string("\",\""));
 	AEDisposeDesc(&shown);
@@ -483,22 +483,22 @@ static void testHandlers(AppleScriptComponent& c)
 	CHECK_EQ(run(c, target), std::string("error: «script» doesn’t understand the “scale” message."));
 	AEDesc n = text("Scale");
 	OSAID h;
-	CHECK_EQ(c.getHandler(lib, kOSAModeNull, &n, &h), noErr);
+	CHECK_EQ(c.getHandler(kOSAModeNull, lib, &n, &h), noErr);
 	AEDesc shown;
 	CHECK_EQ(c.display(h, typeUnicodeText, kOSAModeNull, &shown), noErr);
 	CHECK_EQ(textOfDesc(shown), std::string("«handler scale»"));
 	AEDisposeDesc(&shown);
 	// kOSAModeDontDefine refuses a handler the script does not have yet
-	CHECK_EQ(c.setHandler(target, kOSAModeDontDefine, &n, h), errOSAScriptError);
-	CHECK_EQ(c.setHandler(target, kOSAModeNull, &n, h), noErr);
+	CHECK_EQ(c.setHandler(kOSAModeDontDefine, target, &n, h), errOSAScriptError);
+	CHECK_EQ(c.setHandler(kOSAModeNull, target, &n, h), noErr);
 	// the handler now belongs to the target and sees its properties
 	CHECK_EQ(run(c, target), std::string("10"));
 	// a compiled script supplies its handler of the given name
 	OSAID other = compileOK(c, "on scale(x)\n\treturn -x\nend scale");
-	CHECK_EQ(c.setHandler(target, kOSAModeDontDefine, &n, other), noErr);
+	CHECK_EQ(c.setHandler(kOSAModeDontDefine, target, &n, other), noErr);
 	CHECK_EQ(run(c, target), std::string("-2"));
 	AEDesc missing = text("nothing");
-	CHECK_EQ(c.getHandler(lib, kOSAModeNull, &missing, &h), errOSAScriptError);
+	CHECK_EQ(c.getHandler(kOSAModeNull, lib, &missing, &h), errOSAScriptError);
 	AEDisposeDesc(&missing);
 	AEDisposeDesc(&n);
 	for (OSAID id : {lib, target, h, other}) c.dispose(id);

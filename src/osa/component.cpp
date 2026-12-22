@@ -507,7 +507,7 @@ std::string displayName(const ScriptP& s, const std::string& ln)
 
 } // namespace
 
-OSAError AppleScriptComponent::getProperty(OSAID scriptValueID, SInt32 modeFlags, const AEDesc* variableName, OSAID* resultingScriptValueID)
+OSAError AppleScriptComponent::getProperty(SInt32 modeFlags, OSAID scriptValueID, const AEDesc* variableName, OSAID* resultingScriptValueID)
 {
 	std::shared_ptr<Entry> e = find(scriptValueID);
 	if (!e || e->kind != Entry::Script) return errOSAInvalidID;
@@ -542,7 +542,7 @@ OSAError AppleScriptComponent::getProperty(OSAID scriptValueID, SInt32 modeFlags
 	return noErr;
 }
 
-OSAError AppleScriptComponent::setProperty(OSAID scriptID, SInt32 modeFlags, const AEDesc* variableName, OSAID scriptValueID)
+OSAError AppleScriptComponent::setProperty(SInt32 modeFlags, OSAID scriptID, const AEDesc* variableName, OSAID scriptValueID)
 {
 	std::shared_ptr<Entry> e = find(scriptID);
 	std::shared_ptr<Entry> val = find(scriptValueID);
@@ -575,7 +575,7 @@ OSAError AppleScriptComponent::setProperty(OSAID scriptID, SInt32 modeFlags, con
 	return noErr;
 }
 
-OSAError AppleScriptComponent::getPropertyNames(OSAID scriptID, SInt32 modeFlags, AEDescList* resultingPropertyNames)
+OSAError AppleScriptComponent::getPropertyNames(SInt32 modeFlags, OSAID scriptID, AEDescList* resultingPropertyNames)
 {
 	std::shared_ptr<Entry> e = find(scriptID);
 	if (!e || e->kind != Entry::Script) return errOSAInvalidID;
@@ -594,7 +594,7 @@ OSAError AppleScriptComponent::getPropertyNames(OSAID scriptID, SInt32 modeFlags
 	return noErr;
 }
 
-OSAError AppleScriptComponent::getHandler(OSAID scriptID, SInt32 modeFlags, const AEDesc* handlerName, OSAID* resultingCompiledScriptID)
+OSAError AppleScriptComponent::getHandler(SInt32 modeFlags, OSAID scriptID, const AEDesc* handlerName, OSAID* resultingCompiledScriptID)
 {
 	std::shared_ptr<Entry> e = find(scriptID);
 	if (!e || e->kind != Entry::Script) return errOSAInvalidID;
@@ -620,7 +620,7 @@ OSAError AppleScriptComponent::getHandler(OSAID scriptID, SInt32 modeFlags, cons
 	return notDefined(name);
 }
 
-OSAError AppleScriptComponent::setHandler(OSAID scriptID, SInt32 modeFlags, const AEDesc* handlerName, OSAID compiledScriptID)
+OSAError AppleScriptComponent::setHandler(SInt32 modeFlags, OSAID scriptID, const AEDesc* handlerName, OSAID compiledScriptID)
 {
 	std::shared_ptr<Entry> e = find(scriptID);
 	std::shared_ptr<Entry> src = find(compiledScriptID);
@@ -645,7 +645,7 @@ OSAError AppleScriptComponent::setHandler(OSAID scriptID, SInt32 modeFlags, cons
 	return noErr;
 }
 
-OSAError AppleScriptComponent::getHandlerNames(OSAID scriptID, SInt32 modeFlags, AEDescList* resultingHandlerNames)
+OSAError AppleScriptComponent::getHandlerNames(SInt32 modeFlags, OSAID scriptID, AEDescList* resultingHandlerNames)
 {
 	std::shared_ptr<Entry> e = find(scriptID);
 	if (!e || e->kind != Entry::Script) return errOSAInvalidID;

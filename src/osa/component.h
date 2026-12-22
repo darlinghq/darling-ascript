@@ -50,12 +50,12 @@ public:
 	OSAError coerceToDesc(OSAID scriptID, DescType desiredType, SInt32 modeFlags, AEDesc* result);
 
 	// properties and handlers of scripts
-	OSAError getProperty(OSAID scriptValueID, SInt32 modeFlags, const AEDesc* variableName, OSAID* resultingScriptValueID);
-	OSAError setProperty(OSAID scriptID, SInt32 modeFlags, const AEDesc* variableName, OSAID scriptValueID);
-	OSAError getPropertyNames(OSAID scriptID, SInt32 modeFlags, AEDescList* resultingPropertyNames);
-	OSAError getHandler(OSAID scriptID, SInt32 modeFlags, const AEDesc* handlerName, OSAID* resultingCompiledScriptID);
-	OSAError setHandler(OSAID scriptID, SInt32 modeFlags, const AEDesc* handlerName, OSAID compiledScriptID);
-	OSAError getHandlerNames(OSAID scriptID, SInt32 modeFlags, AEDescList* resultingHandlerNames);
+	OSAError getProperty(SInt32 modeFlags, OSAID scriptValueID, const AEDesc* variableName, OSAID* resultingScriptValueID);
+	OSAError setProperty(SInt32 modeFlags, OSAID scriptID, const AEDesc* variableName, OSAID scriptValueID);
+	OSAError getPropertyNames(SInt32 modeFlags, OSAID scriptID, AEDescList* resultingPropertyNames);
+	OSAError getHandler(SInt32 modeFlags, OSAID scriptID, const AEDesc* handlerName, OSAID* resultingCompiledScriptID);
+	OSAError setHandler(SInt32 modeFlags, OSAID scriptID, const AEDesc* handlerName, OSAID compiledScriptID);
+	OSAError getHandlerNames(SInt32 modeFlags, OSAID scriptID, AEDescList* resultingHandlerNames);
 
 	// stored scripts: our stored form (docs/STORE.md), compiled script data (.scpt)
 	// or source text
