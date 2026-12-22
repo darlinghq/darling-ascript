@@ -49,9 +49,13 @@ void* runJob(void* arg)
 	PosixHost host;
 	Interpreter interp(&host, job->locale);
 	std::string prefix = job->label.empty() ? "" : job->label + ":";
+	SavedState saved;
 	if (isCompiledScript(job->source)) {
 		try {
-			job->source = interp.decompile(job->source);
+			std::string compiled = job->source;
+			job->source = interp.decompile(compiled);
+			// the values osascript saved in the file after earlier runs
+			readScriptState(compiled, &saved);
 		} catch (ScptError& e) {
 			fprintf(stderr, "%s %s\n", prefix.c_str(), e.message.c_str());
 			job->status = 1;
@@ -67,7 +71,9 @@ void* runJob(void* arg)
 		}
 	}
 	try {
-		std::optional<Value> r = interp.run(job->source);
+		ScriptP script = interp.compile(job->source);
+		interp.restoreState(script, saved);
+		std::optional<Value> r = interp.execute(script);
 		if (r) {
 			std::string out = job->sourceForm ? sourceForm(*r) : humanForm(*r);
 			// osascript writes return characters in results as line feeds

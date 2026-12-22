@@ -958,4 +958,209 @@ std::string decompileScript(const std::string& bytes)
 	return Decompiler(f).run();
 }
 
+// ---- persistent state ----
+
+namespace {
+
+// Reads the script state: object 0's fourth part is a vector of the enclosing
+// script's state, a vector of names, and then one value per name (docs/SCPT.md,
+// "Script state").  Values that occur under several names are one object in the
+// file, so the reader keeps them shared.
+class StateReader {
+public:
+	explicit StateReader(const ScptFile& f) : f_(f) {}
+
+	void run(SavedState& st)
+	{
+		const ScptObject& root = f_.object(0);
+		if (root.refs.size() < 4) return;
+		state(root.refs[3], st, 0);
+	}
+
+private:
+	const ScptFile& f_;
+	std::map<int16_t, Value> memo_;
+
+	const ScptObject& O(int16_t id) const { return f_.object(id); }
+
+	bool isIdent(int16_t id) const
+	{
+		const ScptObject& o = O(id);
+		return (o.tag == 0x0a || o.tag == 0x0b || o.tag == 0x0f) && o.kind == 0x30 && o.data.size() >= 2;
+	}
+
+	// the lower-case form (key) or the spelling as written (display)
+	std::string identPart(int16_t id, bool display) const
+	{
+		const ScptObject& o = O(id);
+		size_t n = be16(o.data, 0);
+		std::string key = o.data.substr(2, n);
+		if (!display) return key;
+		if (o.data.size() >= 4 + n) {
+			size_t m = be16(o.data, 2 + n);
+			std::string d = o.data.substr(4 + n, m);
+			if (!d.empty()) return d;
+		}
+		return key;
+	}
+
+	void state(int16_t id, SavedState& st, int depth)
+	{
+		if (depth > 50) return;
+		const ScptObject& o = O(id);
+		if (o.tag != 0x10 || o.refs.size() < 2 || O(o.refs[1]).tag != 0x10) return;
+		const std::vector<int16_t>& names = O(o.refs[1]).refs;
+		// handlers and script objects belong to the name they were declared with,
+		// which is the first part of their record
+		std::map<int16_t, std::string> owner;
+		for (size_t k = 0; k < names.size() && k + 2 < o.refs.size(); k++) {
+			if (!isIdent(names[k])) continue;
+			const ScptObject& v = O(o.refs[k + 2]);
+			if (v.tag == 0x0e && (v.kind == 0x10 || v.kind == 0x0f) && !v.refs.empty() && isIdent(v.refs[0])
+				&& identPart(v.refs[0], false) == identPart(names[k], false))
+				owner[o.refs[k + 2]] = identPart(names[k], true);
+		}
+		for (size_t k = 0; k < names.size() && k + 2 < o.refs.size(); k++) {
+			if (!isIdent(names[k])) continue;
+			int16_t vid = o.refs[k + 2];
+			const ScptObject& v = O(vid);
+			SavedState::Entry e;
+			e.name = identPart(names[k], true);
+			if (v.tag == 0x0e && (v.kind == 0x10 || v.kind == 0x0f)) {
+				auto it = owner.find(vid);
+				if (it == owner.end()) continue;  // not declared by this script
+				bool isScript = v.kind == 0x0f;
+				if (it->second == e.name) {
+					if (!isScript || v.refs.size() < 4) continue;  // the handler itself
+					e.kind = SavedState::Entry::Script;
+					e.script = std::make_shared<SavedState>();
+					state(v.refs[3], *e.script, depth + 1);
+				} else {
+					e.kind = isScript ? SavedState::Entry::ScriptRef : SavedState::Entry::HandlerRef;
+					e.ref = it->second;
+				}
+			} else if (!value(vid, &e.value, 0)) {
+				continue;
+			}
+			st.entries.push_back(e);
+		}
+	}
+
+	bool value(int16_t id, Value* out, int depth)
+	{
+		auto m = memo_.find(id);
+		if (m != memo_.end()) { *out = m->second; return true; }
+		if (depth > 100) return false;
+		const ScptObject& o = O(id);
+		Value v;
+		switch (o.tag) {
+			case 0x03: v = Value::integer(int16_t(o.value)); break;
+			case 0x07: v = Value::integer(int32_t(be32(o.data, 0))); break;
+			case 0x08: {
+				if (o.data.size() < 8) return false;
+				uint64_t bits = (uint64_t(be32(o.data, 0)) << 32) | be32(o.data, 4);
+				double d;
+				memcpy(&d, &bits, sizeof d);
+				v = Value::real(d);
+				break;
+			}
+			case 0x0a: case 0x0b: case 0x0f:
+				if (o.kind == 0x0a && o.data.size() == 4) {
+					FourCC c = fourCC(o.data);
+					v = c == fcc("msng") ? Value::missing() : Value::cls(c);
+				} else if (o.kind == 0x0b && o.data.size() == 8) {
+					FourCC type = fourCC(o.data), val = fourCC(o.data, 4);
+					v = type == fcc("boov") ? Value::boolean(val == fcc("true")) : Value::constant(val);
+				} else if (o.kind == 0x0d && o.data.size() >= 4) {
+					if (!descriptor(o.data, &v)) return false;
+				} else {
+					return false;
+				}
+				break;
+			case 0x0e:
+				if (o.kind == 0xb1) {
+					v = Value::text(o.refs.empty() ? std::string() : utf16be(O(o.refs[0]).data));
+				} else if (o.kind == 0x04 && o.refs.size() >= 2) {
+					// list: count, then a vector of the items (absent when empty)
+					v = Value::newList();
+					const ScptObject& items = O(o.refs[1]);
+					if (items.tag == 0x0e && items.kind == 0x00) {
+						for (int16_t item : items.refs) {
+							Value x;
+							if (!value(item, &x, depth + 1)) return false;
+							v.list->items.push_back(x);
+						}
+					} else if (items.tag != 0x01) {
+						return false;
+					}
+				} else {
+					return false;
+				}
+				break;
+			case 0x06: {
+				// record: (label, value, rest) triples ending in an empty one
+				v = Value::newRecord();
+				for (int16_t cur = id; ; ) {
+					const ScptObject& t = O(cur);
+					if (t.tag != 0x06) return false;
+					if (t.refs.empty()) break;
+					if (t.refs.size() < 3) return false;
+					RecordKey key;
+					const ScptObject& label = O(t.refs[0]);
+					if (isIdent(t.refs[0])) key.label = identPart(t.refs[0], true);
+					else if (label.tag == 0x0a && label.kind == 0x0a && label.data.size() == 4) key.code = fourCC(label.data);
+					else return false;
+					Value x;
+					if (!value(t.refs[1], &x, depth + 1)) return false;
+					v.rec->fields.push_back({key, x});
+					cur = t.refs[2];
+				}
+				break;
+			}
+			default:
+				return false;
+		}
+		memo_[id] = v;
+		*out = v;
+		return true;
+	}
+
+	// typed data: dates, file URLs, and anything else as raw data
+	static bool descriptor(const std::string& d, Value* out)
+	{
+		FourCC type = fourCC(d);
+		std::string body = d.substr(4);
+		if (type == fcc("ldt ")) {
+			if (body.size() != 8) return false;
+			*out = Value::date(double(int64_t((uint64_t(be32(body, 0)) << 32) | be32(body, 4))));
+			return true;
+		}
+		if (type == fcc("furl")) {
+			std::string url = body;
+			if (url.compare(0, 7, "file://") == 0) url = url.substr(7);
+			std::string path = percentDecode(url);
+			if (path.size() > 1 && path.back() == '/') path.pop_back();
+			*out = Value::file(VT::File, path);
+			return true;
+		}
+		static const char* hex = "0123456789ABCDEF";
+		std::string s = d.substr(0, 4);
+		for (unsigned char c : body) { s += hex[c >> 4]; s += hex[c & 15]; }
+		Value v;
+		v.type = VT::Data;
+		v.s = std::make_shared<const std::string>(s);
+		*out = v;
+		return true;
+	}
+};
+
+} // namespace
+
+void readScriptState(const std::string& bytes, SavedState* out)
+{
+	ScptFile f(bytes);
+	*out = SavedState();
+	StateReader(f).run(*out);
+}
+
 } // namespace as

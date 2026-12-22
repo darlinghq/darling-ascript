@@ -52,6 +52,13 @@ bool isCompiledScript(const std::string& bytes);
 // Throws ScptError.
 std::string decompileScript(const std::string& bytes);
 
+struct SavedState;
+// The values of the script's persistent variables as osascript saves them after a
+// run (properties, the state of script objects the script declares, and global
+// variables).  Values whose stored form this reader does not know are left out.
+// Throws ScptError.
+void readScriptState(const std::string& bytes, SavedState* out);
+
 } // namespace as
 
 #endif
